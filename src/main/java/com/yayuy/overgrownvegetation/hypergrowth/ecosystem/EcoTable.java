@@ -1,6 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.ecosystem;
 
-import com.yayuy.overgrownvegetation.ecosystem.Ecosystem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
@@ -29,9 +28,9 @@ public final class EcoTable {
         public InnerJson inner;
         public StubJson stub;
         /** 行動の段(11-18): 種の id(名前空間なし)ごとの値。省いた値はコードの既定(EcoBehavior)。 */
-        public java.util.Map<String, com.yayuy.overgrownvegetation.ecosystem.life.EcoBehavior.Json> behavior;
+        public java.util.Map<String, com.yayuy.overgrownvegetation.hypergrowth.ecosystem.life.EcoBehavior.Json> behavior;
         /** 地図の上の生態系(2026-11-21): 升ごとのバニラの動物・村人の頭数と感染。 */
-        public com.yayuy.overgrownvegetation.ecosystem.map.MapTable.Json map;
+        public com.yayuy.overgrownvegetation.hypergrowth.ecosystem.map.MapTable.Json map;
     }
 
     public static final class InnerJson {
@@ -64,7 +63,7 @@ public final class EcoTable {
     public final int stubCapPrey, stubCapHunter, stubInterval, stubTries, stubMin, stubMax;
 
     /** 地図の上の生態系(2026-11-21)。 */
-    public final com.yayuy.overgrownvegetation.ecosystem.map.MapTable map;
+    public final com.yayuy.overgrownvegetation.hypergrowth.ecosystem.map.MapTable map;
 
     public static final EcoTable DEFAULT = fromJson(null);
 
@@ -100,8 +99,8 @@ public final class EcoTable {
         stubTries = Math.max(0, or(st.triesPerPlayer, 2));
         stubMin = Math.max(0, or(st.minBlocks, 24));
         stubMax = Math.max(stubMin + 1, or(st.maxBlocks, 64));
-        map = com.yayuy.overgrownvegetation.ecosystem.map.MapTable.fromJson(j.map);
-        com.yayuy.overgrownvegetation.ecosystem.life.EcoBehavior.load(j.behavior);
+        map = com.yayuy.overgrownvegetation.hypergrowth.ecosystem.map.MapTable.fromJson(j.map);
+        com.yayuy.overgrownvegetation.hypergrowth.ecosystem.life.EcoBehavior.load(j.behavior);
     }
 
     public static EcoTable fromJson(@Nullable Json j) {

@@ -1,16 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.director;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-import com.yayuy.overgrownvegetation.director.ThornHedges;
-import com.yayuy.overgrownvegetation.director.ThornHedgeBlock;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 

@@ -1,14 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.horde;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
 import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
@@ -79,7 +70,7 @@ import java.util.Map;
 @EventBusSubscriber(modid = OvergrownVegetation.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class VirtualHordes extends SavedData {
 
-    public static final String ID = OvergrownVegetation.MODID + "_hypergrowth_virtual_hordes";
+    public static final String ID = OvergrownVegetation.MODID + "_virtual_hordes";
     /** 仮想の群れから本物になった個体の印(戻すとき・本物の総数を数えるとき)。 */
     public static final String TAG = "ov_virtual_horde";
     /** 本物にしたとき付けた印(戻すとき群れへ持ち帰る)を覚える個体の保存データの鍵。 */

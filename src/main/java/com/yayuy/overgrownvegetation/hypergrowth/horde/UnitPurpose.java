@@ -1,14 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.horde;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-
 /**
  * 部隊の目的(2026-11-21 前線と部隊。正本は Vault「前線と部隊(地図の上の森の軍勢)(11-21)」の 3)。
  * {@link #MARCH} は前線を持たない古い群れ(大きな襲撃の仮想の群れ)。ほかは前線({@code front/Fronts})に属する部隊。

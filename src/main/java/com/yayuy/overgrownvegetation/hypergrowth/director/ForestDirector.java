@@ -1,16 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.director;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-import com.yayuy.overgrownvegetation.director.ThornHedges;
-import com.yayuy.overgrownvegetation.director.ThornHedgeBlock;
-
 import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
 import com.yayuy.overgrownvegetation.hypergrowth.data.DirectorTable;
 import com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster;
@@ -43,7 +32,7 @@ import java.util.Locale;
  */
 public final class ForestDirector extends SavedData implements ForestBudget {
 
-    private static final String ID = "overgrown_vegetation_hypergrowth_forest_director";
+    private static final String ID = "overgrown_vegetation_forest_director";
 
     public static final SavedData.Factory<ForestDirector> FACTORY =
             new SavedData.Factory<>(ForestDirector::new, (tag, registries) -> load(tag), null);
@@ -375,7 +364,7 @@ public final class ForestDirector extends SavedData implements ForestBudget {
             double days = Math.max(0L, now - budgetAt) / 24000.0D;
             carry = Math.max(0.0D, Math.min(carry, budget - cap) - cap * CARRY_DECAY_PER_DAY * days); // 使った分・減った分だけ小さくなる
             // 生態系の台帳(11-16 全体管理 決定 C): 森の健康は貯まる速さにだけ掛ける(上限には掛けない。健康 100% で倍率 1 = 今までどおり)
-            double factor = com.yayuy.overgrownvegetation.ecosystem.Ecosystem.incomeFactor(level)
+            double factor = com.yayuy.overgrownvegetation.hypergrowth.ecosystem.Ecosystem.incomeFactor(level)
                     * com.yayuy.overgrownvegetation.difficulty.WorldDifficultyData.forestIncome(level.getServer()); // MOD の設定「森の予算の生産量」(11-19)
             // 11-21 維持費: 稼ぎ − 植物側の Mob の維持費(毎秒)を積む。維持費は稼ぎの倍率(森の健康・MOD の設定)には掛けない
             double net = incomePerDay(level) * factor - ForestUpkeep.perDay(level);
@@ -400,7 +389,7 @@ public final class ForestDirector extends SavedData implements ForestBudget {
         long now = level.getGameTime();
         Double o = ForestEconomy.incomeOverride();
         if (now == incomeAt && java.util.Objects.equals(o, incomeOverrideAt)) return incomeCached;
-        incomeCached = incomePerDay(level) * com.yayuy.overgrownvegetation.ecosystem.Ecosystem.incomeFactor(level)
+        incomeCached = incomePerDay(level) * com.yayuy.overgrownvegetation.hypergrowth.ecosystem.Ecosystem.incomeFactor(level)
                 * com.yayuy.overgrownvegetation.difficulty.WorldDifficultyData.forestIncome(level.getServer())
                 / com.yayuy.overgrownvegetation.hypergrowth.data.EconomyTable.SECONDS_PER_DAY;
         incomeAt = now;
@@ -826,7 +815,7 @@ public final class ForestDirector extends SavedData implements ForestBudget {
         out.add(DirectorGates.describe(level));
         out.add(String.format(Locale.ROOT, "森の予算 %.1f / 上限 %.1f(ハイヴノード %d)・1 日に +%.1f(過繁茂のチャンク %d)× 森の健康の倍率 %.2f",
                 available(level), cap(level), phase.hiveNodeSnapshot().length, incomePerDay(level), phase.overgrownLedgerSize(),
-                com.yayuy.overgrownvegetation.ecosystem.Ecosystem.incomeFactor(level)));
+                com.yayuy.overgrownvegetation.hypergrowth.ecosystem.Ecosystem.incomeFactor(level)));
         out.add(ForestEconomy.describe(level));
         DirectorTable t = DesignData.director();
         out.add(String.format(Locale.ROOT, "値段: 進化 %.0f・根付き %.0f・苗床 %.0f / これまでの判断: 進化 %d・根付き %d・苗床 %d・何もしない %d",

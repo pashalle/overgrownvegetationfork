@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.director;
 
-import com.yayuy.overgrownvegetation.hypergrowth.data.BaseMemoryTable;
-import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
+import com.yayuy.overgrownvegetation.data.BaseMemoryTable;
+import com.yayuy.overgrownvegetation.data.DesignData;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -677,7 +677,7 @@ public final class BaseMemory extends SavedData {
 
     /** 1 日の中の時刻 tod(0〜1)から、次の夜の始めまでを足す形(森の日付と 1 日の時刻がずれていてもよい。11-16 時計をそろえた)。 */
     public static double firstRaidDay(double day, double tod, double roll) {
-        com.yayuy.overgrownvegetation.hypergrowth.data.AssaultTable a = DesignData.director().assault;
+        com.yayuy.overgrownvegetation.data.AssaultTable a = DesignData.director().assault;
         double start = a.nightStartTicks / 24000.0D, end = a.nightEndTicks / 24000.0D;
         double toNight = tod < start ? start - tod : 1.0D - tod + start;
         return day + toNight + Math.max(0.0D, Math.min(1.0D, roll)) * (end - start);
@@ -688,7 +688,7 @@ public final class BaseMemory extends SavedData {
      * 外れるなら、次の夜の始めにする(最初の襲撃は夜に来る)。送った回数は増やさない。
      */
     public void firstRaidRetry(Base b, double day, double wait, double tod, double roll) {
-        com.yayuy.overgrownvegetation.hypergrowth.data.AssaultTable a = DesignData.director().assault;
+        com.yayuy.overgrownvegetation.data.AssaultTable a = DesignData.director().assault;
         double at = tod + wait;
         double frac = at - Math.floor(at);
         boolean night = frac >= a.nightStartTicks / 24000.0D && frac <= a.nightLastTicks / 24000.0D;

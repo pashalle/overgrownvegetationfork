@@ -1,16 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.director;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-import com.yayuy.overgrownvegetation.director.ThornHedges;
-import com.yayuy.overgrownvegetation.director.ThornHedgeBlock;
-
 import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
 import com.yayuy.overgrownvegetation.hypergrowth.data.KillMemoryTable;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -37,7 +26,7 @@ import java.util.Locale;
  */
 public final class KillMemory extends SavedData {
 
-    private static final String ID = "overgrown_vegetation_hypergrowth_kill_memory";
+    private static final String ID = "overgrown_vegetation_kill_memory";
 
     public static final SavedData.Factory<KillMemory> FACTORY =
             new SavedData.Factory<>(KillMemory::new, (tag, registries) -> load(tag), null);

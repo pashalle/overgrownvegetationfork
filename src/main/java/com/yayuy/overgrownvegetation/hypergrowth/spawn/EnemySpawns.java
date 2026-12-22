@@ -1,14 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.spawn;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
 import com.yayuy.overgrownvegetation.hypergrowth.director.DirectorGates;
@@ -562,7 +553,7 @@ public final class EnemySpawns {
         long time = level.getGameTime();
         if (time % SWEEP_INTERVAL == 0) sweep(level);
         SpawnTable t = DesignData.spawns();
-        if (com.yayuy.overgrownvegetation.front.FrontRaids.active(level)) return; // 11-21 前線と部隊: 縁・地下の湧きは守りの部隊の実物化に置き換え
+        if (com.yayuy.overgrownvegetation.front.FrontDirector.replacesOldSpawns(level)) return; // 11-21 前線と部隊: 縁・地下の湧きは守りの部隊の実物化に置き換え
         if (time % t.intervalTicks != 0 || !allowed(level)) return;
         RandomSource random = level.getRandom();
         for (ServerPlayer p : level.players()) {

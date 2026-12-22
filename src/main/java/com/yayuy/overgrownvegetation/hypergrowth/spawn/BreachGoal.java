@@ -1,14 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.spawn;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.hypergrowth.data.AssaultTable;
 import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
@@ -109,8 +100,8 @@ public final class BreachGoal extends Goal {
         boolean raider = PlantMarch.active(mob) || mob.getTags().contains(com.yayuy.overgrownvegetation.hypergrowth.director.HoardRaids.TAG)
                 || mob.getTags().contains(com.yayuy.overgrownvegetation.hypergrowth.director.LargeRaids.ATTACKER_TAG);
         if (!raider) return false;
-        for (com.yayuy.overgrownvegetation.director.BaseMemory.Base b : com.yayuy.overgrownvegetation.director.BaseMemory.get(level.getServer()).bases()) {
-            if (b.stage() != com.yayuy.overgrownvegetation.director.BaseMemory.Stage.RECOGNIZED) continue;
+        for (com.yayuy.overgrownvegetation.hypergrowth.director.BaseMemory.Base b : com.yayuy.overgrownvegetation.hypergrowth.director.BaseMemory.get(level.getServer()).bases()) {
+            if (b.stage() != com.yayuy.overgrownvegetation.hypergrowth.director.BaseMemory.Stage.RECOGNIZED) continue;
             double dx = b.centerX() - mob.getX(), dz = b.centerZ() - mob.getZ();
             if (dx * dx + dz * dz <= BASE_RANGE * BASE_RANGE) return true;
         }

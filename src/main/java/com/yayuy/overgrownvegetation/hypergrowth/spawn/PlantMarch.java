@@ -1,16 +1,8 @@
 package com.yayuy.overgrownvegetation.hypergrowth.spawn;
 
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
-import com.yayuy.overgrownvegetation.director.BaseMemory;
+import com.yayuy.overgrownvegetation.hypergrowth.director.BaseMemory;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;

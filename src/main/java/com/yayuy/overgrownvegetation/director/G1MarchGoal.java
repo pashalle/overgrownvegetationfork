@@ -30,7 +30,7 @@ public final class G1MarchGoal extends Goal {
         if (mob.getTarget() != null && mob.getTarget().isAlive()) return false;
         G1Fate f = mob.fate();
         // 司令塔が根付き・苗床・進化に決めた個体はそちらが先
-        return f == null || (f.route() == com.yayuy.overgrownvegetation.hypergrowth.director.ForestDirector.Route.NONE && !f.scout().active());
+        return f == null || (f.route() == ForestDirector.Route.NONE && !f.scout().active());
     }
 
     @Override

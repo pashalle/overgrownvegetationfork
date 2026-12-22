@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.director;
 
-import com.yayuy.overgrownvegetation.hypergrowth.data.BaseMemoryTable;
-import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
+import com.yayuy.overgrownvegetation.data.BaseMemoryTable;
+import com.yayuy.overgrownvegetation.data.DesignData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
 

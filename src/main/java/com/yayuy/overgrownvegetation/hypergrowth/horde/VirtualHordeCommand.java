@@ -1,14 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.horde;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
@@ -47,7 +38,7 @@ public final class VirtualHordeCommand {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("ov")
-                .then(Commands.literal("hypergrowth").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("perf").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("virtual")
                                 .executes(ctx -> show(ctx.getSource()))
                                 .then(Commands.literal("clear").executes(ctx -> {

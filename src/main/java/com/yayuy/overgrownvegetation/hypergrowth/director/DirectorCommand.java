@@ -1,16 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth.director;
 
-import com.yayuy.overgrownvegetation.director.BaseMemory;
-import com.yayuy.overgrownvegetation.director.G1Fate;
-import com.yayuy.overgrownvegetation.director.G1HoldOffGoal;
-import com.yayuy.overgrownvegetation.director.G1March;
-import com.yayuy.overgrownvegetation.director.G1MarchGoal;
-import com.yayuy.overgrownvegetation.director.G1Scout;
-import com.yayuy.overgrownvegetation.director.G1ScoutGoal;
-import com.yayuy.overgrownvegetation.director.G1WalkAwayGoal;
-import com.yayuy.overgrownvegetation.director.ThornHedges;
-import com.yayuy.overgrownvegetation.director.ThornHedgeBlock;
-
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
@@ -49,7 +38,7 @@ public final class DirectorCommand {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("ov")
-                .then(Commands.literal("hypergrowth")
+                .then(Commands.literal("perf")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.literal("g1")
                                 .then(Commands.literal("director")

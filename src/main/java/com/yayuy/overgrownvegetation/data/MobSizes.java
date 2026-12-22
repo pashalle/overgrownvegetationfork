@@ -38,6 +38,7 @@ public final class MobSizes {
         put("developed_parasitized_villager", 0.8F, 1.9F);
         put("developed_parasitized_zombie", 0.6F, 1.95F);
         put("falcimnes", 1.3F, 2.1F);
+        put("front_raid_beacon", 3.0F, 6.5F);
         put("gestatrix", 1.6F, 1.0F);
         put("gregaria", 0.7F, 0.45F);
         put("hylonomus", 0.4F, 0.3F);

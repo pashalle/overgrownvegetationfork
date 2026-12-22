@@ -26,21 +26,25 @@ public class RepellentLampBlockEntity extends BlockEntity implements LeyBatteryH
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, RepellentLampBlockEntity be) {
         boolean covered = state.getValue(RepellentLampBlock.COVERED);
-        IEnergyStorage storage = be.batteryStorage();
-        boolean powered = storage != null && storage.getEnergyStored() > 0;
-        if (!covered && powered) {
-            storage.extractEnergy(1, false);
-            storage = be.batteryStorage();
-            powered = storage != null && storage.getEnergyStored() > 0;
+        if (!covered && be.hasEnergy()) {
+            IEnergyStorage storage = be.batteryStorage();
+            if (storage != null) {
+                storage.extractEnergy(1, false);
+            }
         }
         // A covered lamp pauses battery drain but is never considered an active repellent.
-        boolean lit = !covered && powered;
+        boolean lit = !covered && be.hasEnergy();
         if (state.getValue(RepellentLampBlock.LIT) != lit) {
             BlockState next = state.setValue(RepellentLampBlock.LIT, lit);
             level.setBlock(pos, next, Block.UPDATE_ALL);
             RepellentLampBlock.syncRegistry(level, pos, next);
             be.setChanged();
         }
+    }
+
+    public boolean hasEnergy() {
+        IEnergyStorage storage = batteryStorage();
+        return storage != null && storage.getEnergyStored() > 0;
     }
 
     public Component info() {

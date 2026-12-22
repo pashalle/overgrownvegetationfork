@@ -1070,5 +1070,6 @@
   "message.overgrown_vegetation.bearing.sw": "south-west",
   "message.overgrown_vegetation.bearing.w": "west",
   "message.overgrown_vegetation.bearing.nw": "north-west",
-  "message.overgrown_vegetation.bearing.here": "right here"
+  "message.overgrown_vegetation.bearing.here": "right here",
+  "message.overgrown_vegetation.repellent_lamp.info": "Repellent lamp: battery {0}, radius {1} blocks ({2}/{3} FE)."
 }

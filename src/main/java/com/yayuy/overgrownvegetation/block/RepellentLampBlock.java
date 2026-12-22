@@ -89,7 +89,10 @@ public class RepellentLampBlock extends BaseEntityBlock {
         if (state.getValue(COVERED) == covered) {
             return;
         }
-        BlockState next = state.setValue(COVERED, covered);
+        boolean lit = !covered
+                && level.getBlockEntity(pos) instanceof RepellentLampBlockEntity be
+                && be.hasEnergy();
+        BlockState next = state.setValue(COVERED, covered).setValue(LIT, lit);
         level.setBlock(pos, next, Block.UPDATE_ALL);
         syncRegistry(level, pos, next);
         level.playSound(null, pos,

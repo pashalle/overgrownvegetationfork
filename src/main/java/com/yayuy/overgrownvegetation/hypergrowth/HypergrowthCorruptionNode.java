@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 /**
  * 徐々に伸びる根({@link HypergrowthRootGrowth})に沿って落とされる「汚染の起点」1つ。
  * その場所を中心に {@link CorruptionSpreader} で球状に汚染を広げる。blight_fern と同じ仕組みだが、
- * エンティティを持たず {@link com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity} が
+ * エンティティを持たず {@link com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity} が
  * まとめて tick する。
  */
 public final class HypergrowthCorruptionNode {

@@ -115,7 +115,7 @@ public class HypergrowthHypergrowthSmallRaidHuntGoal extends Goal {
         }
         // G4 の群れの一員は動かない(群れ v2、2026-09-25)。狙いへ向かうのも、見失い・期限・届かないで諦めるのも
         // 群れの司令塔が群れ単位で行う(swarm/SwarmTargeting。規則はここと同じ HypergrowthSmallRaidHunt)。
-        if (com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember.isInSwarm(this.mob)) {
+        if (com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             return false;
         }
         // 期限切れは、戦闘中・行動中で下の判定まで来ない間にも見る(2026-09-25、報告 1978。ずっと何かと戦っている個体も
@@ -167,7 +167,7 @@ public class HypergrowthHypergrowthSmallRaidHuntGoal extends Goal {
             return false;
         }
         // 途中で群れに入った。狙いの寿命も群れの司令塔が持つ。
-        return !busyWithOwnAction() && !com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember.isInSwarm(this.mob);
+        return !busyWithOwnAction() && !com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob);
     }
 
     @Override

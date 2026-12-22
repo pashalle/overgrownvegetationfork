@@ -119,7 +119,7 @@ public final class HypergrowthData extends SavedData {
     }
 
     /**
-     * 苗床エンティティが討伐 / discard されたときに {@link com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity}
+     * 苗床エンティティが討伐 / discard されたときに {@link com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity}
      * から呼ばれる。該当レイドを一覧から外す。
      *
      * <p>そのビーコンのウェーブで湧いた個体の永続もここで外す(2026-09-24、{@link HypergrowthEventMobs})。

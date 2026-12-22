@@ -49,6 +49,7 @@ public final class DesignData {
     private static volatile SporeFieldTable sporeField = SporeFieldTable.DEFAULT;
     private static volatile AtmosphereTable atmosphere = AtmosphereTable.DEFAULT;
     private static volatile EffectTable effects = EffectTable.DEFAULT;
+    private static volatile DefenseTable defense = DefenseTable.DEFAULT;
     private static volatile AdaptationTable adaptation = AdaptationTable.DEFAULT;
     private static volatile ActionTable actions = ActionTable.DEFAULT;
     private static volatile SkyTable sky = SkyTable.DEFAULT;
@@ -199,6 +200,9 @@ public final class DesignData {
         return effects;
     }
 
+    /** Legacy Hypergrowth defensive-infrastructure tuning. */
+    public static DefenseTable defense() { return defense; }
+
     /** 過繁茂の密林の雰囲気の設計値({@code atmosphere.json}、2026-10-30)。クライアントの描画だけが読む。 */
     public static AtmosphereTable atmosphere() {
         return atmosphere;
@@ -259,6 +263,7 @@ public final class DesignData {
         sporeField = SporeFieldTable.fromJson(read(dir, "spore_field.json", SporeFieldTable.Json.class));
         atmosphere = AtmosphereTable.fromJson(read(dir, "atmosphere.json", AtmosphereTable.Json.class));
         effects = EffectTable.fromJson(read(dir, "effects.json", EffectTable.Json.class));
+        defense = DefenseTable.fromJson(read(dir, "defense.json", DefenseTable.Json.class));
         adaptation = AdaptationTable.fromJson(read(dir, "adaptation.json", AdaptationTable.Json.class));
         actions = ActionTable.fromJson(read(dir, "actions.json", ActionTable.Json.class));
         sky = SkyTable.fromJson(read(dir, "sky.json", SkyTable.Json.class));

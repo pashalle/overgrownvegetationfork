@@ -40,7 +40,7 @@ import java.util.UUID;
  *
  * <ol>
  *     <li>打った人から 48〜96 ブロック離れた、読み込まれて動いている地面に、G4 を {@code count} 体、計測用の群れ
- *     ({@link HypergrowthHypergrowthSwarmOrigin#BENCH}: 合流しない・群れごとに消えない)として湧かせる。編成は {@code Hypergrowth swarm design table} のいちばん先のフェーズの
+ *     ({@link HypergrowthSwarmOrigin#BENCH}: 合流しない・群れごとに消えない)として湧かせる。編成は {@code Hypergrowth swarm design table} のいちばん先のフェーズの
  *     地上の編成(アルボラ主体 + スカトゥリウム・スポロフィル・フィロセンス)を振り、群れの上限で区切る。標的は打った人
  *     ({@link HypergrowthSwarm#commandTarget} = 距離の上限なしの狩り)。</li>
  *     <li>湧かせた直後の {@value #WARMUP_TICKS} tick(読み込み・登録の山)を外し、{@value #MEASURE_TICKS} tick(20 秒)の
@@ -61,7 +61,7 @@ import java.util.UUID;
  * エンティティも持たない(ディメンションのキーとプレイヤーの UUID だけ)。
  */
 @EventBusSubscriber(modid = OvergrownVegetation.MODID, bus = EventBusSubscriber.Bus.GAME)
-public final class HypergrowthHypergrowthSwarmBenchCommand {
+public final class HypergrowthSwarmBenchCommand {
 
     /** 測る長さ(tick)= 20 秒。設計 v2 の値。 */
     static final int MEASURE_TICKS = 400;
@@ -116,7 +116,7 @@ public final class HypergrowthHypergrowthSwarmBenchCommand {
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.literal("horde")
                                 .then(Commands.argument("count", IntegerArgumentType.integer(1, MAX_COUNT))
-                                        .executes(HypergrowthHypergrowthSwarmBenchCommand::horde)))));
+                                        .executes(HypergrowthSwarmBenchCommand::horde)))));
     }
 
     private static int horde(CommandContext<CommandSourceStack> ctx) {
@@ -135,8 +135,8 @@ public final class HypergrowthHypergrowthSwarmBenchCommand {
             source.sendFailure(Component.literal("計測用(BENCH)の Mob がまだ " + leftover + " 体います。次の tick に片付くので、少し待ってから打ち直してください"));
             return 0;
         }
-        HypergrowthHypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
-        HypergrowthHypergrowthSwarmTable.Template template = table.template(Integer.MAX_VALUE, HypergrowthSwarm.Kind.GROUND);
+        HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+        HypergrowthSwarmTable.Template template = table.template(Integer.MAX_VALUE, HypergrowthSwarm.Kind.GROUND);
         if (template == null) {
             source.sendFailure(Component.literal("Hypergrowth swarm design table に地上の編成(templates.ground)がありません"));
             return 0;
@@ -166,8 +166,8 @@ public final class HypergrowthHypergrowthSwarmBenchCommand {
     }
 
     /** {@code count} 体を群れの上限で区切って湧かせる。場所が見つからない回が続いても {@code count × 2 + 8} 回で打ち切る。 */
-    private static void spawnHorde(ServerLevel level, ServerPlayer player, int count, HypergrowthHypergrowthSwarmTable.Template template,
-                                   HypergrowthHypergrowthSwarmTable table, Session s) {
+    private static void spawnHorde(ServerLevel level, ServerPlayer player, int count, HypergrowthSwarmTable.Template template,
+                                   HypergrowthSwarmTable table, Session s) {
         RandomSource random = level.random;
         int max = table.maxSize(HypergrowthSwarm.Kind.GROUND);
         int attempts = 0;
@@ -185,7 +185,7 @@ public final class HypergrowthHypergrowthSwarmBenchCommand {
             if (types.isEmpty()) {
                 break;
             }
-            HypergrowthHypergrowthSwarmSpawner.Result result = HypergrowthHypergrowthSwarmSpawner.spawn(level, center, types, HypergrowthHypergrowthSwarmOrigin.BENCH, "", player);
+            HypergrowthSwarmSpawner.Result result = HypergrowthSwarmSpawner.spawn(level, center, types, HypergrowthSwarmOrigin.BENCH, "", player);
             if (result.spawned()) {
                 s.spawned += result.members().size();
                 s.swarms++;
@@ -274,7 +274,7 @@ public final class HypergrowthHypergrowthSwarmBenchCommand {
 
     private static boolean isBench(Entity entity) {
         return entity instanceof Mob mob && mob.getExistingData(ModAttachments.HYPERGROWTH_SWARM)
-                .map(m -> !m.isNone() && m.origin() == HypergrowthHypergrowthSwarmOrigin.BENCH).orElse(false);
+                .map(m -> !m.isNone() && m.origin() == HypergrowthSwarmOrigin.BENCH).orElse(false);
     }
 
     /** 読み込まれている BENCH の Mob の数(全ディメンション)。 */
@@ -335,6 +335,6 @@ public final class HypergrowthHypergrowthSwarmBenchCommand {
         STRAYS.clear();
     }
 
-    private HypergrowthHypergrowthSwarmBenchCommand() {
+    private HypergrowthSwarmBenchCommand() {
     }
 }

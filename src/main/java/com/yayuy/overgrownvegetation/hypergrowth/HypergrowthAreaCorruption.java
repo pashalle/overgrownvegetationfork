@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 
 /**
  * 根({@link HypergrowthRootGrowth})が {@code hypergrowthRootMaxDistance} まで伸びきったあとの<b>面汚染</b>。
- * レイドビーコン({@link com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity})を中心とした
+ * レイドビーコン({@link com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity})を中心とした
  * 半径 {@code hypergrowthAreaCorruptionRadius}(既定100)の球の中のブロックを、<b>近い順に・同じ距離の中では
  * ランダムに</b>汚染していく(ユーザー要望 2026-09-17)。地表だけでなく地下も対象。
  *

@@ -12,12 +12,12 @@ import java.util.UUID;
  * 小規模レイドの「狙い」({@link ModAttachments#HUNT_TARGET})を<b>いつ捨てるか</b>の規則
  * (2026-09-25、ユーザー承認「レイドの見直し」、監査報告 1130 / 1978)。
  *
- * <p><b>小規模レイドそのものは 2026-10-10 にユーザー指定で削除した</b>(起こす仕組み・設定・コマンド)。ここと {@link HypergrowthHypergrowthSmallRaidHuntGoal}・
+ * <p><b>小規模レイドそのものは 2026-10-10 にユーザー指定で削除した</b>(起こす仕組み・設定・コマンド)。ここと {@link HypergrowthSmallRaidHuntGoal}・
  * 狙いの印({@link ModAttachments#HUNT_TARGET})・出どころ {@code small_raid} は<b>わざと残している</b>: 前に湧いた一団が古いセーブに
  * 狙いと永続を持ったまま眠っているので、読み込まれたときに期限切れ・諦めで永続を外して片付けるため。新しく狙いが付くことはもう無い。
  * 群れの経路の「諦める回数」({@link #UNREACHABLE_LEGS})はほかの標的にも使っている。
  *
- * <p>どれも小さな static にしてある。今は {@link HypergrowthHypergrowthSmallRaidHuntGoal} が個体ごとに呼ぶが、次の段階で狩りの寿命を
+ * <p>どれも小さな static にしてある。今は {@link HypergrowthSmallRaidHuntGoal} が個体ごとに呼ぶが、次の段階で狩りの寿命を
  * 一団をまとめて動かす制御役へ移すときに、同じ規則をそのまま呼べるように(状態 = 見失った回数・失敗した区間の数は
  * 呼ぶ側が持つ)。
  *

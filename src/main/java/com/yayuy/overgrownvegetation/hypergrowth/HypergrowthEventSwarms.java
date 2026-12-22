@@ -153,7 +153,7 @@ public final class HypergrowthEventSwarms {
         if (placements.isEmpty()) {
             return 0;
         }
-        int max = Math.max(1, DesignData.swarm().maxSize(kind));
+        int max = Math.max(1, DesignData.hypergrowthSwarm().maxSize(kind));
         int spawned = 0;
         for (int from = 0; from < placements.size(); from += max) {
             List<Placement> chunk = placements.subList(from, Math.min(placements.size(), from + max));
@@ -198,7 +198,7 @@ public final class HypergrowthEventSwarms {
         if (mob == null) {
             return null;
         }
-        mob.setData(ModAttachments.SWARM,
+        mob.setData(ModAttachments.HYPERGROWTH_SWARM,
                 new HypergrowthSwarmMembership(swarm.id(), -1, swarm.origin(), swarm.eventId(), swarm.peak(), swarm.climber()));
         if (beforeAdd != null) {
             beforeAdd.accept(mob);

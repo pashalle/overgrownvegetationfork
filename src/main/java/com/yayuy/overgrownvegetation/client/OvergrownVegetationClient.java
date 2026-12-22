@@ -8,6 +8,8 @@ import com.yayuy.overgrownvegetation.registry.ModBlocks;
 import com.yayuy.overgrownvegetation.registry.ModEntities;
 import com.yayuy.overgrownvegetation.registry.ModItems;
 import com.yayuy.overgrownvegetation.registry.ModMenus;
+import com.yayuy.overgrownvegetation.entity.PhyllosensEntity;
+import com.yayuy.overgrownvegetation.entity.VelophyllEntity;
 import com.yayuy.overgrownvegetation.registry.ModParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
@@ -144,6 +146,8 @@ public final class OvergrownVegetationClient {
         event.registerEntityRenderer(ModEntities.FALCIMNES_WAVE.get(), FalcimnesWaveRenderer::new);
         event.registerEntityRenderer(ModEntities.FALCIMNES_RIFT.get(), FalcimnesRiftRenderer::new);
         event.registerEntityRenderer(ModEntities.ARBORA.get(), ArboraRenderer::new);
+        event.registerEntityRenderer(ModEntities.PHYLLOSENS.get(), PhyllosensRenderer::new);
+        event.registerEntityRenderer(ModEntities.VELOPHYLL.get(), VelophyllRenderer::new);
         event.registerEntityRenderer(ModEntities.FRONT_RAID_BEACON.get(), OvergrownNexusRenderer::new);
         event.registerEntityRenderer(ModEntities.HYPERGROWTH_NEXUS.get(), com.yayuy.overgrownvegetation.client.HypergrowthNexusRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OVERGROWN_LIANA.get(), context -> new CorruptedLianaRenderer());

@@ -111,8 +111,8 @@ public enum HypergrowthSwarmOrigin {
             case SMALL_RAID -> HypergrowthEventMobs.Kind.SMALL_RAID;
             case RAID -> HypergrowthEventMobs.Kind.NEXUS;
             case SIEGE -> HypergrowthEventMobs.Kind.SIEGE;
-            // TD の攻め手(2026-09-25)。eventId = イベントの UUID。生きている攻め手の数はこの印で数える(td/TdTicker)。
-            case TD -> HypergrowthEventMobs.Kind.TD;
+            // TD stays a wire-format origin; no TD scheduler is present in this fork revision.
+            case TD -> null;
             default -> null;
         };
     }

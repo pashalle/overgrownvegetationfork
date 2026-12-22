@@ -3,6 +3,8 @@
   "values": [
     "#overgrown_vegetation:critter_prey",
     "#overgrown_vegetation:critter_hunter",
-    "overgrown_vegetation:blight_fern"
+    "overgrown_vegetation:blight_fern",
+    "#overgrown_vegetation:group_2",
+    "#overgrown_vegetation:group_3"
   ]
 }

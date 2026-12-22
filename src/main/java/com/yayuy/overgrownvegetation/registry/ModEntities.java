@@ -5,6 +5,8 @@ import com.yayuy.overgrownvegetation.data.MobStats;
 import com.yayuy.overgrownvegetation.entity.BlightFernEntity;
 import com.yayuy.overgrownvegetation.entity.FalcimnesEntity;
 import com.yayuy.overgrownvegetation.entity.HiveNodeEntity;
+import com.yayuy.overgrownvegetation.entity.PhyllosensEntity;
+import com.yayuy.overgrownvegetation.entity.VelophyllEntity;
 import com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity;
 import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
 import net.minecraft.core.registries.Registries;
@@ -108,6 +110,28 @@ public final class ModEntities {
                     .noSave()
                     .fireImmune()
                     .build("falcimnes_rift"));
+
+    /** Legacy Phyllosens sentinel tower; preserved under its historic ID. */
+    public static final DeferredHolder<EntityType<?>, EntityType<PhyllosensEntity>> PHYLLOSENS =
+            ENTITY_TYPES.register("phyllosens", () -> EntityType.Builder
+                    .of(PhyllosensEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("phyllosens", 2.6F), MobStats.height("phyllosens", 13.0F))
+                    .spawnDimensionsScale(MobStats.spawnScale("phyllosens"))
+                    .clientTrackingRange(12)
+                    .updateInterval(3)
+                    .fireImmune()
+                    .build("phyllosens"));
+
+    /** Legacy Velophyll flock member; the current flyer implementation is reused. */
+    public static final DeferredHolder<EntityType<?>, EntityType<VelophyllEntity>> VELOPHYLL =
+            ENTITY_TYPES.register("velophyll", () -> EntityType.Builder
+                    .of(VelophyllEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("velophyll", 5.75F), MobStats.height("velophyll", 0.9F))
+                    .spawnDimensionsScale(MobStats.spawnScale("velophyll"))
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("velophyll"));
 
     /**
      * Legacy Hypergrowth nexus. Keep the historical registry ID so existing world entities deserialize

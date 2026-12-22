@@ -69,6 +69,8 @@ public final class HypergrowthEventMobs {
         NEXUS("nexus"),
         /** 小規模レイドの一団。id は狙うプレイヤーの UUID({@link ModAttachments#HUNT_TARGET} と同じ値)。 */
         SMALL_RAID("small_raid"),
+        /** 旧攻城戦イベント。旧パッケージが存在するビルドではその開始時刻で照合する。 */
+        SIEGE("siege"),
         /**
          * TD イベント(森の侵攻、2026-09-25)の攻め手。id はイベントの UUID({@code td/TdData})。
          * 生きている攻め手の数はこの印で数える({@code td/TdTicker}。群れの所属は組み直すたびに変わりうるので使わない)。
@@ -217,8 +219,9 @@ public final class HypergrowthEventMobs {
             case SMALL_RAID -> !id.isEmpty()
                     && id.equals(mob.getExistingData(ModAttachments.HUNT_TARGET).orElse(""))
                     && !HypergrowthSmallRaidHunt.expired(mob, level.getGameTime());
-            // 予告中・侵攻中の TD イベントの id と同じ間だけ続く(終わった・中止した侵攻の攻め手は読み込まれた瞬間に戻す)。
-            case TD -> com.yayuy.overgrownvegetation.td.TdEvents.isLiveEvent(level, id);
+            // These event kinds retain their persisted identity across versions. The optional
+            // TD and Titanica packages are not part of the active fork revision.
+            case SIEGE, TD -> false;
         };
     }
 

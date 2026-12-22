@@ -3,6 +3,9 @@ package com.yayuy.overgrownvegetation.hypergrowth.swarm.goal;
 
 
 import com.yayuy.overgrownvegetation.hypergrowth.HypergrowthEventMobs;
+import com.yayuy.overgrownvegetation.data.DesignData;
+import com.yayuy.overgrownvegetation.block.RepellentLampBlock;
+import com.yayuy.overgrownvegetation.defense.RepellentLamps;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarm;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
@@ -11,6 +14,8 @@ import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmRole;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -49,12 +54,14 @@ public final class HypergrowthSwarmGoals {
 
     /** 点いている忌避灯の半径の中か。灯りが 1 つも無いワールドでは表を 1 回引くだけ。 */
     public static boolean insideLamp(Level level, Vec3 point) {
-        return false;
+        return RepellentLamps.nearestActive(level, point, DesignData.defense().lampRadius()) != null;
     }
 
     /**
      * 壊す壁の輪の立ち位置(塊の中心から ~2.5)が灯りの半径に入りうる余り(ブロック)。仮決め 2026-09-25。
      */
+
+    private static final double BREACH_LAMP_MARGIN = 3.0D;
 
     /**
      * 攻城(TD)で<b>忌避灯を覆っている・灯りの半径のそばの壁を壊している</b>(BREACH)群れか。その間、一員は灯りを避けない
@@ -69,9 +76,20 @@ public final class HypergrowthSwarmGoals {
         if (swarm == null || swarm.mode() != HypergrowthSwarm.Mode.BREACH) {
             return false;
         }
-        // The former RepellentLamp block system is absent from the current fork.
-        // BREACH itself remains a valid Hypergrowth swarm mode.
-        return swarm.breachPos() != null;
+        BlockPos pos = swarm.breachPos();
+        if (pos == null) {
+            return false;
+        }
+        ServerLevel level = swarm.level();
+        LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null) {
+            return false;
+        }
+        if (chunk.getBlockState(pos).getBlock() instanceof RepellentLampBlock) {
+            return true;
+        }
+        return RepellentLamps.nearestActive(level, Vec3.atCenterOf(pos),
+                DesignData.defense().lampRadius() + BREACH_LAMP_MARGIN) != null;
     }
 
     /**

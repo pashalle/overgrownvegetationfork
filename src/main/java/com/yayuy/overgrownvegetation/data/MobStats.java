@@ -601,6 +601,14 @@ public final class MobStats {
             s.eggFit = 29.18;
         }));
 
+        // FrontRaids moved to a distinct entity ID; retain its former attributes under the new key.
+        m.put("front_raid_beacon", stat(s -> {
+            s.maxHealth = 400.0; s.movementSpeed = 0.0; s.knockbackResistance = 1.0; s.armor = 10.0;
+            s.attackDamage = 8.0; s.attackKnockback = 1.0; s.followRange = 40.0; s.scale = 3.0;
+            s.width = 3.0; s.height = 6.5; s.xpReward = 0;
+            s.eggFit = 29.18;
+        }));
+
         // 「過繁茂した(MOB名)」— バニラ属性への上書き分のみ(牛/羊/豚は ATTACK_DAMAGE を明示追加)。
         // 2026-11-08 G1 段階 0: チビゾンビ 0.345・クモ 0.3 はバニラと同じ速さ(11-05 ユーザー)。ほかは旧のまま(元 +0.03〜0.05)。
         // グループ1(媒介種)は<b>もとの Mob より足が速い</b>(ユーザー指定 2026-09-21)。

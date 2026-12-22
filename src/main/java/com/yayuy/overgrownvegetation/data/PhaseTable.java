@@ -1,5 +1,7 @@
 package com.yayuy.overgrownvegetation.data;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,8 +60,10 @@ public final class PhaseTable {
         /** 小さな段(導入 → 定着 → 最盛)の既定の倍率と区切り(2026-11-14)。フェーズごとの {@code stages} が無い欄はここを使う。 */
         public Stages stages;
         /** Legacy Hypergrowth raid wave groups; independent from the current front system. */
+        @SerializedName(value = "hypergrowthWaveGroups", alternate = {"raidWaveGroups"})
         public List<Integer> hypergrowthWaveGroups;
         /** Whether the legacy Hypergrowth raid can start in this phase. */
+        @SerializedName(value = "hypergrowthEnabled", alternate = {"raidEnabled"})
         public Boolean hypergrowthEnabled;
     }
 

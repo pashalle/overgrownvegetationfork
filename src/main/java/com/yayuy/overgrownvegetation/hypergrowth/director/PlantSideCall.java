@@ -49,11 +49,11 @@ public final class PlantSideCall {
         if (ForestDirector.hoarding()) return 0;
         int n = 0;
         for (AbstractParasitizedMonster m : level.getEntitiesOfClass(AbstractParasitizedMonster.class, new AABB(at, at).inflate(radius, 64.0D, radius))) {
-            if (!m.isAlive() || m.isRising() || m.omen() != G1Fate.OMEN_NONE || m.march().active()) continue;
+            if (!m.isAlive() || m.isRising() || m.hypergrowthOmen() != G1Fate.OMEN_NONE || m.hypergrowthMarch().active()) continue;
             if (m.distanceToSqr(at) > radius * radius) continue;
-            G1Fate f = m.fate();
+            G1Fate f = m.hypergrowthFate();
             if (f != null && (f.route() != ForestDirector.Route.NONE || f.scout().active())) continue;
-            m.march().beginTo(target.getX(), target.getZ(), CALL_ID, ticks);
+            m.hypergrowthMarch().beginTo(target.getX(), target.getZ(), CALL_ID, ticks);
             n++;
         }
         for (Listener l : LISTENERS) n += Math.max(0, l.call(level, at, target, radius, ticks));

@@ -119,7 +119,7 @@ public final class ForestDirector extends SavedData implements ForestBudget {
                 return e != null ? Math.max(0.0D, DesignData.mobClass().priceOf(e) * ForestEconomy.priceFactor() - stageZero) : t.costEvolve;
             }
             case ROOTED -> {
-                G1Fate fate = mob.fate();
+                G1Fate fate = mob.hypergrowthFate();
                 var form = fate != null ? fate.rootedForm() : null;
                 var e = form != null ? DesignData.mobClass().get(form.get()) : null;
                 return e != null ? Math.max(0.0D, DesignData.mobClass().priceOf(e) * ForestEconomy.priceFactor() - stageZero) : t.costRooted;
@@ -633,7 +633,7 @@ public final class ForestDirector extends SavedData implements ForestBudget {
                 p -> !p.isSpectator() && !((Player) p).isCreative());
         double playerDist = nearest != null ? nearest.distanceTo(mob) : Double.MAX_VALUE;
         double ageDays = Math.max(0L, level.getGameTime() - bornAt) / 24000.0D;
-        G1Fate fate = mob.fate();
+        G1Fate fate = mob.hypergrowthFate();
         // フェーズで開いていない道は選べない(苗床 F1・根付き F2・進化 F3。DirectorGates)
         Inputs in = new Inputs(G1Fate.developedOf(mob) != null && DirectorGates.open(level, DirectorGates.Gate.EVOLVE),
                 fate != null && fate.rootedForm() != null && DirectorGates.open(level, DirectorGates.Gate.ROOTED) && rootRoom(level, mob.blockPosition()),

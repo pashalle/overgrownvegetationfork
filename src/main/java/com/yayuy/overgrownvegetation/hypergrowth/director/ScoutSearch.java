@@ -342,7 +342,7 @@ public final class ScoutSearch extends SavedData {
             if (body instanceof AbstractParasitizedMonster m && m.isAlive()) {
                 e.x = m.getX();
                 e.z = m.getZ();
-                if (!m.fate().scout().active()) { // 体が使いを終えた
+                if (!m.hypergrowthFate().scout().active()) { // 体が使いを終えた
                     finish(e);
                     explorers.remove(i);
                 }
@@ -410,8 +410,8 @@ public final class ScoutSearch extends SavedData {
             Entity body = e.body != null ? level.getEntity(e.body) : null;
             if (body != null && body.isAlive()) {
                 if (d > t.dematerializeBlocks) { // 体を戻す(司令塔の側で続きを進める)。体の進みを写す
-                    if (body instanceof AbstractParasitizedMonster m && m.fate() != null) {
-                        G1Scout.Phase ph = m.fate().scout().phase();
+                    if (body instanceof AbstractParasitizedMonster m && m.hypergrowthFate() != null) {
+                        G1Scout.Phase ph = m.hypergrowthFate().scout().phase();
                         if (ph == G1Scout.Phase.LEAVE) e.leg = Leg.BACK;
                         else if (ph == G1Scout.Phase.WATCH && e.leg == Leg.GO) {
                             e.leg = Leg.WATCH;
@@ -459,13 +459,13 @@ public final class ScoutSearch extends SavedData {
         AbstractParasitizedMonster m = s.entityType().create(level);
         if (m == null) return;
         m.moveTo(x + 0.5D, y, z + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
-        if (!level.noCollision(m) || m.fate() == null) {
+        if (!level.noCollision(m) || m.hypergrowthFate() == null) {
             m.discard();
             return;
         }
         level.addFreshEntity(m);
         double gx = e.leg == Leg.BACK ? e.sx : e.tx, gz = e.leg == Leg.BACK ? e.sz : e.tz;
-        m.fate().scout().beginExplore(gx, gz, e.leg == Leg.BACK);
+        m.hypergrowthFate().scout().beginExplore(gx, gz, e.leg == Leg.BACK);
         ForestVision.addBaseScout(m);
         e.body = m.getUUID();
     }

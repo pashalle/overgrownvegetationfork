@@ -39,7 +39,7 @@ public final class RaidKeepAlive {
         // 前は歩いている・襲撃の印の G1 だけ残った)
         if (m.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL && m instanceof net.minecraft.world.entity.monster.Monster) return false;
         if (PlantMarch.active(m)) return true;
-        if (m instanceof AbstractParasitizedMonster g1 && g1.march().active()) return true;
+        if (m instanceof AbstractParasitizedMonster g1 && g1.hypergrowthMarch().active()) return true;
         if (!(m.level() instanceof ServerLevel level)) return false;
         if (m.getTags().contains(HoardRaids.TAG) && HoardRaids.active()) return true;
         return m.getTags().contains(LargeRaids.ATTACKER_TAG) && ForestDirector.get(level).mood() == ForestDirector.Mood.LARGE;

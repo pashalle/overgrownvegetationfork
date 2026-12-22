@@ -135,12 +135,12 @@ public final class ForestMoods {
         boolean evolveOpen = DirectorGates.open(level, DirectorGates.Gate.EVOLVE);
         for (AbstractParasitizedMonster m : list) {
             if (!evolveOpen || evolved >= t.burstMax || !d.tryPay(level, price)) break;
-            m.fate().beginEvolve();
-            m.fate().markPaid(price);
+            m.hypergrowthFate().beginEvolve();
+            m.hypergrowthFate().markPaid(price);
             // 認識した拠点のそばなら、進化した後に拠点へ向かう(弱い方角から)
             BaseMemory.Base near = ForestDirector.nearestRecognized(level, m.getX(), m.getZ());
             if (near != null) {
-                m.march().beginFlank(near, DesignData.director().base.flankShare * DirectorGates.strength(level, DirectorGates.Gate.RAID), random);
+                m.hypergrowthMarch().beginFlank(near, DesignData.director().base.flankShare * DirectorGates.strength(level, DirectorGates.Gate.RAID), random);
             }
             evolved++;
         }

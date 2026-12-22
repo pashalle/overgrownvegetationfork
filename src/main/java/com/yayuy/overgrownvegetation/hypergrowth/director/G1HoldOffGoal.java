@@ -34,8 +34,8 @@ public final class G1HoldOffGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!RaidScales.holdingOff() || G1Fate.retaliating(mob) || mob.isRising() || mob.omen() != G1Fate.OMEN_NONE) return false;
-        G1Fate f = mob.fate();
+        if (!RaidScales.holdingOff() || G1Fate.retaliating(mob) || mob.isRising() || mob.hypergrowthOmen() != G1Fate.OMEN_NONE) return false;
+        G1Fate f = mob.hypergrowthFate();
         if (f != null && (f.route() != ForestDirector.Route.NONE || f.scout().active())) return false;
         HoardTable t = DesignData.director().hoard;
         watched = mob.level().getNearestPlayer(mob.getX(), mob.getY(), mob.getZ(), t.holdMaxBlocks + 24.0D,

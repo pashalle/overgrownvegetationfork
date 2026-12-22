@@ -277,7 +277,7 @@ public final class EconomySoak {
             else if (m.getPersistentData().contains(com.yayuy.overgrownvegetation.hypergrowth.horde.VirtualHordes.UNIT_KEY)) kind = -1; // 前線の住人(守る・広げる・建てる)は撃退の数に入れない
             else if (m.getTags().contains(LargeRaids.ATTACKER_TAG)) kind = 2;
             else if (m.getTags().contains(HoardRaids.TAG)) kind = 1;
-            else if (m instanceof AbstractParasitizedMonster a && a.march() != null && a.march().active()) kind = 0;
+            else if (m instanceof AbstractParasitizedMonster a && a.hypergrowthMarch() != null && a.hypergrowthMarch().active()) kind = 0;
             else if (com.yayuy.overgrownvegetation.hypergrowth.spawn.PlantMarch.active(m)) kind = 3;
             if (kind < 0) continue;
             // 11-22: 計測の追い払いは撃破の点に入れない(1 万体の大襲撃を倒すと閾値の何倍もの点が入り、フェーズの日を測れない)。倒したのはプレイヤーのまま(偵察・森の覚えのため)

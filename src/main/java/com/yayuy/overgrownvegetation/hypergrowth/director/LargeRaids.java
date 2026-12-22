@@ -294,7 +294,7 @@ public final class LargeRaids {
                 n += com.yayuy.overgrownvegetation.drift.DriftRaids.ferry(level, b.centerX(), b.centerZ(), random, Math.min(room, t.spawnPerStep) - i, price,
                         (p, rnd) -> RaidSpawns.spawnAttacker(level, p, developed, rnd), mob -> {
                             mob.addTag(ATTACKER_TAG);
-                            if (mob instanceof AbstractParasitizedMonster am) am.march().beginFlank(b, flank, random);
+                            if (mob instanceof AbstractParasitizedMonster am) am.hypergrowthMarch().beginFlank(b, flank, random);
                         });
                 break;
             }
@@ -302,7 +302,7 @@ public final class LargeRaids {
             if (m == null) continue;
             d.tryPay(level, price);
             m.addTag(ATTACKER_TAG);
-            m.march().beginFlank(b, flank, random);
+            m.hypergrowthMarch().beginFlank(b, flank, random);
             n++;
         }
         if (scaled(d)) scaledTotal += n;

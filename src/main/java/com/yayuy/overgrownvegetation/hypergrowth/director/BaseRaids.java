@@ -118,7 +118,7 @@ public final class BaseRaids {
         List<AbstractParasitizedMonster> zeros = new ArrayList<>();
         List<AbstractParasitizedMonster> developed = new ArrayList<>();
         for (AbstractParasitizedMonster m : level.getEntitiesOfClass(AbstractParasitizedMonster.class, box)) {
-            if (!m.isAlive() || m.march().active() || m.isRising()) continue;
+            if (!m.isAlive() || m.hypergrowthMarch().active() || m.isRising()) continue;
             double dx = m.getX() - b.centerX(), dz = m.getZ() - b.centerZ();
             double d2 = dx * dx + dz * dz;
             if (d2 > r * r || d2 < t.raidFromMinBlocks * t.raidFromMinBlocks) continue;
@@ -256,12 +256,12 @@ public final class BaseRaids {
     private static void go(AbstractParasitizedMonster m, BaseMemory.Base b, double flank, RandomSource random) {
         if (waveTag != null) m.addTag(waveTag);
         com.yayuy.overgrownvegetation.hypergrowth.spawn.EnemySpawns.release(m); // 縁・地下の印を外す(縁の上限・片付けから外す。見直し ②4)
-        m.march().beginFlank(b, flank, random);
+        m.hypergrowthMarch().beginFlank(b, flank, random);
     }
 
     private static void beginEvolveMarch(ForestDirector director, AbstractParasitizedMonster m, BaseMemory.Base b, double flank, double cost, RandomSource random) {
-        m.fate().beginEvolve();
-        m.fate().markPaid(cost);
+        m.hypergrowthFate().beginEvolve();
+        m.hypergrowthFate().markPaid(cost);
         go(m, b, flank, random); // 進化で入れ替わるときに引き継ぐ(G1Fate#finishEvolve)
         director.record(ForestDirector.Route.EVOLVE, m.species().key() + " → 進化(拠点 #" + b.id() + " へ送るため)");
     }
@@ -371,7 +371,7 @@ public final class BaseRaids {
         BaseMemory.Base b = ForestDirector.nearestRecognized(level, mob.getX(), mob.getZ());
         if (b == null) return false;
         if (mob instanceof AbstractParasitizedMonster g1) {
-            g1.march().begin(b);
+            g1.hypergrowthMarch().begin(b);
             return true;
         }
         for (Marcher m : MARCHERS) {

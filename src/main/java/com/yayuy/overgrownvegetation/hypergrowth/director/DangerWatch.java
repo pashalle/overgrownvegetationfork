@@ -85,7 +85,7 @@ public final class DangerWatch {
         AABB box = new AABB(d.x() - r, level.getMinBuildHeight(), d.z() - r, d.x() + r, level.getMaxBuildHeight(), d.z() + r);
         List<AbstractParasitizedMonster> dev = new ArrayList<>(), zeros = new ArrayList<>();
         for (AbstractParasitizedMonster m : level.getEntitiesOfClass(AbstractParasitizedMonster.class, box)) {
-            if (!m.isAlive() || m.march().active() || m.isRising()) continue;
+            if (!m.isAlive() || m.hypergrowthMarch().active() || m.isRising()) continue;
             double dx = m.getX() - d.x(), dz = m.getZ() - d.z(), d2 = dx * dx + dz * dz;
             if (d2 > r * r || d2 < k.dangerFromMinBlocks * k.dangerFromMinBlocks) continue;
             if (!level.isPositionEntityTicking(m.blockPosition())) continue;
@@ -100,7 +100,7 @@ public final class DangerWatch {
         int sent = 0;
         for (AbstractParasitizedMonster m : dev) {
             if (sent >= want) break;
-            m.march().beginTo(d.x(), d.z(), -1);
+            m.hypergrowthMarch().beginTo(d.x(), d.z(), -1);
             sent++;
         }
         int evolved = 0;
@@ -108,9 +108,9 @@ public final class DangerWatch {
         double price = ForestDirector.stagePrice(DesignData.director().costEvolve, DirectorGates.strength(level, DirectorGates.Gate.EVOLVE));
         for (AbstractParasitizedMonster m : zeros) {
             if (sent + evolved >= want || !director.tryPay(level, price)) break;
-            m.fate().beginEvolve();
-            m.fate().markPaid(price);
-            m.march().beginTo(d.x(), d.z(), -1); // 進化で入れ替わるときに引き継ぐ
+            m.hypergrowthFate().beginEvolve();
+            m.hypergrowthFate().markPaid(price);
+            m.hypergrowthMarch().beginTo(d.x(), d.z(), -1); // 進化で入れ替わるときに引き継ぐ
             evolved++;
         }
         if (sent + evolved > 0) {

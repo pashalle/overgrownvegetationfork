@@ -70,6 +70,8 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
     /** 司令塔が決めた変化の前兆(0 = 無し、1 = 進化の前の震え。2026-11-13)。 */
     private static final EntityDataAccessor<Integer> OMEN =
             SynchedEntityData.defineId(AbstractParasitizedMonster.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HYPERGROWTH_OMEN =
+            SynchedEntityData.defineId(AbstractParasitizedMonster.class, EntityDataSerializers.INT);
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -165,12 +167,15 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.hypergrowth.director.G1WalkAwayGoal(this));
-        // 司令塔の偵察に出された個体は、拠点を眺めに行って帰る(第 2 段、2026-11-14)
         this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.hypergrowth.director.G1ScoutGoal(this));
-        // 森が貯めている間は、襲わず遠巻きにうろつく(第 3 段「貯めて一気に使う」。1 段目も持つ)
         this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.hypergrowth.director.G1HoldOffGoal(this));
-        // 司令塔が認識した拠点へ送り込まれた個体は、拠点へ歩く(獲物がいればそちらが先。1 段目も持つ)
         this.goalSelector.addGoal(3, new com.yayuy.overgrownvegetation.hypergrowth.director.G1MarchGoal(this));
+        // 司令塔の偵察に出された個体は、拠点を眺めに行って帰る(第 2 段、2026-11-14)
+        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.director.G1ScoutGoal(this));
+        // 森が貯めている間は、襲わず遠巻きにうろつく(第 3 段「貯めて一気に使う」。1 段目も持つ)
+        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.director.G1HoldOffGoal(this));
+        // 司令塔が認識した拠点へ送り込まれた個体は、拠点へ歩く(獲物がいればそちらが先。1 段目も持つ)
+        this.goalSelector.addGoal(3, new com.yayuy.overgrownvegetation.director.G1MarchGoal(this));
         if (attacks()) {
             this.goalSelector.addGoal(2, new G1StrikeGoal(this));
         }
@@ -198,19 +203,20 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
         builder.define(RISING, 0);
         builder.define(ACTION, ACTION_NONE);
         builder.define(OMEN, 0);
+        builder.define(HYPERGROWTH_OMEN, 0);
     }
 
     // ------------------------------------------------------------------ 司令塔(2026-11-13、第 1 段)
     /** 司令塔との約束(見に来る時刻・決まった道)。持たない個体(1 段目・ゴーレム・ウォーデン)は null。作るのは最初に要るとき。 */
     @Nullable
-    private com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate fate;
+    private com.yayuy.overgrownvegetation.director.G1Fate fate;
     private boolean fateChecked;
     /** 前兆が始まってからの tick(クライアントだけ。震えと膨らみの強さ)。 */
     private int omenClientTicks;
 
     /** 司令塔が見に来る個体か。既定は「1 段目のある種の段階 0」。 */
     protected boolean directorVisits() {
-        return com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate.developedOf(this) != null;
+        return com.yayuy.overgrownvegetation.director.G1Fate.developedOf(this) != null;
     }
 
     /**
@@ -240,28 +246,62 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
 
     /** 司令塔との約束。持たない個体は null。 */
     @Nullable
-    public com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate fate() {
+    public com.yayuy.overgrownvegetation.director.G1Fate fate() {
         if (!fateChecked) {
             fateChecked = true;
-            fate = directorVisits() ? new com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate(this) : null;
+            fate = directorVisits() ? new com.yayuy.overgrownvegetation.director.G1Fate(this) : null;
         }
         return fate;
     }
 
     /** 拠点へ攻めて行く使い(司令塔 第 2 段。段階 0 も 1 段目も持つ)。 */
-    private final com.yayuy.overgrownvegetation.hypergrowth.director.G1March march = new com.yayuy.overgrownvegetation.hypergrowth.director.G1March();
+    private final com.yayuy.overgrownvegetation.director.G1March march = new com.yayuy.overgrownvegetation.director.G1March();
 
-    public com.yayuy.overgrownvegetation.hypergrowth.director.G1March march() {
+    public com.yayuy.overgrownvegetation.director.G1March march() {
         return march;
+    }
+
+    // Hypergrowth keeps a second, independent G1 controller state. Current Front state remains above.
+    @Nullable
+    private com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate hypergrowthFate;
+    private boolean hypergrowthFateChecked;
+    private final com.yayuy.overgrownvegetation.hypergrowth.director.G1March hypergrowthMarch =
+            new com.yayuy.overgrownvegetation.hypergrowth.director.G1March();
+
+    protected boolean hypergrowthDirectorVisits() {
+        return com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate.developedOf(this) != null;
+    }
+
+    @Nullable
+    public com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate hypergrowthFate() {
+        if (!hypergrowthFateChecked) {
+            hypergrowthFateChecked = true;
+            hypergrowthFate = hypergrowthDirectorVisits()
+                    ? new com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate(this) : null;
+        }
+        return hypergrowthFate;
+    }
+
+    public com.yayuy.overgrownvegetation.hypergrowth.director.G1March hypergrowthMarch() {
+        return hypergrowthMarch;
     }
 
     /** 前兆の種類({@code G1Fate.OMEN_*}。0 = 無し)。前兆の間は立ち止まる。 */
     public int omen() {
-        return this.entityData.get(OMEN);
+        int current = this.entityData.get(OMEN);
+        return current != 0 ? current : this.entityData.get(HYPERGROWTH_OMEN);
     }
 
     public void setOmen(int omen) {
         this.entityData.set(OMEN, omen);
+    }
+
+    public int hypergrowthOmen() {
+        return this.entityData.get(HYPERGROWTH_OMEN);
+    }
+
+    public void setHypergrowthOmen(int omen) {
+        this.entityData.set(HYPERGROWTH_OMEN, omen);
     }
 
     /** 前兆が始まってからの tick(クライアント。描画の間を埋める)。 */
@@ -300,7 +340,7 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
     /** 起き上がりの間は AI を止める(Mob#isEffectiveAi が見る)。 */
     @Override
     public boolean isNoAi() {
-        return super.isNoAi() || isRising() || omen() != 0; // 前兆の間も立ち止まる(司令塔、11-13)
+        return super.isNoAi() || isRising() || omen() != 0 || hypergrowthOmen() != 0; // 前兆の間も立ち止まる(司令塔、11-13)
     }
 
     @Override
@@ -309,10 +349,14 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
         RisingSupport.tick(this, RISING);
         if (level().isClientSide()) {
             omenClientTicks = omen() != 0 ? omenClientTicks + 1 : 0;
-        } else if (fate() != null) {
-            fate.tick(); // 進化の前兆・入れ替えと偵察
+        } else {
+            if (fate() != null) fate.tick();
+            if (hypergrowthFate() != null) hypergrowthFate.tick();
         }
-        if (!level().isClientSide()) march.step(position()); // 拠点へ向かう使いの時間と着いたか(第 2 段)
+        if (!level().isClientSide()) {
+            march.step(position());
+            hypergrowthMarch.step(position());
+        }
         if (stunTicks > 0 && !level().isClientSide()) {
             stunTicks--;
             getNavigation().stop();
@@ -356,6 +400,10 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
         tag.putInt("Rising", RisingSupport.remaining(this, RISING));
         if (fate() != null) fate.save(tag);
         march.save(tag);
+        CompoundTag hypergrowthState = new CompoundTag();
+        if (hypergrowthFate() != null) hypergrowthFate.save(hypergrowthState);
+        hypergrowthMarch.save(hypergrowthState);
+        if (!hypergrowthState.isEmpty()) tag.put("HypergrowthState", hypergrowthState);
         // バニラは isNoAi() が真なら NoAI を保存し、読み込みで本物の印にする。起き上がり・前兆・evolve_in の途中で保存された個体が
         // 読み込み後ずっと固まらないように、一時的に止まっているだけなら書かない(2026-11-13)
         if (!super.isNoAi()) tag.remove("NoAI");
@@ -367,6 +415,9 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
         this.entityData.set(RISING, tag.getInt("Rising"));
         if (fate() != null) fate.load(tag);
         march.load(tag);
+        CompoundTag hypergrowthState = tag.getCompound("HypergrowthState");
+        if (hypergrowthFate() != null) hypergrowthFate.load(hypergrowthState);
+        hypergrowthMarch.load(hypergrowthState);
     }
 
     // ------------------------------------------------------------------ アニメ

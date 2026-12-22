@@ -161,8 +161,8 @@ public final class DirectorCommand {
         ServerLevel level = source.getLevel();
         int n = 0;
         for (AbstractParasitizedMonster m : stageZero(source, radius)) {
-            if (m.fate().route() == ForestDirector.Route.NONE && !m.isRising()) {
-                m.fate().beginNursery();
+            if (m.hypergrowthFate().route() == ForestDirector.Route.NONE && !m.isRising()) {
+                m.hypergrowthFate().beginNursery();
                 ForestDirector.get(level).record(ForestDirector.Route.NURSERY, m.species().key() + " → 苗床(コマンド)");
                 n++;
             }
@@ -180,8 +180,8 @@ public final class DirectorCommand {
         ServerLevel level = source.getLevel();
         int n = 0;
         for (AbstractParasitizedMonster m : stageZero(source, radius)) {
-            if (m.fate().route() == ForestDirector.Route.NONE && !m.isRising()) {
-                m.fate().beginRooted();
+            if (m.hypergrowthFate().route() == ForestDirector.Route.NONE && !m.isRising()) {
+                m.hypergrowthFate().beginRooted();
                 ForestDirector.get(level).record(ForestDirector.Route.ROOTED, m.species().key() + " → 根付き(コマンド)");
                 n++;
             }
@@ -196,7 +196,7 @@ public final class DirectorCommand {
         List<AbstractParasitizedMonster> out = new ArrayList<>();
         for (AbstractParasitizedMonster m : source.getLevel().getEntitiesOfClass(AbstractParasitizedMonster.class,
                 AABB.ofSize(source.getPosition(), radius * 2, radius * 2, radius * 2))) {
-            if (m.isAlive() && m.fate() != null) out.add(m);
+            if (m.isAlive() && m.hypergrowthFate() != null) out.add(m);
         }
         return out;
     }
@@ -221,7 +221,7 @@ public final class DirectorCommand {
         long now = level.getGameTime();
         List<AbstractParasitizedMonster> near = stageZero(source, 32);
         for (AbstractParasitizedMonster m : near) {
-            G1Fate f = m.fate();
+            G1Fate f = m.hypergrowthFate();
             String when = f.route() != ForestDirector.Route.NONE ? f.route().label + "の途中"
                     : f.nextVisit() < 0L ? "まだ決めていない"
                     : String.format(Locale.ROOT, "あと %.1f 分", Math.max(0L, f.nextVisit() - now) / 1200.0D);
@@ -461,7 +461,7 @@ public final class DirectorCommand {
             return 0;
         }
         final AbstractParasitizedMonster scout = pick;
-        scout.fate().scout().begin(b);
+        scout.hypergrowthFate().scout().begin(b);
         m.scoutSent(b, day, server.overworld().getRandom(), !DirectorGates.open(server.overworld(), DirectorGates.Gate.RECOGNIZE));
         source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "%s(%.0f, %.0f, %.0f)を拠点 #%d の偵察に出した",
                 scout.species().key(), scout.getX(), scout.getY(), scout.getZ(), b.id())), true);
@@ -518,8 +518,8 @@ public final class DirectorCommand {
         long now = source.getLevel().getGameTime();
         int n = 0;
         for (AbstractParasitizedMonster m : stageZero(source, radius)) {
-            if (m.fate().route() == ForestDirector.Route.NONE) {
-                m.fate().setNextVisit(now);
+            if (m.hypergrowthFate().route() == ForestDirector.Route.NONE) {
+                m.hypergrowthFate().setNextVisit(now);
                 n++;
             }
         }
@@ -532,8 +532,8 @@ public final class DirectorCommand {
         ServerLevel level = source.getLevel();
         int n = 0;
         for (AbstractParasitizedMonster m : stageZero(source, radius)) {
-            if (m.fate().route() == ForestDirector.Route.NONE && !m.isRising()) {
-                m.fate().beginEvolve();
+            if (m.hypergrowthFate().route() == ForestDirector.Route.NONE && !m.isRising()) {
+                m.hypergrowthFate().beginEvolve();
                 ForestDirector.get(level).record(ForestDirector.Route.EVOLVE, m.species().key() + " → 進化(コマンド)");
                 n++;
             }

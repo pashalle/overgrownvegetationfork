@@ -200,7 +200,7 @@ public final class G1Fate {
             beginEvolve();
             // 認識した拠点のそばで進化した個体は、拠点へ向かう(D-8。距離は evolveBaseBlocks)
             BaseMemory.Base near = ForestDirector.nearestRecognized(level, mob.getX(), mob.getZ());
-            if (near != null) mob.march().begin(near);
+            if (near != null) mob.hypergrowthMarch().begin(near);
         } else if (d.route() == Route.ROOTED) {
             beginRooted();
         } else if (d.route() == Route.NURSERY) {
@@ -223,7 +223,7 @@ public final class G1Fate {
         omenLeft = DesignData.director().evolveOmenTicks;
         noRoomTries = 0;
         mob.getNavigation().stop();
-        mob.setOmen(OMEN_EVOLVE);
+        mob.setHypergrowthOmen(OMEN_EVOLVE);
     }
 
     private void finishEvolve(ServerLevel level) {
@@ -254,7 +254,7 @@ public final class G1Fate {
         }
         if (mob.isPersistenceRequired()) next.setPersistenceRequired();
         next.setTarget(mob.getTarget());
-        next.march().copyFrom(mob.march()); // 拠点へ送られる途中の個体は、進化した後も向かう(第 2 段)
+        next.hypergrowthMarch().copyFrom(mob.hypergrowthMarch()); // 拠点へ送られる途中の個体は、進化した後も向かう(第 2 段)
         // 襲撃の印(大きな襲撃・貯めた襲撃。11-16)は引き継ぐ。縁・地下の印は引き継がない(進化体は縁の上限にも片付けにも入れない。見直し ②4)
         for (String tag : mob.getTags()) {
             if (tag.startsWith("ov_") && !com.yayuy.overgrownvegetation.hypergrowth.spawn.EnemySpawns.isSpawnTag(tag)) next.addTag(tag);
@@ -412,7 +412,7 @@ public final class G1Fate {
 
     /** 森から離れて歩いている最中か(根を下ろす前)。 */
     public boolean walkingAway() {
-        return (route == Route.ROOTED || route == Route.NURSERY) && mob.omen() == OMEN_NONE;
+        return (route == Route.ROOTED || route == Route.NURSERY) && mob.hypergrowthOmen() == OMEN_NONE;
     }
 
     /**
@@ -427,7 +427,7 @@ public final class G1Fate {
     }
 
     private void tickRooted(ServerLevel level, DirectorTable t) {
-        if (mob.omen() == OMEN_ROOT) {
+        if (mob.hypergrowthOmen() == OMEN_ROOT) {
             if (--omenLeft <= 0) finishRooted(level);
             return;
         }
@@ -440,7 +440,7 @@ public final class G1Fate {
                 && mob.onGround() && !mob.isPassenger() && !mob.isVehicle()) {
             omenLeft = t.rootOmenTicks;
             mob.getNavigation().stop();
-            mob.setOmen(OMEN_ROOT);
+            mob.setHypergrowthOmen(OMEN_ROOT);
             return;
         }
         // 時間切れの後も根を下ろせない(水に浮いている・背負われている・宙にいる)まま長く経ったら、やめて予算を戻す
@@ -464,7 +464,7 @@ public final class G1Fate {
             // 別の所でやり直す(本物の地形で、4 体中 2 体がここで諦めていた。11-13)。何か所も駄目なら、やめて予算を戻す
             if (++noRoomTries <= NO_ROOM_SITES) {
                 omenLeft = 0;
-                mob.setOmen(OMEN_NONE);
+                mob.setHypergrowthOmen(OMEN_NONE);
                 retryAfterWalked = walkedTicks + NO_ROOM_WALK;
             } else {
                 cancel(level);
@@ -497,7 +497,7 @@ public final class G1Fate {
         }
         route = Route.NONE;
         omenLeft = 0;
-        mob.setOmen(OMEN_NONE);
+        mob.setHypergrowthOmen(OMEN_NONE);
         nextVisit = level.getGameTime() + revisitDelay(DesignData.director(), mob.getRandom());
     }
 
@@ -529,7 +529,7 @@ public final class G1Fate {
         f.putLong("NextVisit", nextVisit);
         f.putString("Route", route.name());
         f.putInt("OmenLeft", omenLeft);
-        f.putInt("Omen", mob.omen());
+        f.putInt("Omen", mob.hypergrowthOmen());
         f.putDouble("AwayWanted", awayWanted);
         f.putInt("Walked", walkedTicks);
         f.putBoolean("Paid", paid);
@@ -554,7 +554,7 @@ public final class G1Fate {
         noRoomTries = f.getInt("NoRoomTries");
         retryAfterWalked = f.getInt("RetryWalked");
         scout.load(f);
-        mob.setOmen(route == Route.EVOLVE ? OMEN_EVOLVE : route == Route.ROOTED || route == Route.NURSERY ? f.getInt("Omen") : OMEN_NONE);
+        mob.setHypergrowthOmen(route == Route.EVOLVE ? OMEN_EVOLVE : route == Route.ROOTED || route == Route.NURSERY ? f.getInt("Omen") : OMEN_NONE);
     }
 
     // ---------------------------------------------------------------- テスト用

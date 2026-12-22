@@ -31,7 +31,7 @@ public final class G1ScoutGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        G1Fate fate = mob.fate();
+        G1Fate fate = mob.hypergrowthFate();
         return fate != null && fate.scout().active() && !G1Fate.retaliating(mob);
     }
 
@@ -58,7 +58,7 @@ public final class G1ScoutGoal extends Goal {
     @Override
     public void tick() {
         if (mob.getTarget() != null) mob.setTarget(null);
-        G1Scout s = mob.fate().scout();
+        G1Scout s = mob.hypergrowthFate().scout();
         if (s.phase() == G1Scout.Phase.WATCH) {
             mob.getNavigation().stop();
             Player p = mob.level().getNearestPlayer(mob.getX(), mob.getY(), mob.getZ(), LOOK_RANGE,

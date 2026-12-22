@@ -90,7 +90,7 @@ public final class ForestVision {
 
     static boolean nearScout(ServerLevel level, BlockPos pos, double r) {
         double r2 = r * r;
-        BASE_SCOUTS.removeIf(m -> !m.isAlive() || m.fate() == null || !m.fate().scout().active());
+        BASE_SCOUTS.removeIf(m -> !m.isAlive() || m.hypergrowthFate() == null || !m.hypergrowthFate().scout().active());
         for (AbstractParasitizedMonster m : BASE_SCOUTS) {
             if (m.level() != level) continue;
             double dx = m.getX() - (pos.getX() + 0.5D), dz = m.getZ() - (pos.getZ() + 0.5D);

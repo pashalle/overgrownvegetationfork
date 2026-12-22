@@ -516,7 +516,7 @@ public final class EnemySpawns {
             if (m.level() != level) continue;
             if (m.hasCustomName() || m.isPassenger() || m.isVehicle() || m.isLeashed()) continue;
             // 拠点へ向かう・司令塔が道(進化・根付き・苗床)を決めた G1 は片付けない(予算を払っているので。見直し ②4)
-            if (m instanceof AbstractParasitizedMonster g1 && (g1.march().active() || g1.fate() != null && g1.fate().route() != com.yayuy.overgrownvegetation.hypergrowth.director.ForestDirector.Route.NONE)) continue;
+            if (m instanceof AbstractParasitizedMonster g1 && (g1.hypergrowthMarch().active() || g1.hypergrowthFate() != null && g1.hypergrowthFate().route() != com.yayuy.overgrownvegetation.hypergrowth.director.ForestDirector.Route.NONE)) continue;
             boolean near = false;
             for (ServerPlayer p : level.players()) {
                 if (!p.isSpectator() && p.distanceToSqr(m) < far * far) {

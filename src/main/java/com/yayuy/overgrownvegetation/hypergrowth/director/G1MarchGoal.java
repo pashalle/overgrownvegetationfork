@@ -26,9 +26,9 @@ public final class G1MarchGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!mob.march().active()) return false;
+        if (!mob.hypergrowthMarch().active()) return false;
         if (mob.getTarget() != null && mob.getTarget().isAlive()) return false;
-        G1Fate f = mob.fate();
+        G1Fate f = mob.hypergrowthFate();
         // 司令塔が根付き・苗床・進化に決めた個体はそちらが先
         return f == null || (f.route() == ForestDirector.Route.NONE && !f.scout().active());
     }
@@ -55,7 +55,7 @@ public final class G1MarchGoal extends Goal {
 
     @Override
     public void tick() {
-        G1March m = mob.march();
+        G1March m = mob.hypergrowthMarch();
         if (!m.active()) {
             mob.getNavigation().stop();
             return;

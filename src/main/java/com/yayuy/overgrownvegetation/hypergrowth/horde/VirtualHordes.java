@@ -534,7 +534,7 @@ public final class VirtualHordes extends SavedData {
 
     /** 本物にしたとき行進させる(G2・G3 は拠点への行進 {@link PlantMarch}、G1 は G1 の行進 {@code G1March#beginTo})。 */
     static void beginMarch(Mob m, int baseId, double tx, double tz) {
-        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) g1.march().beginTo(tx, tz, baseId);
+        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) g1.hypergrowthMarch().beginTo(tx, tz, baseId);
         else PlantMarch.begin(m, baseId, tx, tz);
     }
 
@@ -545,19 +545,19 @@ public final class VirtualHordes extends SavedData {
 
     /** 行進しているか(戻してよい条件の 1 つ)。 */
     static boolean marching(Mob m) {
-        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) return g1.march().active();
+        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) return g1.hypergrowthMarch().active();
         return PlantMarch.active(m);
     }
 
     /** 行進の行き先(無ければ null)。 */
     @Nullable
     static net.minecraft.world.phys.Vec3 marchTarget(Mob m) {
-        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) return g1.march().active() ? g1.march().target(m.getY()) : null;
+        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) return g1.hypergrowthMarch().active() ? g1.hypergrowthMarch().target(m.getY()) : null;
         return PlantMarch.target(m);
     }
 
     static int marchBase(Mob m) {
-        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) return g1.march().baseId();
+        if (m instanceof com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster g1) return g1.hypergrowthMarch().baseId();
         return PlantMarch.baseId(m);
     }
 

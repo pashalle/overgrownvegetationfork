@@ -120,7 +120,7 @@ public final class BaseWatch {
                 memory.scoutNotFound(b, day);
                 continue;
             }
-            pick.fate().scout().begin(b);
+            pick.hypergrowthFate().scout().begin(b);
             com.yayuy.overgrownvegetation.hypergrowth.spawn.EnemySpawns.release(pick); // 縁・地下の印を外す(縁の上限・片付けから外す。見直し ②4)
             memory.scoutSent(b, day, level.getRandom(), !DirectorGates.open(level, DirectorGates.Gate.RECOGNIZE)); // F4 は 1〜2 日おき
             ForestDirector.get(level).note(String.format(java.util.Locale.ROOT,
@@ -218,16 +218,16 @@ public final class BaseWatch {
 
     /** 偵察に出せる段階 0 か(道が決まっていない・使いの途中でない・起き上がりや前兆の途中でない・戦っていない)。 */
     public static boolean canScout(AbstractParasitizedMonster m) {
-        G1Fate f = m.fate();
+        G1Fate f = m.hypergrowthFate();
         return m.isAlive() && f != null && f.route() == ForestDirector.Route.NONE && !f.scout().active() && !m.isRising()
-                && m.omen() == G1Fate.OMEN_NONE && !m.isPassenger() && !G1Fate.inCombat(m);
+                && m.hypergrowthOmen() == G1Fate.OMEN_NONE && !m.isPassenger() && !G1Fate.inCombat(m);
     }
 
     /** 偵察が倒された: プレイヤー(か、プレイヤーの飛び道具)に倒されたら、拠点の認識が進む。 */
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof AbstractParasitizedMonster m) || !(m.level() instanceof ServerLevel level)) return;
-        G1Fate f = m.fate();
+        G1Fate f = m.hypergrowthFate();
         if (f == null || !f.scout().active()) return;
         if (event.getSource().getEntity() instanceof net.minecraft.world.entity.player.Player) {
             f.scout().onKilledByPlayer(level);

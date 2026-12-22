@@ -130,6 +130,26 @@ public final class MobStats {
                 || preyIds.contains(preyKey.getNamespace() + ":" + preyKey.getPath());
     }
 
+    /** Legacy Phyllosens beam configuration stored in the current mobs.json DTO. */
+    public static MobStat.Beam beam(String path) {
+        return DesignData.mobs().forId(path).beam();
+    }
+
+    /** Whether a species may be selected by automatic spawns and Hypergrowth waves. */
+    public static boolean naturalSpawn(String path) {
+        return DesignData.mobs().forId(path).naturalSpawn();
+    }
+
+    /** Vanilla and other-mod entities remain eligible unless a mod-specific rule says otherwise. */
+    public static boolean naturalSpawn(net.minecraft.world.entity.EntityType<?> type) {
+        net.minecraft.resources.ResourceLocation key =
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        if (!com.yayuy.overgrownvegetation.OvergrownVegetation.MODID.equals(key.getNamespace())) {
+            return true;
+        }
+        return naturalSpawn(key.getPath());
+    }
+
     // --- 既定値表 ---
 
     private static void preys(Map<String, MobStat> stats, String predator, String... preyIds) {

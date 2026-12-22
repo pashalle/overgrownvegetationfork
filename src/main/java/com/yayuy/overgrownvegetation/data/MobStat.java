@@ -30,8 +30,32 @@ public final class MobStat {
     /** ヒットボックスの高さ(ブロック)。 */
     public Double height;
     public Integer xpReward;
+    /** Whether this entity participates in natural spawn and raid-wave selection; null means true. */
+    public Boolean naturalSpawn;
+    /** Legacy Phyllosens beam configuration retained for Hypergrowth. */
+    public Beam beam;
     /** Legacy predator-to-prey relationships retained for Hypergrowth and ecology AI. */
     public java.util.List<String> preys;
+
+    public static final Beam DEFAULT_BEAM = new Beam();
+
+    public static final class Beam {
+        public Double damage;
+        public Integer chargeTicks;
+        public Integer lockTicks;
+        public Integer cooldownTicks;
+        public Double range;
+        public Double radius;
+        public Double drawRadius;
+
+        public double damage() { return damage != null ? damage : 20.0D; }
+        public int chargeTicks() { return chargeTicks != null ? Math.max(1, chargeTicks) : 60; }
+        public int lockTicks() { return lockTicks != null ? Math.max(0, lockTicks) : 6; }
+        public int cooldownTicks() { return cooldownTicks != null ? Math.max(0, cooldownTicks) : 80; }
+        public double range() { return range != null ? range : 80.0D; }
+        public double radius() { return radius != null ? radius : 0.45D; }
+        public double drawRadius() { return drawRadius != null ? drawRadius : 0.28D; }
+    }
     /**
      * スポーンエッグの絵として本体モデルを描くときに、アイテム枠へ収める大きさ(ブロック)。
      * <b>当たり判定ではなくモデルの見た目の最大辺</b>を入れる — 尾や脚が当たり判定から
@@ -71,6 +95,8 @@ public final class MobStat {
         r.width = pick(over.width, width);
         r.height = pick(over.height, height);
         r.xpReward = over.xpReward != null ? over.xpReward : xpReward;
+        r.naturalSpawn = over.naturalSpawn != null ? over.naturalSpawn : naturalSpawn;
+        r.beam = mergeBeam(beam, over.beam);
         r.preys = over.preys != null ? over.preys : preys;
         r.eggFit = pick(over.eggFit, eggFit);
         return r;
@@ -86,6 +112,30 @@ public final class MobStat {
 
     public java.util.List<String> preys() {
         return preys != null ? preys : java.util.List.of();
+    }
+
+    /** Whether this species is eligible for automatic spawn and legacy raid-wave pools. */
+    public boolean naturalSpawn() {
+        return naturalSpawn == null || naturalSpawn;
+    }
+
+    /** Beam data with stable historical defaults when the JSON object or individual fields are absent. */
+    public Beam beam() {
+        return beam != null ? beam : DEFAULT_BEAM;
+    }
+
+    private static Beam mergeBeam(Beam base, Beam over) {
+        if (over == null) return base;
+        if (base == null) return over;
+        Beam merged = new Beam();
+        merged.damage = over.damage != null ? over.damage : base.damage;
+        merged.chargeTicks = over.chargeTicks != null ? over.chargeTicks : base.chargeTicks;
+        merged.lockTicks = over.lockTicks != null ? over.lockTicks : base.lockTicks;
+        merged.cooldownTicks = over.cooldownTicks != null ? over.cooldownTicks : base.cooldownTicks;
+        merged.range = over.range != null ? over.range : base.range;
+        merged.radius = over.radius != null ? over.radius : base.radius;
+        merged.drawRadius = over.drawRadius != null ? over.drawRadius : base.drawRadius;
+        return merged;
     }
 
     public int xpReward(int fallback) {

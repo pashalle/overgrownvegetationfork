@@ -178,6 +178,8 @@ public final class PhaseTable {
         public List<Integer> hypergrowthWaveGroups;
         /** Whether the legacy Hypergrowth raid is enabled for this phase. */
         public Boolean hypergrowthEnabled;
+        /** Maximum simultaneously loaded Hypergrowth swarms; null or zero means unlimited. */
+        public Integer maxPacks;
         /** 自由記述の内容メモ(挙動には影響しない — マネージャー表示用)。 */
         public String notes;
         /** このフェーズの小さな段の倍率と区切り(2026-11-14。書いた欄だけ {@code global.stages} を上書き)。{@link Stages}。 */
@@ -447,6 +449,12 @@ public final class PhaseTable {
         return MAX_PHASE + 1;
     }
 
+    /** Maximum concurrently loaded Hypergrowth swarms for this phase; 0 means unlimited. */
+    public int maxPacks(int n) {
+        Integer value = phase(n).maxPacks;
+        return value != null && value > 0 ? value : 0;
+    }
+
     public Phase phase(int n) {
         int clamped = Math.max(MIN_PHASE, Math.min(MAX_PHASE, n));
         return phases[clamped];
@@ -464,6 +472,7 @@ public final class PhaseTable {
                 ? over.hypergrowthWaveGroups : def.hypergrowthWaveGroups;
         r.hypergrowthEnabled = over != null && over.hypergrowthEnabled != null
                 ? over.hypergrowthEnabled : def.hypergrowthEnabled;
+        r.maxPacks = over != null && over.maxPacks != null ? over.maxPacks : def.maxPacks;
         // 小さな段(2026-11-14)。フェーズの欄は書いた欄だけ。global との重ね合わせはコンストラクタで行う。
         Stages ds = def.stages;
         Stages os = over != null ? over.stages : null;

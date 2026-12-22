@@ -8,6 +8,8 @@ import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmPaths;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmRole;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.Trail;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -294,6 +296,19 @@ public class HypergrowthSwarmFollowGoal extends Goal {
         }
         this.leapWaitTicks++;
         return true;
+    }
+
+    /** Checks the short forward corridor for water before an Arbora commits to a leap. */
+    private static boolean waterAhead(Mob mob, Vec3 direction, int range) {
+        for (int halfStep = 1; halfStep <= range * 2; halfStep++) {
+            Vec3 sample = mob.position().add(direction.scale(halfStep * 0.5D));
+            BlockPos feet = BlockPos.containing(sample.x, mob.getY(), sample.z);
+            if (mob.level().getFluidState(feet).is(FluidTags.WATER)
+                    || mob.level().getFluidState(feet.below()).is(FluidTags.WATER)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** その点が点いている忌避灯の半径の中か({@value #LAMP_CHECK_TICKS} tick ごとに引き直す)。 */

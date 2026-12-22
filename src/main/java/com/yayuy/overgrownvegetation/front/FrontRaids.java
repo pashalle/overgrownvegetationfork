@@ -17,6 +17,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -486,10 +487,17 @@ public final class FrontRaids extends SavedData {
         if (!playerNear) return;
         OvergrownNexusEntity beacon = new OvergrownNexusEntity(ModEntities.OVERGROWN_NEXUS.get(), level);
         beacon.setFrontRaidId(raid.id);
+        beacon.setRaidStartGameTime(level.getGameTime());
         beacon.moveTo(raid.beaconX + 0.5D, y, raid.beaconZ + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
         if (level.addFreshEntity(beacon)) {
             raid.beaconId = beacon.getUUID();
             data.setDirty();
+            for (var player : level.players()) {
+                if (!player.isSpectator()
+                        && player.distanceToSqr(beacon.getX(), beacon.getY(), beacon.getZ()) <= 160.0D * 160.0D) {
+                    player.sendSystemMessage(Component.translatable("message.overgrown_vegetation.raid.started"));
+                }
+            }
         }
     }
 
@@ -505,6 +513,9 @@ public final class FrontRaids extends SavedData {
         for (Raid r : new ArrayList<>(data.raids)) {
             if (r.id != raidId) continue;
             r.beaconId = null;
+            for (var player : level.players()) {
+                player.sendSystemMessage(Component.translatable("message.overgrown_vegetation.raid.ended"));
+            }
             VirtualHordes hordes = VirtualHordes.get(level.getServer());
             BaseMemory memory = BaseMemory.get(level.getServer());
             List<VirtualHordes.Swarm> units = unitsOf(hordes, r);

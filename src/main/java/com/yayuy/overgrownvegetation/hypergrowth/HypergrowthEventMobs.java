@@ -5,7 +5,6 @@ import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
 import com.yayuy.overgrownvegetation.mixin.EntityPersistentDataAccessor;
 import com.yayuy.overgrownvegetation.mixin.MobPersistenceAccessor;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
-import com.yayuy.overgrownvegetation.siege.SiegeData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
@@ -68,8 +67,6 @@ public final class HypergrowthEventMobs {
     public enum Kind {
         /** レイドビーコンのウェーブ。id はビーコンの UUID。 */
         NEXUS("nexus"),
-        /** 攻城戦の反撃の増援。id は攻城戦の開始時刻({@link SiegeData#startGameTime})。 */
-        SIEGE("siege"),
         /** 小規模レイドの一団。id は狙うプレイヤーの UUID({@link ModAttachments#HUNT_TARGET} と同じ値)。 */
         SMALL_RAID("small_raid"),
         /**
@@ -216,10 +213,6 @@ public final class HypergrowthEventMobs {
     private static boolean isActive(ServerLevel level, Mob mob, Kind kind, String id) {
         return switch (kind) {
             case NEXUS -> nexusActive(level, id);
-            case SIEGE -> {
-                SiegeData siege = SiegeData.get(level);
-                yield siege.isActive() && Long.toString(siege.startGameTime()).equals(id);
-            }
             // 狙いが残っていて、期限({@link HypergrowthSmallRaidHunt#MAX_HUNT_TICKS}、2026-09-25)が切れていない間だけ続く。
             case SMALL_RAID -> !id.isEmpty()
                     && id.equals(mob.getExistingData(ModAttachments.HUNT_TARGET).orElse(""))

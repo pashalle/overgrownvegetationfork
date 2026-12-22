@@ -5,6 +5,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -115,7 +116,25 @@ public final class MobStats {
         return DesignData.mobs().forId(path).xpReward(fallback);
     }
 
+    /** Legacy design-data prey relation, retained for Hypergrowth predators. */
+    public static boolean preysOn(net.minecraft.world.entity.EntityType<?> predator,
+                                  net.minecraft.world.entity.EntityType<?> prey) {
+        var predatorKey = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(predator);
+        var preyKey = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(prey);
+        if (!com.yayuy.overgrownvegetation.OvergrownVegetation.MODID.equals(predatorKey.getNamespace())) {
+            return false;
+        }
+        List<String> preyIds = DesignData.mobs().forId(predatorKey.getPath()).preys();
+        return preyIds.contains(preyKey.toString())
+                || preyIds.contains(preyKey.getPath())
+                || preyIds.contains(preyKey.getNamespace() + ":" + preyKey.getPath());
+    }
+
     // --- 既定値表 ---
+
+    private static void preys(Map<String, MobStat> stats, String predator, String... preyIds) {
+        stats.computeIfAbsent(predator, ignored -> new MobStat()).preys = List.of(preyIds);
+    }
 
     private static MobStat stat(java.util.function.Consumer<MobStat> init) {
         MobStat s = new MobStat();
@@ -690,6 +709,17 @@ public final class MobStats {
         m.put("walking_sporangium", stat(s -> { s.maxHealth = 40.0; s.attackDamage = 6.0; s.movementSpeed = 0.23; s.scale = 1.2; s.width = 1.3; s.height = 1.85; s.eggFit = 3.6; }));   // 10-23 仕上げ: 一回り大きく 1.2 倍(ユーザー了承)
         m.put("burst_pod", stat(s -> { s.maxHealth = 24.0; s.attackDamage = 3.0; s.movementSpeed = 0.27; s.width = 0.8; s.height = 1.6; s.eggFit = 2.4; }));
 
+        // Predator/prey defaults preserved from the legacy data table.
+        preys(m, "phalangiotarbus", "protophasma", "arthropleura", "stenodictya_lobata");
+        preys(m, "meganeura", "stenodictya_lobata", "protophasma");
+        preys(m, "petrolacosaurus", "protophasma", "stenodictya_lobata");
+        preys(m, "ianthasaurus", "arthropleura", "protophasma");
+        preys(m, "hylonomus", "protophasma", "stenodictya_lobata");
+        preys(m, "orthacanthus", "megarachne", "rhizodus", "xenacanthus");
+        preys(m, "megarachne", "rhizodus", "xenacanthus");
+        preys(m, "eryops", "lungfish", "diplocaulus", "giant_snail", "protophasma");
+        preys(m, "pulmonoscorpius", "protophasma", "stenodictya_nymph", "giant_snail");
+        preys(m, "crassigyrinus", "diplocaulus", "lungfish", "xenacanthus");
         return new HashMap<>(m);
     }
 }

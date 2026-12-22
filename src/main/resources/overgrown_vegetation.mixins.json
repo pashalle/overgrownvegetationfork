@@ -40,7 +40,9 @@
     "WalkNodeEvaluatorRootMixin",
     "GroundPathNavigationRootMixin",
     "PathNavigationRootRangeMixin",
-    "CrossbowItemConduitMixin"
+    "CrossbowItemConduitMixin",
+    "EntityPersistentDataAccessor",
+    "MobPersistenceAccessor"
   ],
   "client": [
     "client.CreateWorldScreenMixin",

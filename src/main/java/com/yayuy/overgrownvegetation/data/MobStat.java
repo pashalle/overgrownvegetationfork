@@ -30,6 +30,8 @@ public final class MobStat {
     /** ヒットボックスの高さ(ブロック)。 */
     public Double height;
     public Integer xpReward;
+    /** Legacy predator-to-prey relationships retained for Hypergrowth and ecology AI. */
+    public java.util.List<String> preys;
     /**
      * スポーンエッグの絵として本体モデルを描くときに、アイテム枠へ収める大きさ(ブロック)。
      * <b>当たり判定ではなくモデルの見た目の最大辺</b>を入れる — 尾や脚が当たり判定から
@@ -69,6 +71,7 @@ public final class MobStat {
         r.width = pick(over.width, width);
         r.height = pick(over.height, height);
         r.xpReward = over.xpReward != null ? over.xpReward : xpReward;
+        r.preys = over.preys != null ? over.preys : preys;
         r.eggFit = pick(over.eggFit, eggFit);
         return r;
     }
@@ -79,6 +82,10 @@ public final class MobStat {
 
     public float height(float fallback) {
         return height != null ? height.floatValue() : fallback;
+    }
+
+    public java.util.List<String> preys() {
+        return preys != null ? preys : java.util.List.of();
     }
 
     public int xpReward(int fallback) {

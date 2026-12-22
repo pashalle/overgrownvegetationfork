@@ -128,6 +128,15 @@ public final class EffectTable {
         return playerInfection;
     }
 
+    /** Legacy Phyllosens mark durations retained for Hypergrowth AI. */
+    public int phyllosensWatchTicks() {
+        return 1200;
+    }
+
+    public int phyllosensGuidanceTicks() {
+        return 1200;
+    }
+
     private static PlayerInfection defaults() {
         PlayerInfection p = new PlayerInfection();
         p.stageDose = 9000.0D;                   // 1 段に暴露量 9000 %秒(11-15 仮決め。濃度 30% の所で約 5 分)

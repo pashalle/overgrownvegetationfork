@@ -3,7 +3,7 @@ package com.yayuy.overgrownvegetation.hypergrowth.swarm.goal;
 
 import com.yayuy.overgrownvegetation.data.DesignData;
 
-import com.yayuy.overgrownvegetation.raid.HypergrowthEventMobs;
+import com.yayuy.overgrownvegetation.hypergrowth.HypergrowthEventMobs;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarm;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;

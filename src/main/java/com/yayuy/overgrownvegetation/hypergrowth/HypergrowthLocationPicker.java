@@ -82,12 +82,6 @@ public final class HypergrowthLocationPicker {
                 // 既に繁茂系バイオーム化した場所には出現させない(汚染を新たに広げる意味が無い)。
                 continue;
             }
-            if (com.yayuy.overgrownvegetation.base.build.BaseRefuge.covers(level, x + 0.5D, z + 0.5D)) {
-                // 同盟軍の基地の壁の中には置かない(避難場所、順 2 の着手順 3。苗床は湧きを取り消すと「レイドが始まった」だけが残るので、
-                // 取り消しの対象から外して、ここで避ける)。
-                continue;
-            }
-
             // スコア = 最寄りプレイヤーまでの距離。遠いほど良い(ただし帯の中で)。
             if (nearestSq > bestScore) {
                 bestScore = nearestSq;

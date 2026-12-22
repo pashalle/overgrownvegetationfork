@@ -105,22 +105,20 @@ public final class HypergrowthSwarmGameTests {
     // --- 先導役の選び方 ---
 
     /**
-     * 先導役は<b>前衛(アルボラが先)</b>から選ぶ。番号の小さいスポロフィル(支援)・スカトゥリウムがいても、番号 2 のアルボラが先導役。
-     * 倒すと、倒れて横たわっている間(20 tick)に 1 回考えれば選び直す(死んだ一員は「動いていない」扱い)。
-     * アルボラ → アルボラ → スカトゥリウム → (前衛がいなくなったら)スポロフィルの順。どの時点でも先導役は 1 体。
+     * 先導役は<b>前衛(アルボラが先)</b>から選ぶ。索敵役のフィロセンスよりアルボラが優先される。
+     * 倒すと、司令塔が次の先導役を選び直す。
      */
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 100)
     public static void vanguardPrefersFrontAndReelectsOnDeath(GameTestHelper helper) {
         Stage s = new Stage(helper);
         UUID id = UUID.randomUUID();
-        Mob sporophyll = s.arenaMember(ModEntities.SPOROPHYLL.get(), 1.5D, 1.5D, id, 0, 4, HypergrowthSwarmOrigin.TEST, "");
-        Mob shielder = s.arenaMember(ModEntities.OVERGROWN_SHIELDER.get(), 5.0D, 1.8D, id, 1, 4, HypergrowthSwarmOrigin.TEST, "");
-        Mob first = s.arenaMember(ModEntities.ARBORA.get(), 1.5D, 5.5D, id, 2, 4, HypergrowthSwarmOrigin.TEST, "");
-        Mob second = s.arenaMember(ModEntities.ARBORA.get(), 4.5D, 5.5D, id, 3, 4, HypergrowthSwarmOrigin.TEST, "");
+        Mob phyllosens = s.arenaMember(ModEntities.PHYLLOSENS.get(), 1.5D, 1.5D, id, 0, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob first = s.arenaMember(ModEntities.ARBORA.get(), 1.5D, 5.5D, id, 1, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob second = s.arenaMember(ModEntities.ARBORA.get(), 4.5D, 5.5D, id, 2, 3, HypergrowthSwarmOrigin.TEST, "");
         if (s.swarm(id, helper.getBounds()) == null) {
             return;
         }
-        List<Mob> order = List.of(first, second, shielder, sporophyll);
+        List<Mob> order = List.of(first, second, phyllosens);
         int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
         int[] stage = {0};
         long[] changedAt = {s.level.getGameTime()};
@@ -167,7 +165,7 @@ public final class HypergrowthSwarmGameTests {
             // 最初に考えるまで(先導役なし)と、倒してから次に考えるまで(倒れた先導役のまま)は待つ。
             if (now - changedAt[0] > interval + 1) {
                 s.fail((stage[0] == 0 ? "最初に考えたあと" : "先導役を倒して 1 回考えたあと") + "の先導役が "
-                        + name(swarm, vanguard) + "(期待は " + name(swarm, expected) + "。前衛 → アルボラ → 番号の順)");
+                        + name(swarm, vanguard) + "(期待は " + name(swarm, expected) + "。前衛 → 番号の順)");
             }
         });
     }
@@ -1000,55 +998,6 @@ public final class HypergrowthSwarmGameTests {
                 this.s.pass();
             }
         }
-    }
-
-    // --- スポロフィル ---
-
-    /**
-     * スポロフィル(支援)は標的を持たない(ユーザー指定)。群れの標的(ハスク)がすぐそばにいても、司令塔は渡さない。
-     * AI は動かしたまま(個体の索敵が止まっていることも見る)。アルボラには渡る(受け渡しが動いていることの確かめ)。
-     * ハスクは NoAI・無敵(アルボラが囲んで殴っても倒れず、標的が消えない)。
-     */
-    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 80)
-    public static void sporophyllIsNeverHandedATarget(GameTestHelper helper) {
-        Stage s = new Stage(helper);
-        UUID id = UUID.randomUUID();
-        Mob arbora = s.member(ModEntities.ARBORA.get(), new Vec3(1.5D, 2.0D, 3.5D), EAST, id, 0, 2, HypergrowthSwarmOrigin.TEST, "", false);
-        Mob sporophyll = s.member(ModEntities.SPOROPHYLL.get(), new Vec3(4.5D, 2.0D, 3.5D), EAST, id, 1, 2, HypergrowthSwarmOrigin.TEST, "", false);
-        Husk quarry = s.husk(1.5D, 6.0D);
-        quarry.setInvulnerable(true);
-        HypergrowthSwarm swarm = s.swarm(id, helper.getBounds());
-        if (swarm == null) {
-            return;
-        }
-        swarm.commandTarget(quarry);
-        int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
-        boolean[] arboraGotIt = {false};
-        helper.onEachTick(() -> {
-            if (s.done) {
-                return;
-            }
-            HypergrowthSwarm sw = HypergrowthSwarmManager.get(s.level, id);
-            LivingEntity held = sporophyll.getTarget();
-            if (held != null) {
-                s.fail("スポロフィルが標的を持った: " + held);
-                return;
-            }
-            if (sw != null && (sw.handedTarget(sporophyll) != null || sw.engageTarget(sporophyll) != null)) {
-                s.fail("司令塔がスポロフィルへ標的を渡した: " + sw.handedTarget(sporophyll));
-                return;
-            }
-            if (arbora.getTarget() == quarry) {
-                arboraGotIt[0] = true;
-            }
-            if (helper.getTick() >= 3L * interval + 5L) {
-                if (!arboraGotIt[0]) {
-                    s.fail("アルボラにも標的が渡らない(受け渡しが動いていないので、スポロフィルの確かめにならない)");
-                    return;
-                }
-                s.pass();
-            }
-        });
     }
 
     // --- 道具 ---

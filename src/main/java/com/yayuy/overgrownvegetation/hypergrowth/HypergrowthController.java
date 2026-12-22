@@ -65,9 +65,6 @@ public final class HypergrowthController {
 
         overworld.getServer().getPlayerList().broadcastSystemMessage(
                 Component.translatable("message.overgrown_vegetation.raid.started"), false);
-        // 胞子警報器(2026-09-19): 近くのプレイヤーへ方角と距離つきで。
-        com.yayuy.overgrownvegetation.defense.SporeAlarms.warn(overworld,
-                Component.translatable("message.overgrown_vegetation.alarm.raid"), net.minecraft.world.phys.Vec3.atCenterOf(origin));
         overworld.playSound(null, origin, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 4.0F, 0.6F);
 
         OvergrownVegetation.LOGGER.info("レイド開始: 苗床を {} に出現させました。", origin);

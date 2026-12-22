@@ -1,6 +1,7 @@
 package com.yayuy.overgrownvegetation.hypergrowth.swarm;
 
 import com.yayuy.overgrownvegetation.registry.ModEntities;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.Nullable;
@@ -37,10 +38,11 @@ public enum HypergrowthSwarmRole {
     /** その種の役割。群れに入らない種は null。 */
     @Nullable
     public static HypergrowthSwarmRole of(EntityType<?> type) {
-        if (type == ModEntities.ARBORA.get() || type == ModEntities.OVERGROWN_SHIELDER.get()) {
+        String path = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+        if (type == ModEntities.ARBORA.get() || "overgrown_shielder".equals(path)) {
             return FRONT;
         }
-        if (type == ModEntities.SPOROPHYLL.get()) {
+        if ("sporophyll".equals(path)) {
             return SUPPORT;
         }
         if (type == ModEntities.PHYLLOSENS.get()) {
@@ -64,7 +66,7 @@ public enum HypergrowthSwarmRole {
 
     /** 過繁茂したスカトゥリウムか(標的を渡す距離が迫撃砲の射程になる)。 */
     public static boolean isShielder(EntityType<?> type) {
-        return type == ModEntities.OVERGROWN_SHIELDER.get();
+        return "overgrown_shielder".equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath());
     }
 
     /**

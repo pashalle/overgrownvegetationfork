@@ -111,7 +111,7 @@ public final class ModEntities {
     /** Restored raid objective; spawned by FrontRaids rather than natural mob spawning. */
     public static final DeferredHolder<EntityType<?>, EntityType<OvergrownNexusEntity>> OVERGROWN_NEXUS =
             ENTITY_TYPES.register("overgrown_nexus", () -> EntityType.Builder
-                    .of(OvergrownNexusEntity::new, MobCategory.MISC)
+                    .of(OvergrownNexusEntity::new, MobCategory.MONSTER)
                     .sized(MobStats.width("overgrown_nexus", 3.0F), MobStats.height("overgrown_nexus", 6.5F))
                     .spawnDimensionsScale(MobStats.spawnScale("overgrown_nexus"))
                     .clientTrackingRange(16)

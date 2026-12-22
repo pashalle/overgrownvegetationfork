@@ -32,7 +32,7 @@ import java.util.List;
  * 崖でも途切れない。
  *
  * <h2>伸びられる距離には上限がある</h2>
- * <p>先端はレイドビーコンから水平距離 {@code raidRootMaxDistance}(既定100)まで来たらその場で止まり、
+ * <p>先端はレイドビーコンから水平距離 {@code hypergrowthRootMaxDistance}(既定100)まで来たらその場で止まり、
  * その先端は捨てられる。全ての先端が止まると {@link #isFinished()} が true になり、レイドは
  * 根の伸長から<b>面汚染</b>({@link HypergrowthAreaCorruption})へ切り替わる。
  *
@@ -46,13 +46,13 @@ import java.util.List;
  *
  * <h2>太さ(2つの軸で決まる)</h2>
  * <p>ある1点の太さは <b>ビーコンからの距離</b>で決まる — 足元がいちばん太く、限界距離
- * {@code raidRootMaxDistance} に<b>近づくほど細く</b>なって {@code raidRootThicknessMin}(既定1)に至る
+ * {@code hypergrowthRootMaxDistance} に<b>近づくほど細く</b>なって {@code hypergrowthRootThicknessMin}(既定1)に至る
  * ({@link #thicknessAt})。その「足元の太さ」自体も、その根が<b>今まで伸びた全長</b>が
- * {@code raidRootYoungLength}(既定10)〜{@code raidRootMatureLength}(既定50)の間で育つにつれ
- * {@code raidRootThicknessMin}〜{@code raidRootThicknessMax}(既定3)まで太くなっていく
+ * {@code hypergrowthRootYoungLength}(既定10)〜{@code hypergrowthRootMatureLength}(既定50)の間で育つにつれ
+ * {@code hypergrowthRootThicknessMin}〜{@code hypergrowthRootThicknessMax}(既定3)まで太くなっていく
  * ({@link #baseThicknessForLength})——つまり <b>根が伸びるにつれて、既に生えている根本側が
  * 後から太くなっていく</b>。これを実現するため、各先端は苗床から
- * {@code raidRootMatureLength} 前後までの区間で通った点を {@link Tip#baseWaypoints} に覚えておき、
+ * {@code hypergrowthRootMatureLength} 前後までの区間で通った点を {@link Tip#baseWaypoints} に覚えておき、
  * 数サイクルおきに({@link #rethickenBase}）その太さを今の全長で計算し直して置き直す
  * (かまぼこは足すだけで削らないので、太さは増える一方)。
  */
@@ -81,10 +81,10 @@ public final class HypergrowthRootGrowth {
 
     /**
      * 未ロードのチャンクに阻まれて何サイクル進めなかったら、先端を「待機中」とみなすか
-     * (既定の {@code raidRootGrowthIntervalTicks}=60 で約 30 分)。レイドが自分で読み込んでおくのは
-     * 苗床のチャンクから {@code raidForceLoadRadius} + 2 チャンクまで(既定 2 → 4 チャンク ≒ 64 ブロック。
+     * (既定の {@code hypergrowthRootGrowthIntervalTicks}=60 で約 30 分)。レイドが自分で読み込んでおくのは
+     * 苗床のチャンクから {@code hypergrowthForceLoadRadius} + 2 チャンクまで(既定 2 → 4 チャンク ≒ 64 ブロック。
      * 強制ロードは周囲 2 チャンクも読み込む。2026-09-25 に既定を 7 から下げた)なので、
-     * {@code raidRootMaxDistance}(既定100)まで伸ばすには途中からプレイヤーが近くに要る。
+     * {@code hypergrowthRootMaxDistance}(既定100)まで伸ばすには途中からプレイヤーが近くに要る。
      * 待機中の先端しか残っていないのに {@link #isFinished()} を待たせると、誰も来ない間は
      * 面汚染({@link HypergrowthAreaCorruption})へいつまでも切り替わらないので、ここで区切る。
      * 待機中の先端は捨てない(2026-09-25。以前はここで捨てていたので、外周の根が二度と伸びなかった)。
@@ -93,7 +93,7 @@ public final class HypergrowthRootGrowth {
 
     /**
      * 1 歩進める前に「本当に読み込み終わっている」ことを確かめる幅(ブロック、先端の列から水平に)に足す分。
-     * 実際の幅は {@code raidRootThicknessMax} + これ(既定 3 + 5 = 8。上限 15)で、かまぼこの半径・
+     * 実際の幅は {@code hypergrowthRootThicknessMax} + これ(既定 3 + 5 = 8。上限 15)で、かまぼこの半径・
      * 先読み {@value #LOOKAHEAD}・汚染の起点を置く脇(先端の半径 + 最大 5、{@link #corruptionNodePos})が収まる。
      * 仮決め 2026-09-25。
      */
@@ -193,7 +193,7 @@ public final class HypergrowthRootGrowth {
 
     /**
      * 根の伸長が一段落したか = 面汚染({@link HypergrowthAreaCorruption})へ切り替えてよいか。
-     * 株を敷いたあと({@code initialized})に、全ての先端が {@code raidRootMaxDistance} まで到達して止まったか、
+     * 株を敷いたあと({@code initialized})に、全ての先端が {@code hypergrowthRootMaxDistance} まで到達して止まったか、
      * 残りの先端が全部、読み込まれていないチャンクの手前で待機中になった(一度そうなったら以後ずっと true)。
      * {@link com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity} はこれを見て面汚染を始める。
      * 待機中の先端がまだ残っていることがあるので、{@link #grow} は {@link #isFullyGrown()} まで呼び続けること。
@@ -203,7 +203,7 @@ public final class HypergrowthRootGrowth {
     }
 
     /**
-     * 全ての先端が {@code raidRootMaxDistance} まで伸びきって無くなった(待機中の先端も残っていない)か。
+     * 全ての先端が {@code hypergrowthRootMaxDistance} まで伸びきって無くなった(待機中の先端も残っていない)か。
      * これが立つまで {@link #grow} を呼び続ける —— 待機中の先端は、その先が読み込まれたら伸び直す。
      */
     public boolean isFullyGrown() {
@@ -213,7 +213,7 @@ public final class HypergrowthRootGrowth {
     /**
      * 全ての根の先端を1歩ずつ進める。新しく「汚染の起点」にすべき位置ができたら返す
      * (無ければ空リスト)。1回の呼び出しにつき各先端は最大1ブロックしか進まない。
-     * 先端が {@code raidRootMaxDistance} に達したらその先端はそこで止まる(捨てられる)。
+     * 先端が {@code hypergrowthRootMaxDistance} に達したらその先端はそこで止まる(捨てられる)。
      */
     public List<BlockPos> grow(ServerLevel level, BlockPos nexusOrigin, RandomSource random) {
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
@@ -229,7 +229,7 @@ public final class HypergrowthRootGrowth {
                 return nodes;
             }
             initialized = true;
-            buildCrown(level, nexusOrigin, rootState, cfg.raidRootThicknessMax.get(), random);
+            buildCrown(level, nexusOrigin, rootState, cfg.hypergrowthRootThicknessMax.get(), random);
             spawnInitialTips(level, nexusOrigin, random, cfg);
             // 株の周りをいくつか汚染の起点にする。
             for (int i = 0; i < 4; i++) {
@@ -243,11 +243,11 @@ public final class HypergrowthRootGrowth {
             }
         }
 
-        int maxTips = cfg.raidRootMaxTips.get();
-        double branchChance = cfg.raidRootBranchChance.get();
-        int branchCooldown = cfg.raidRootBranchCooldownSteps.get();
-        int nodeSpacing = cfg.raidRootNodeSpacing.get();
-        double maxDistance = cfg.raidRootMaxDistance.get();
+        int maxTips = cfg.hypergrowthRootMaxTips.get();
+        double branchChance = cfg.hypergrowthRootBranchChance.get();
+        int branchCooldown = cfg.hypergrowthRootBranchCooldownSteps.get();
+        int nodeSpacing = cfg.hypergrowthRootNodeSpacing.get();
+        double maxDistance = cfg.hypergrowthRootMaxDistance.get();
 
         List<Tip> newborn = new ArrayList<>();
         for (var it = tips.iterator(); it.hasNext(); ) {
@@ -342,14 +342,14 @@ public final class HypergrowthRootGrowth {
 
     /**
      * 根本(苗床付近)が、その根の全長 {@code tipLength} に応じて育ちきる太さ(半径)。
-     * {@code raidRootYoungLength} 以下ではまだ {@code raidRootThicknessMin}、
-     * {@code raidRootMatureLength} 以上で {@code raidRootThicknessMax} に達する(線形補間)。
+     * {@code hypergrowthRootYoungLength} 以下ではまだ {@code hypergrowthRootThicknessMin}、
+     * {@code hypergrowthRootMatureLength} 以上で {@code hypergrowthRootThicknessMax} に達する(線形補間)。
      */
     private static double baseThicknessForLength(OvergrownVegetationConfig.Common cfg, double tipLength) {
-        double minLen = cfg.raidRootYoungLength.get();
-        double maxLen = cfg.raidRootMatureLength.get();
-        double minThickness = cfg.raidRootThicknessMin.get();
-        double maxThickness = cfg.raidRootThicknessMax.get();
+        double minLen = cfg.hypergrowthRootYoungLength.get();
+        double maxLen = cfg.hypergrowthRootMatureLength.get();
+        double minThickness = cfg.hypergrowthRootThicknessMin.get();
+        double maxThickness = cfg.hypergrowthRootThicknessMax.get();
         double t = maxLen > minLen ? Mth.clamp((tipLength - minLen) / (maxLen - minLen), 0.0D, 1.0D) : 1.0D;
         return minThickness + (maxThickness - minThickness) * t;
     }
@@ -358,16 +358,16 @@ public final class HypergrowthRootGrowth {
      * (ビーコンからの水平距離){@code dist} の1点の、その根の全長 {@code tipLength} における太さ(半径)。
      *
      * <p>細り方の基準は「その時点の先端まで」ではなく <b>伸びられる限界距離</b>
-     * {@code raidRootMaxDistance}(既定100) —— 足元({@code dist}=0)では
-     * {@link #baseThicknessForLength} の値、限界距離では {@code raidRootThicknessMin} になるよう
+     * {@code hypergrowthRootMaxDistance}(既定100) —— 足元({@code dist}=0)では
+     * {@link #baseThicknessForLength} の値、限界距離では {@code hypergrowthRootThicknessMin} になるよう
      * 線形補間する。つまり<b>限界に近づくほど根が細くなる</b>(ユーザー要望 2026-09-17)。
      * 以前は {@code tipLength} を分母にしていたので、根がどれだけ伸びても「先端だけが常に最小の太さ」で、
      * 途中の太さは根が伸びるたびに後から太っていくだけだった。
      */
     private static int thicknessAt(OvergrownVegetationConfig.Common cfg, double dist, double tipLength) {
         double baseNow = baseThicknessForLength(cfg, Math.max(tipLength, 1.0D));
-        double tipThickness = cfg.raidRootThicknessMin.get();
-        double maxDistance = Math.max(1.0D, cfg.raidRootMaxDistance.get());
+        double tipThickness = cfg.hypergrowthRootThicknessMin.get();
+        double maxDistance = Math.max(1.0D, cfg.hypergrowthRootMaxDistance.get());
         double t = Mth.clamp(dist / maxDistance, 0.0D, 1.0D);
         double raw = baseNow + (tipThickness - baseNow) * t;
         return Math.max(1, (int) Math.round(raw));
@@ -431,7 +431,7 @@ public final class HypergrowthRootGrowth {
 
     private void spawnInitialTips(ServerLevel level, BlockPos nexus, RandomSource random,
                                   OvergrownVegetationConfig.Common cfg) {
-        int count = cfg.raidRootCount.get();
+        int count = cfg.hypergrowthRootCount.get();
         for (int i = 0; i < count; i++) {
             double heading = Math.PI * 2.0D * i / count + (random.nextDouble() - 0.5D) * 0.6D;
             double sx = nexus.getX() + 0.5D + Math.cos(heading) * CROWN_RADIUS;
@@ -470,7 +470,7 @@ public final class HypergrowthRootGrowth {
         double nz = tip.z + dirZ + dirX * wobble * 0.3D;
         int ix = Mth.floor(nx);
         int iz = Mth.floor(nz);
-        int readyMargin = Math.min(15, cfg.raidRootThicknessMax.get() + READY_MARGIN_EXTRA);
+        int readyMargin = Math.min(15, cfg.hypergrowthRootThicknessMax.get() + READY_MARGIN_EXTRA);
         if (!level.isLoaded(new BlockPos(ix, tip.y, iz)) || !chunksReady(level, ix, iz, readyMargin)) {
             return false;
         }
@@ -482,7 +482,7 @@ public final class HypergrowthRootGrowth {
                 : Mth.clamp(ahead, tip.y - MAX_STEP_DY, tip.y + MAX_STEP_DY);
 
         // この根の「今の」全長(ビーコンからの水平距離)。新しく置くのはまさに先端なので dist==tipLength。
-        // 限界距離 raidRootMaxDistance に近いほど thicknessAt が細い値を返す。
+        // 限界距離 hypergrowthRootMaxDistance に近いほど thicknessAt が細い値を返す。
         double dist = horizontalDistance(nexusOrigin, nx, nz);
         int rad = thicknessAt(cfg, dist, dist);
         tip.lastRad = rad;
@@ -501,9 +501,9 @@ public final class HypergrowthRootGrowth {
                 ModBlocks.GIANT_OVERGROWN_LOG.get(),
                 cfg.giantTreeRootPlantChance.get());
 
-        // 根本寄り(raidRootMatureLength 程度まで)のこの点は、後で根がさらに伸びたときに
+        // 根本寄り(hypergrowthRootMatureLength 程度まで)のこの点は、後で根がさらに伸びたときに
         // 太さを計算し直す対象として覚えておく({@link #rethickenBase}）。
-        double rethickenWindow = cfg.raidRootMatureLength.get() * RETHICKEN_WINDOW_MULTIPLIER;
+        double rethickenWindow = cfg.hypergrowthRootMatureLength.get() * RETHICKEN_WINDOW_MULTIPLIER;
         if (dist <= rethickenWindow) {
             tip.baseWaypoints.add(new Waypoint(ix, groundY, iz, dist));
         }

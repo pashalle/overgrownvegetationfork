@@ -6,6 +6,7 @@ import com.yayuy.overgrownvegetation.entity.BlightFernEntity;
 import com.yayuy.overgrownvegetation.entity.FalcimnesEntity;
 import com.yayuy.overgrownvegetation.entity.HiveNodeEntity;
 import com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity;
+import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -108,16 +109,30 @@ public final class ModEntities {
                     .fireImmune()
                     .build("falcimnes_rift"));
 
-    /** Restored raid objective; spawned by FrontRaids rather than natural mob spawning. */
-    public static final DeferredHolder<EntityType<?>, EntityType<OvergrownNexusEntity>> OVERGROWN_NEXUS =
+    /**
+     * Legacy Hypergrowth nexus. Keep the historical registry ID so existing world entities deserialize
+     * as the original raid objective rather than being silently converted to the newer front beacon.
+     */
+    public static final DeferredHolder<EntityType<?>, EntityType<HypergrowthNexusEntity>> HYPERGROWTH_NEXUS =
             ENTITY_TYPES.register("overgrown_nexus", () -> EntityType.Builder
-                    .of(OvergrownNexusEntity::new, MobCategory.MONSTER)
+                    .of(HypergrowthNexusEntity::new, MobCategory.MONSTER)
                     .sized(MobStats.width("overgrown_nexus", 3.0F), MobStats.height("overgrown_nexus", 6.5F))
                     .spawnDimensionsScale(MobStats.spawnScale("overgrown_nexus"))
                     .clientTrackingRange(16)
                     .updateInterval(3)
                     .fireImmune()
                     .build("overgrown_nexus"));
+
+    /** Current front-raid beacon; deliberately has a new ID and independent runtime state. */
+    public static final DeferredHolder<EntityType<?>, EntityType<OvergrownNexusEntity>> FRONT_RAID_BEACON =
+            ENTITY_TYPES.register("front_raid_beacon", () -> EntityType.Builder
+                    .of(OvergrownNexusEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("front_raid_beacon", 3.0F), MobStats.height("front_raid_beacon", 6.5F))
+                    .spawnDimensionsScale(MobStats.spawnScale("front_raid_beacon"))
+                    .clientTrackingRange(16)
+                    .updateInterval(3)
+                    .fireImmune()
+                    .build("front_raid_beacon"));
 
     public static void register(IEventBus modBus) {
         ENTITY_TYPES.register(modBus);

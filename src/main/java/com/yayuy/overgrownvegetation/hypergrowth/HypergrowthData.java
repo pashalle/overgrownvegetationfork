@@ -3,6 +3,9 @@ package com.yayuy.overgrownvegetation.hypergrowth;
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
 import com.yayuy.overgrownvegetation.phase.PhaseData;
+import com.yayuy.overgrownvegetation.phase.PhaseEvents;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +37,7 @@ import java.util.UUID;
  * <p>実際の発生・場所抽選・エンティティ生成は {@link HypergrowthController}、tick からの呼び出しは
  * {@link HypergrowthTicker} が行う。
  */
+@EventBusSubscriber(modid = OvergrownVegetation.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class HypergrowthData extends SavedData {
 
     private static final String ID = "overgrown_vegetation_raid";
@@ -51,6 +55,13 @@ public final class HypergrowthData extends SavedData {
     private int lastRaidPhase;
     private long nextPeriodicGameTime = -1L;
     private final List<ActiveRaid> activeRaids = new ArrayList<>();
+
+    @SubscribeEvent
+    public static void onPhaseChanged(PhaseEvents.PhaseChanged event) {
+        if (event.advanced()) {
+            onPhaseAdvanced(event.overworld(), event.newPhase());
+        }
+    }
 
     private HypergrowthData() {
     }
@@ -141,7 +152,7 @@ public final class HypergrowthData extends SavedData {
     public void tick(ServerLevel overworld) {
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
         // 終わったレイドの掃除(強制ロードとウェーブの個体の永続の解除)は、レイドを設定で切っていても行う
-        // (2026-09-24、報告 1967)。以前は raidEnabled の判定より後ろにあったので、切ると解除されずに残った。
+        // (2026-09-24、報告 1967)。以前は hypergrowthEnabled の判定より後ろにあったので、切ると解除されずに残った。
         pruneFinishedRaids(overworld);
         // 強制ロードの範囲を今の設定まで縮める(2026-09-25、報告 1097)。これもレイドを切っていても行う。
         shrinkForcedAreas(overworld);
@@ -156,7 +167,7 @@ public final class HypergrowthData extends SavedData {
             }
             return;
         }
-        if (!cfg.raidEnabled.get()) {
+        if (!cfg.hypergrowthEnabled.get()) {
             return;
         }
 
@@ -180,10 +191,10 @@ public final class HypergrowthData extends SavedData {
             return;
         }
         if (now >= nextPeriodicGameTime) {
-            if (activeRaids.size() < cfg.raidMaxConcurrent.get() && HypergrowthController.tryStartRaid(overworld, null)) {
+            if (activeRaids.size() < cfg.hypergrowthMaxConcurrent.get() && HypergrowthController.tryStartRaid(overworld, null)) {
                 scheduleNextPeriodic(overworld, now);
             } else {
-                nextPeriodicGameTime = now + cfg.raidRetryTicks.get();
+                nextPeriodicGameTime = now + cfg.hypergrowthRetryTicks.get();
             }
             setDirty();
         }
@@ -191,7 +202,7 @@ public final class HypergrowthData extends SavedData {
 
     /**
      * フェーズが上がった瞬間に {@link PhaseData#advanceToPhase} から呼ぶ。レイドが解禁されている
-     * フェーズ(既定ではフェーズ5以降 = {@code raidEnabled} が true の最小フェーズ)へ上がったときに、
+     * フェーズ(既定ではフェーズ5以降 = {@code hypergrowthEnabled} が true の最小フェーズ)へ上がったときに、
      * <b>その場で</b>昇格レイドを 1 回発生させる。
      *
      * <p>ここで適地が見つからず失敗しても {@code lastRaidPhase} は進めないので、{@link HypergrowthTicker} が
@@ -227,8 +238,8 @@ public final class HypergrowthData extends SavedData {
 
     private void scheduleNextPeriodic(ServerLevel overworld, long now) {
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        int min = cfg.raidPeriodicMinTicks.get();
-        int max = Math.max(min, cfg.raidPeriodicMaxTicks.get());
+        int min = cfg.hypergrowthPeriodicMinTicks.get();
+        int max = Math.max(min, cfg.hypergrowthPeriodicMaxTicks.get());
         long span = (long) max - min;
         long delay = min + (span <= 0L ? 0L : (long) (overworld.random.nextDouble() * (span + 1L)));
         nextPeriodicGameTime = now + delay;

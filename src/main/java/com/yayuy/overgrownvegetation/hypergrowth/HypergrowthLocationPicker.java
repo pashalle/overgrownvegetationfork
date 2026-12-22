@@ -1,5 +1,7 @@
 package com.yayuy.overgrownvegetation.hypergrowth;
 
+import com.yayuy.overgrownvegetation.data.DesignData;
+import com.yayuy.overgrownvegetation.director.BaseMemory;
 import com.yayuy.overgrownvegetation.registry.ModBiomes;
 import com.yayuy.overgrownvegetation.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -80,6 +82,12 @@ public final class HypergrowthLocationPicker {
             }
             if (ModBiomes.isOvergrownLike(level.getBiome(pos))) {
                 // 既に繁茂系バイオーム化した場所には出現させない(汚染を新たに広げる意味が無い)。
+                continue;
+            }
+
+            if (nearRememberedBase(level, x, z)) {
+                // The former allied-base refuge structure is absent from this fork.
+                // Use the current Director's remembered player-base centers as the exclusion area.
                 continue;
             }
             // スコア = 最寄りプレイヤーまでの距離。遠いほど良い(ただし帯の中で)。
@@ -168,6 +176,12 @@ public final class HypergrowthLocationPicker {
             }
         }
         return min;
+    }
+
+    /** Avoid spawning on a base already learned by the current Director. */
+    private static boolean nearRememberedBase(ServerLevel level, int x, int z) {
+        double exclusionRadius = Math.max(16.0D, DesignData.director().base.matchBlocks);
+        return BaseMemory.get(level.getServer()).nearest(x + 0.5D, z + 0.5D, exclusionRadius) != null;
     }
 
     private HypergrowthLocationPicker() {

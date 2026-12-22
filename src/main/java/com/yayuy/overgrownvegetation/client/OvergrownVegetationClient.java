@@ -144,7 +144,8 @@ public final class OvergrownVegetationClient {
         event.registerEntityRenderer(ModEntities.FALCIMNES_WAVE.get(), FalcimnesWaveRenderer::new);
         event.registerEntityRenderer(ModEntities.FALCIMNES_RIFT.get(), FalcimnesRiftRenderer::new);
         event.registerEntityRenderer(ModEntities.ARBORA.get(), ArboraRenderer::new);
-        event.registerEntityRenderer(ModEntities.OVERGROWN_NEXUS.get(), OvergrownNexusRenderer::new);
+        event.registerEntityRenderer(ModEntities.FRONT_RAID_BEACON.get(), OvergrownNexusRenderer::new);
+        event.registerEntityRenderer(ModEntities.HYPERGROWTH_NEXUS.get(), com.yayuy.overgrownvegetation.client.HypergrowthNexusRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OVERGROWN_LIANA.get(), context -> new CorruptedLianaRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.BLIGHT_FERN_ROOTED.get(), context -> new BlightFernRootedRenderer());
         // 過繫茂したチェスト(バニラのチェストモデル + 緑の色味 + 蔦・コケのオーバーレイ)。

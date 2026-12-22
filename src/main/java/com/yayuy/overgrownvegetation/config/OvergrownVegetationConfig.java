@@ -990,6 +990,12 @@ public final class OvergrownVegetationConfig {
 
         // ---- Legacy Hypergrowth raid scheduling, placement and wave settings ----
         public final ModConfigSpec.BooleanValue hypergrowthEnabled;
+        public final ModConfigSpec.DoubleValue invaderPathRange;
+        public final ModConfigSpec.DoubleValue invaderPathBudgetMultiplier;
+        public final ModConfigSpec.DoubleValue landMobMaxTargetDepth;
+        public final ModConfigSpec.DoubleValue arboraClimbPathMalus;
+        public final ModConfigSpec.IntValue velophyllMaxTargetDepth;
+        public final ModConfigSpec.DoubleValue velophyllBiteMinAltitude;
         public final ModConfigSpec.IntValue hypergrowthPeriodicMinTicks;
         public final ModConfigSpec.IntValue hypergrowthPeriodicMaxTicks;
         public final ModConfigSpec.IntValue hypergrowthRetryTicks;
@@ -2462,6 +2468,12 @@ public final class OvergrownVegetationConfig {
             b.comment("Legacy Hypergrowth raid — independent of FrontRaids").push("hypergrowth");
 
             hypergrowthEnabled = b.define("enabled", true);
+            invaderPathRange = b.defineInRange("invaderPathRange", 48.0D, 16.0D, 128.0D);
+            invaderPathBudgetMultiplier = b.defineInRange("invaderPathBudgetMultiplier", 3.0D, 1.0D, 10.0D);
+            landMobMaxTargetDepth = b.defineInRange("landMobMaxTargetDepth", 8.0D, 0.0D, 256.0D);
+            arboraClimbPathMalus = b.defineInRange("arboraClimbPathMalus", 2.0D, -1.0D, 32.0D);
+            velophyllMaxTargetDepth = b.defineInRange("velophyllMaxTargetDepth", 6, 0, 256);
+            velophyllBiteMinAltitude = b.defineInRange("velophyllBiteMinAltitude", 3.0D, 0.5D, 64.0D);
             hypergrowthPeriodicMinTicks = b.defineInRange("periodicMinTicks", 72000, 0, Integer.MAX_VALUE);
             hypergrowthPeriodicMaxTicks = b.defineInRange("periodicMaxTicks", 120000, 0, Integer.MAX_VALUE);
             hypergrowthRetryTicks = b.defineInRange("retryTicks", 6000, 20, Integer.MAX_VALUE);

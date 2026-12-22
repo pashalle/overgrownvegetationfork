@@ -110,7 +110,7 @@ public final class PhyllosensInfluence {
      */
     public static boolean isWatchable(Player player) {
         return player.isAlive() && !player.isCreative() && !player.isSpectator()
-                && !com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player);
+                && MobGroup.of(player) == null;
     }
 
     /**

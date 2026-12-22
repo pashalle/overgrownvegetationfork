@@ -34,6 +34,14 @@ public final class ModMobEffects {
                             OvergrownVegetation.id("effect.acumnes_pinned.jump"), -1.0D,
                             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    public static final DeferredHolder<MobEffect, com.yayuy.overgrownvegetation.effect.PhyllosensWatchEffect> PHYLLOSENS_WATCH =
+            MOB_EFFECTS.register("phyllosens_watch",
+                    () -> new com.yayuy.overgrownvegetation.effect.PhyllosensWatchEffect(MobEffectCategory.HARMFUL, 0x8FD36A));
+
+    public static final DeferredHolder<MobEffect, MobEffect> PHYLLOSENS_GUIDANCE =
+            MOB_EFFECTS.register("phyllosens_guidance",
+                    () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xC7E36B));
+
     public static void register(IEventBus modBus) {
         MOB_EFFECTS.register(modBus);
     }

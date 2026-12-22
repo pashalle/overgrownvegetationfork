@@ -75,7 +75,7 @@ public final class Predation {
         if (candidate instanceof Player) {
             return false;
         }
-        if (candidate.getType().is(com.yayuy.overgrownvegetation.ally.AllyEntities.ALLIES)) {
+        if (candidate.getType().is(ModTags.ALLIES)) {
             return true;
         }
         return candidate instanceof Enemy;
@@ -98,8 +98,7 @@ public final class Predation {
         }
         if (candidate instanceof Player player) {
             // 「寄生植物装備」を着けたプレイヤーは過繫茂側(グループ 6)なので狙わない。
-            return !player.isCreative() && !player.isSpectator()
-                    && !com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player);
+            return !player.isCreative() && !player.isSpectator();
         }
         if (candidate instanceof ParasitizedMob
                 || candidate instanceof BlightFernEntity

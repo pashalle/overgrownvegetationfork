@@ -33,7 +33,7 @@ import java.util.Iterator;
  */
 public final class EcoLedger extends SavedData {
 
-    private static final String ID = "overgrown_vegetation_ecosystem";
+    private static final String ID = "overgrown_vegetation_hypergrowth_ecosystem";
     /** 数え直しの間(tick)。 */
     static final long RECOUNT_TICKS = 20L;
 
@@ -60,7 +60,16 @@ public final class EcoLedger extends SavedData {
     }
 
     public static EcoLedger get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, ID);
+        SavedData.Factory<EcoLedger> isolatedFactory = new SavedData.Factory<>(
+                () -> {
+                    CompoundTag legacy = com.yayuy.overgrownvegetation.ecosystem.EcoLedger.get(server)
+                            .save(new CompoundTag(), server.registryAccess());
+                    EcoLedger copy = load(legacy);
+                    copy.setDirty();
+                    return copy;
+                },
+                (tag, registries) -> load(tag), null);
+        return server.overworld().getDataStorage().computeIfAbsent(isolatedFactory, ID);
     }
 
     public static EcoLedger get(ServerLevel level) {

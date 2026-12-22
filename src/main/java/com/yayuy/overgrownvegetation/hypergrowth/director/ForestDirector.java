@@ -32,7 +32,7 @@ import java.util.Locale;
  */
 public final class ForestDirector extends SavedData implements ForestBudget {
 
-    private static final String ID = "overgrown_vegetation_forest_director";
+    private static final String ID = "overgrown_vegetation_hypergrowth_forest_director";
 
     public static final SavedData.Factory<ForestDirector> FACTORY =
             new SavedData.Factory<>(ForestDirector::new, (tag, registries) -> load(tag), null);
@@ -155,7 +155,16 @@ public final class ForestDirector extends SavedData implements ForestBudget {
     }
 
     public static ForestDirector get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, ID);
+        SavedData.Factory<ForestDirector> isolatedFactory = new SavedData.Factory<>(
+                () -> {
+                    CompoundTag legacy = com.yayuy.overgrownvegetation.director.ForestDirector.get(server)
+                            .save(new CompoundTag(), server.registryAccess());
+                    ForestDirector copy = load(legacy);
+                    copy.setDirty();
+                    return copy;
+                },
+                (tag, registries) -> load(tag), null);
+        return server.overworld().getDataStorage().computeIfAbsent(isolatedFactory, ID);
     }
 
     public static ForestDirector get(ServerLevel level) {

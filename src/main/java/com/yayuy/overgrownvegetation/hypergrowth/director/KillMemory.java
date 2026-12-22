@@ -26,7 +26,7 @@ import java.util.Locale;
  */
 public final class KillMemory extends SavedData {
 
-    private static final String ID = "overgrown_vegetation_kill_memory";
+    private static final String ID = "overgrown_vegetation_hypergrowth_kill_memory";
 
     public static final SavedData.Factory<KillMemory> FACTORY =
             new SavedData.Factory<>(KillMemory::new, (tag, registries) -> load(tag), null);
@@ -48,7 +48,16 @@ public final class KillMemory extends SavedData {
     }
 
     public static KillMemory get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, ID);
+        SavedData.Factory<KillMemory> isolatedFactory = new SavedData.Factory<>(
+                () -> {
+                    CompoundTag legacy = com.yayuy.overgrownvegetation.director.KillMemory.get(server)
+                            .save(new CompoundTag(), server.registryAccess());
+                    KillMemory copy = load(legacy);
+                    copy.setDirty();
+                    return copy;
+                },
+                (tag, registries) -> load(tag), null);
+        return server.overworld().getDataStorage().computeIfAbsent(isolatedFactory, ID);
     }
 
     public static KillMemory createForTests() {

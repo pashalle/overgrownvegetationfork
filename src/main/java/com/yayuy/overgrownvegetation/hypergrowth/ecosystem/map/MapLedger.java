@@ -18,7 +18,7 @@ import net.minecraft.world.level.saveddata.SavedData;
  */
 public final class MapLedger extends SavedData {
 
-    private static final String ID = "overgrown_vegetation_map_ecosystem";
+    private static final String ID = "overgrown_vegetation_hypergrowth_map_ecosystem";
 
     public static final SavedData.Factory<MapLedger> FACTORY =
             new SavedData.Factory<>(MapLedger::new, (tag, registries) -> load(tag), null);
@@ -49,7 +49,16 @@ public final class MapLedger extends SavedData {
     }
 
     public static MapLedger get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, ID);
+        SavedData.Factory<MapLedger> isolatedFactory = new SavedData.Factory<>(
+                () -> {
+                    CompoundTag legacy = com.yayuy.overgrownvegetation.ecosystem.map.MapLedger.get(server)
+                            .save(new CompoundTag(), server.registryAccess());
+                    MapLedger copy = load(legacy);
+                    copy.setDirty();
+                    return copy;
+                },
+                (tag, registries) -> load(tag), null);
+        return server.overworld().getDataStorage().computeIfAbsent(isolatedFactory, ID);
     }
 
     /** 世界を持たない台帳(純粋な確かめ用)。 */

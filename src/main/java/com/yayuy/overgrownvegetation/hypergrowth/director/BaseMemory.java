@@ -34,7 +34,7 @@ import java.util.Locale;
  */
 public final class BaseMemory extends SavedData {
 
-    private static final String ID = "overgrown_vegetation_base_memory";
+    private static final String ID = "overgrown_vegetation_hypergrowth_base_memory";
 
     public static final SavedData.Factory<BaseMemory> FACTORY =
             new SavedData.Factory<>(BaseMemory::new, (tag, registries) -> load(tag), null);
@@ -282,7 +282,16 @@ public final class BaseMemory extends SavedData {
     }
 
     public static BaseMemory get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, ID);
+        SavedData.Factory<BaseMemory> isolatedFactory = new SavedData.Factory<>(
+                () -> {
+                    CompoundTag legacy = com.yayuy.overgrownvegetation.director.BaseMemory.get(server)
+                            .save(new CompoundTag(), server.registryAccess());
+                    BaseMemory copy = load(legacy);
+                    copy.setDirty();
+                    return copy;
+                },
+                (tag, registries) -> load(tag), null);
+        return server.overworld().getDataStorage().computeIfAbsent(isolatedFactory, ID);
     }
 
     /** テスト用: 世界に 1 つの記憶とは別の、空の記憶。 */

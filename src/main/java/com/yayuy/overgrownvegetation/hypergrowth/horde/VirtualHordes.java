@@ -70,7 +70,7 @@ import java.util.Map;
 @EventBusSubscriber(modid = OvergrownVegetation.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class VirtualHordes extends SavedData {
 
-    public static final String ID = OvergrownVegetation.MODID + "_virtual_hordes";
+    public static final String ID = OvergrownVegetation.MODID + "_hypergrowth_virtual_hordes";
     /** 仮想の群れから本物になった個体の印(戻すとき・本物の総数を数えるとき)。 */
     public static final String TAG = "ov_virtual_horde";
     /** 本物にしたとき付けた印(戻すとき群れへ持ち帰る)を覚える個体の保存データの鍵。 */

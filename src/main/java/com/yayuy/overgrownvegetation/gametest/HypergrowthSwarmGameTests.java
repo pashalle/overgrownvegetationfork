@@ -9,7 +9,7 @@ import com.yayuy.overgrownvegetation.registry.ModEntities;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarm;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmManager;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMembership;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmOrigin;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmPaths;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable;
@@ -1074,7 +1074,7 @@ public final class HypergrowthSwarmGameTests {
         }
 
         /** Mob を 1 体置く({@code HypergrowthSwarmSpawner} と同じく、所属は addFreshEntity の前に書く)。 */
-        <T extends Mob> T mob(EntityType<T> type, Vec3 rel, float yaw, boolean noAi, @Nullable HypergrowthHypergrowthSwarmMembership membership) {
+        <T extends Mob> T mob(EntityType<T> type, Vec3 rel, float yaw, boolean noAi, @Nullable HypergrowthSwarmMembership membership) {
             T mob = type.create(this.level);
             if (mob == null) {
                 fail("作れない: " + EntityType.getKey(type));
@@ -1097,7 +1097,7 @@ public final class HypergrowthSwarmGameTests {
 
         <T extends Mob> T member(EntityType<T> type, Vec3 rel, float yaw, UUID id, int slot, int peak, HypergrowthSwarmOrigin origin,
                                  String eventId, boolean noAi) {
-            return mob(type, rel, yaw, noAi, new HypergrowthHypergrowthSwarmMembership(id, slot, origin, eventId, peak));
+            return mob(type, rel, yaw, noAi, new HypergrowthSwarmMembership(id, slot, origin, eventId, peak));
         }
 
         /** テスト場の床の上(y = 2)に NoAI の一員を置く。 */

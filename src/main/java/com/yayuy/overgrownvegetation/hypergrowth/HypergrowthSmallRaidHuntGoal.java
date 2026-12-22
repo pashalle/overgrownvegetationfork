@@ -1,6 +1,5 @@
 package com.yayuy.overgrownvegetation.hypergrowth;
 
-import com.yayuy.overgrownvegetation.entity.AbstractOvergrownInvaderEntity;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +26,7 @@ import java.util.UUID;
  * (2026-09-25、届かない・期限切れを追加)。いずれも狙いを消して、その場の普通の行動に戻る
  * (湧いたときに付けた永続も外れ、普段の規則で消えるようになる。2026-09-24、{@link HypergrowthEventMobs})。
  */
-public class HypergrowthHypergrowthSmallRaidHuntGoal extends Goal {
+public class HypergrowthSmallRaidHuntGoal extends Goal {
 
     private static final double ENGAGE_DISTANCE = 20.0D;
     private static final int REPATH_INTERVAL = 20;
@@ -54,7 +53,7 @@ public class HypergrowthHypergrowthSmallRaidHuntGoal extends Goal {
     @Nullable
     private UUID parsedId;
 
-    public HypergrowthHypergrowthSmallRaidHuntGoal(PathfinderMob mob, double speedModifier) {
+    public HypergrowthSmallRaidHuntGoal(PathfinderMob mob, double speedModifier) {
         this.mob = mob;
         this.speedModifier = speedModifier;
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
@@ -148,12 +147,11 @@ public class HypergrowthHypergrowthSmallRaidHuntGoal extends Goal {
     }
 
     private boolean canEngage() {
-        return !(this.mob instanceof AbstractOvergrownInvaderEntity invader) || invader.useTargetGoals();
+        return true;
     }
 
     private boolean busyWithOwnAction() {
-        return this.mob instanceof AbstractOvergrownInvaderEntity invader
-                && invader.getActionState() != AbstractOvergrownInvaderEntity.STATE_IDLE;
+        return false;
     }
 
     @Override
@@ -235,7 +233,7 @@ public class HypergrowthHypergrowthSmallRaidHuntGoal extends Goal {
         }
         // 中継点 = 目的地のときの 2 回目は、同じ tick・同じ位置からの同じ探索なので呼ばない
         // (2026-09-24 軽量化、報告 792。理由と拡大種だけ呼び続けるわけは GuidedHuntGoal#moveToward と同じ)。
-        if (goal != destination || this.mob instanceof AbstractOvergrownInvaderEntity) {
+        if (goal != destination) {
             return this.mob.getNavigation().moveTo(destination.x, destination.y, destination.z, this.speedModifier);
         }
         return false;

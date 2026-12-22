@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.entity;
 
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmPaths;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmPaths;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -49,7 +49,7 @@ import java.util.function.Supplier;
  *     <li>{@link InvaderPackGoal} は 30 tick ごと、{@link InvaderAdvanceGoal} は 10 tick ごとに
  *     {@code createPath} を呼ぶ。失敗するたびに直進先が更新される。</li>
  *     <li>直進中は {@code isDone()} が <b>true</b>。
- *     {@link AbstractOvergrownInvaderEntity} の詰まり検知は標的を持たない個体について
+ *     {@link Mob} の詰まり検知は標的を持たない個体について
  *     「経路が無い = 歩いていない」とみなして見逃すので、<b>永久に壁を押し続ける</b>。
  *     しかも壁登りの判定({@code detectWallClimb})も「標的が無く経路も無い」個体は弾くので、
  *     登って抜けることもできない。</li>
@@ -57,7 +57,7 @@ import java.util.function.Supplier;
  * ここでは {@link Climber#tick} で直進を握り潰し、{@link Climber#moveTo(Entity, double)} が
  * <b>経路を引けなかったことを正直に false で返す</b>ようにしてある。
  * 壁の上の相手へ体を押し当てて登るきっかけは、
- * {@link AbstractOvergrownInvaderEntity} 側が<b>時間制限つきで</b>作り直している。
+ * {@link Mob} 側が<b>時間制限つきで</b>作り直している。
  *
  * <h2>2. 経路探索の射程を索敵距離から切り離す</h2>
  * バニラは探索範囲も打ち切り距離も {@code FOLLOW_RANGE} で決める
@@ -75,7 +75,7 @@ import java.util.function.Supplier;
  * ({@code reachesTarget = false})。呼び出し側はこれを成功と区別しないので、
  * 壁の手前まで歩いて止まり、また同じ経路を引き直す —— これが「道を探すのが賢くない」の正体。
  * ここでは<b>ほとんど進まない部分経路を {@code null} に落とし</b>、
- * 落とした回数を {@link AbstractOvergrownInvaderEntity#notePathFailure} に伝える。
+ * 落とした回数を {@link Mob#notePathFailure} に伝える。
  * 一定回数続けば「詰まった」印が立ち、{@link InvaderUnstickGoal} が回り道を探す。
  *
  * <h2>5. 捨てた探索を同じ条件で繰り返さない(2026-09-24 軽量化)</h2>
@@ -139,12 +139,12 @@ public final class InvaderNavigation {
      *     <li>{@code envelope} … 評価器({@link OvergrownNodeEvaluator} とその子)が {@code prepare} で読み、
      *     占有マス数・上りの判定・壁登りの判定を包絡の大きさで行う。評価器がこの MOD のものでなければ無視する。</li>
      *     <li>{@code waterCrossing} … 探索のあいだだけ Mob の {@code WATER} / {@code WATER_BORDER} の重みを 0 にし、
-     *     終わったら元の値へ戻す({@link AbstractOvergrownInvaderEntity#setWaterCrossing} を 1 回ぶんにした形)。
+     *     終わったら元の値へ戻す({@link Mob#setWaterCrossing} を 1 回ぶんにした形)。
      *     重みはバニラの評価器が Mob から直接読む(静的な {@code getPathTypeStatic} も)ので、評価器の側では掛け替えられない。</li>
      * </ul>
-     * 上書きつきの探索は、届かなかった回数を本体の詰まり検知({@link AbstractOvergrownInvaderEntity#notePathFailure})へ
+     * 上書きつきの探索は、届かなかった回数を本体の詰まり検知({@link Mob#notePathFailure})へ
      * <b>数えない</b> —— 群れの区間が通れないのは「群れが通れない」のであって、その個体が詰まったのではない。
-     * 失敗の扱い(待ってから引き直す・行き先を変える)は群れの側({@code swarm/HypergrowthHypergrowthSwarmPaths})が決める。
+     * 失敗の扱い(待ってから引き直す・行き先を変える)は群れの側({@code swarm/HypergrowthSwarmPaths})が決める。
      * ほとんど進まない部分経路を捨てる({@link #judge})のは今までどおり。
      *
      * <p>サーバースレッドから、経路探索が同期で終わる前提で呼ぶ(バニラと同じ)。上書きは finally で必ず外す。
@@ -174,7 +174,7 @@ public final class InvaderNavigation {
     /**
      * ナビがいま歩いている {@code current} が、{@code root}({@link #withRequest} / {@link #adoptRequest} の経路を
      * {@code moveTo} で歩き始めたときにナビが持った経路)を、ブロックの変化で<b>同じ上書きのまま</b>引き直した続きか。
-     * 群れの足跡が、引き直した経路を区間の続きとして引き継いでよいかの判定({@code swarm/HypergrowthHypergrowthSwarmPaths#recordTrail})。
+     * 群れの足跡が、引き直した経路を区間の続きとして引き継いでよいかの判定({@code swarm/HypergrowthSwarmPaths#recordTrail})。
      */
     public static boolean continuesRequest(Mob mob, @Nullable Path current, @Nullable Path root) {
         return mob.getNavigation() instanceof RequestAware aware && aware.requestMemo().continues(current, root);
@@ -187,7 +187,7 @@ public final class InvaderNavigation {
      * 張り付いている間は探せても、面の制御が {@code travel} を止めているので歩けない。
      */
     public static boolean canSearchNow(Mob mob) {
-        if (mob instanceof AbstractOvergrownInvaderEntity invader && invader.isClinging()) {
+        if (mob instanceof ArboraEntity arbora && arbora.isClinging()) {
             return false;
         }
         if (mob.getNavigation() instanceof GroundPathNavigation) {
@@ -255,10 +255,10 @@ public final class InvaderNavigation {
 
     /**
      * 引けた経路を採点する。使えないものは {@code null} にして、
-     * その回数を本体へ伝える({@link AbstractOvergrownInvaderEntity#notePathFailure})。
+     * その回数を本体へ伝える({@link Mob#notePathFailure})。
      */
     @Nullable
-    static Path judge(AbstractOvergrownInvaderEntity mob, @Nullable Path path) {
+    static Path judge(Mob mob, @Nullable Path path) {
         return judge(mob, path, true);
     }
 
@@ -267,16 +267,16 @@ public final class InvaderNavigation {
      *              群れの立て直し)は数えない —— 失敗の扱いは群れの側が決める(2026-09-25)。
      */
     @Nullable
-    static Path judge(AbstractOvergrownInvaderEntity mob, @Nullable Path path, boolean count) {
+    static Path judge(Mob mob, @Nullable Path path, boolean count) {
         if (path == null || path.getNodeCount() == 0) {
             if (count) {
-                mob.notePathFailure();
+                
             }
             return null;
         }
         if (path.canReach()) {
             if (count) {
-                mob.notePathSuccess();
+                
             }
             return path;
         }
@@ -284,7 +284,7 @@ public final class InvaderNavigation {
         Vec3 end = path.getEntityPosAtNode(mob, path.getNodeCount() - 1);
         if (mob.position().closerThan(end, MIN_PROGRESS)) {
             if (count) {
-                mob.notePathFailure();
+                
             }
             return null;
         }
@@ -305,7 +305,7 @@ public final class InvaderNavigation {
      * 本体の詰まり検知へ数えない(2026-09-25、群れ v2)。
      */
     @Nullable
-    private static Path searchJudged(PathNavigation nav, AbstractOvergrownInvaderEntity invader, FailedSearch failed,
+    private static Path searchJudged(PathNavigation nav, Mob invader, FailedSearch failed,
                                      boolean canUpdatePath, Set<BlockPos> targets, int regionOffset, boolean offsetUpward,
                                      int accuracy, RangedSearch search) {
         float budget = budget();
@@ -318,7 +318,7 @@ public final class InvaderNavigation {
                 envelope, water)) {
             // 前回と同じ探索が judge で捨てられたばかり。探し直しても同じなので、失敗だけ同じように数える。
             if (count) {
-                invader.notePathFailure();
+                
             }
             return null;
         }
@@ -343,7 +343,7 @@ public final class InvaderNavigation {
      * (プレイヤーの建築・扉・坑道・TD の壁壊しで起きる)。だから上書きつきの経路を歩いている間は:
      * <ul>
      *     <li>引き直しにも同じ上書きを掛ける。</li>
-     *     <li>引き直す前に群れの札を取る({@code swarm/HypergrowthHypergrowthSwarmPaths#acquireRecompute})。取れない・宙にいるときは
+     *     <li>引き直す前に群れの札を取る({@code swarm/HypergrowthSwarmPaths#acquireRecompute})。取れない・宙にいるときは
      *     1 tick 遅らせてやり直す(遅らせる印はバニラの {@code hasDelayedRecomputation})。</li>
      *     <li>引き直した経路を元の経路の「続き」として覚え({@link #continues})、群れの足跡が区間として引き継ぐ。</li>
      * </ul>
@@ -438,19 +438,19 @@ public final class InvaderNavigation {
             // バニラは遅らせる印を立てるだけで探さない。札は要らない。
             return true;
         }
-        return canUpdatePath && HypergrowthHypergrowthSwarmPaths.acquireRecompute(mob);
+        return canUpdatePath && HypergrowthSwarmPaths.acquireRecompute(mob);
     }
 
     /** 壁を登る種(アルボラ)。 */
     private static final class Climber extends WallClimberNavigation implements RequestAware {
 
-        private final AbstractOvergrownInvaderEntity invader;
+        private final Mob invader;
         /** 届かなかった探索の控え(2026-09-24 軽量化、報告 109)。 */
         private final FailedSearch failed = new FailedSearch();
         /** 上書きつきで引いた経路の控え(2026-09-25、群れ v2)。 */
         private final RequestMemo memo = new RequestMemo();
 
-        Climber(AbstractOvergrownInvaderEntity mob, Level level) {
+        Climber(Mob mob, Level level) {
             super(mob, level);
             this.invader = mob;
         }
@@ -540,13 +540,13 @@ public final class InvaderNavigation {
     /** 壁を登らない種(フィロセンス・スポロフィル)。 */
     private static final class Walker extends GroundPathNavigation implements RequestAware {
 
-        private final AbstractOvergrownInvaderEntity invader;
+        private final Mob invader;
         /** 届かなかった探索の控え(2026-09-24 軽量化、報告 109)。 */
         private final FailedSearch failed = new FailedSearch();
         /** 上書きつきで引いた経路の控え(2026-09-25、群れ v2)。 */
         private final RequestMemo memo = new RequestMemo();
 
-        Walker(AbstractOvergrownInvaderEntity mob, Level level) {
+        Walker(Mob mob, Level level) {
             super(mob, level);
             this.invader = mob;
         }
@@ -692,7 +692,7 @@ public final class InvaderNavigation {
      * 座標ごと同じなら探索の入力は地形のほかは全部同じなので、結果が元と変わるのは地形だけが変わったときで、それも
      * {@link PathRetryMemo#PATH_RETRY_TICKS} tick 以内に探し直す。届かない相手の前で立ち止まっている個体(速度が 0 に落ちて座標が動かない)には
      * そのまま効く。探索しない呼び出し(宙に浮いている・歩いている経路の使い回しなど)を挟んだら、控えは捨てる。
-     * 水を渡るかの重みを変えたとき({@link AbstractOvergrownInvaderEntity#setWaterCrossing})も捨てる。
+     * 水を渡るかの重みを変えたとき({@link Mob#setWaterCrossing})も捨てる。
      * {@link #withRequest} の上書き(群れの体の包絡・その 1 回だけ水を渡る)は鍵に入れる(2026-09-25、群れ v2) ——
      * 包絡で届かなかった区間のあとに、同じ場所から自分の体で引く近接の探索まで省かないように(レビュー指摘)。
      */

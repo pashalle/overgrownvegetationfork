@@ -2,7 +2,7 @@ package com.yayuy.overgrownvegetation.entity;
 
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
 import com.yayuy.overgrownvegetation.effect.SporeInfectionDetection;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMember;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -73,7 +73,7 @@ public class VelophyllTargetGoal extends OvergrownLandTargetGoal {
     @Override
     public boolean canUse() {
         // 群れの一員は司令塔が標的を渡す(上の 4)。探索の前に落とす。
-        if (HypergrowthHypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
+        if (HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             return false;
         }
         return super.canUse();
@@ -81,7 +81,7 @@ public class VelophyllTargetGoal extends OvergrownLandTargetGoal {
 
     @Override
     public boolean canContinueToUse() {
-        if (HypergrowthHypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
+        if (HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             return false;
         }
         if (!super.canContinueToUse()) {
@@ -93,7 +93,7 @@ public class VelophyllTargetGoal extends OvergrownLandTargetGoal {
 
     @Override
     public void stop() {
-        if (HypergrowthHypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
+        if (HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             // 司令塔の渡した標的はそのまま。この Goal の控えだけ消す。
             this.targetMob = null;
             return;

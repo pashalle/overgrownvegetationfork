@@ -36,9 +36,6 @@ import org.jetbrains.annotations.Nullable;
 public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
 
     /** 探索 1 回ぶんの体の包絡(11-05 に戻したとき、退避中の群れの航法 InvaderNavigation から写した最小限。今は誰も置かない)。 */
-    record Envelope(int blockWidth, float height, float width, double corridorOffset) {
-    }
-
     /** 経路探索の内側で回るので、毎回の {@code new BlockPos} を避ける。 */
     private final BlockPos.MutableBlockPos scratch = new BlockPos.MutableBlockPos();
 
@@ -61,7 +58,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
      * 置かずに探すので、先導役自身の体のまま(レビュー指摘: 評価器にずっと置くと全部の探索が太い体になる)。
      */
     @Nullable
-    private Envelope requestEnvelope;
+    private InvaderNavigation.Envelope requestInvaderNavigation.Envelope;
     /** 同じく探索 1 回ぶんの「水を渡る」上書き。重みそのものは Mob 側で掛け替える(群れの航法(InvaderNavigation、退避中))。 */
     private boolean requestWaterCrossing;
     /** 上書きつきの探索の最中か(包絡が無く、水だけの上書きでも true)。 */
@@ -73,8 +70,8 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
     private double riseCenterOffset;
 
     /** 群れの航法(InvaderNavigation、退避中) から。探索の前に置く。 */
-    void beginRequest(@Nullable Envelope envelope, boolean waterCrossing) {
-        this.requestEnvelope = envelope;
+    void beginRequest(@Nullable InvaderNavigation.Envelope envelope, boolean waterCrossing) {
+        this.requestInvaderNavigation.Envelope = envelope;
         this.requestWaterCrossing = waterCrossing;
         this.requestActive = true;
     }
@@ -87,7 +84,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
      * 包絡の幅で調べた控えが、次の(自分の体の)探索へ持ち越されないように。
      */
     void endRequest() {
-        this.requestEnvelope = null;
+        this.requestInvaderNavigation.Envelope = null;
         this.requestWaterCrossing = false;
         this.requestActive = false;
         if (this.mob != null) {
@@ -97,8 +94,8 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
 
     /** いまの探索に掛かっている体の包絡。無ければ null。 */
     @Nullable
-    Envelope requestEnvelope() {
-        return this.requestEnvelope;
+    InvaderNavigation.Envelope requestInvaderNavigation.Envelope() {
+        return this.requestInvaderNavigation.Envelope;
     }
 
     boolean requestWaterCrossing() {
@@ -126,7 +123,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
     @Override
     public void prepare(PathNavigationRegion level, Mob mob) {
         super.prepare(level, mob);
-        Envelope envelope = this.requestEnvelope;
+        InvaderNavigation.Envelope envelope = this.requestInvaderNavigation.Envelope;
         if (envelope != null) {
             int blocks = envelope.blockWidth();
             this.entityWidth = blocks;

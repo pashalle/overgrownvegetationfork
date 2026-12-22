@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.entity;
 
 import com.yayuy.overgrownvegetation.effect.SporeInfectionDetection;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMember;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -78,7 +78,7 @@ public class OvergrownHunterTargetGoal extends NearestAttackableTargetGoal<Livin
      */
     @Override
     public boolean canUse() {
-        if (HypergrowthSwarmMember.isInSwarm(this.mob)) {
+        if (HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             return false;
         }
         return super.canUse();
@@ -90,7 +90,7 @@ public class OvergrownHunterTargetGoal extends NearestAttackableTargetGoal<Livin
      */
     @Override
     public boolean canContinueToUse() {
-        if (HypergrowthSwarmMember.isInSwarm(this.mob)) {
+        if (HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             return false;
         }
         return super.canContinueToUse();
@@ -99,7 +99,7 @@ public class OvergrownHunterTargetGoal extends NearestAttackableTargetGoal<Livin
     /** 群れの一員では標的を消さない(司令塔が渡した標的を、止まった索敵 Goal が消さないように)。 */
     @Override
     public void stop() {
-        if (HypergrowthSwarmMember.isInSwarm(this.mob)) {
+        if (HypergrowthSwarmMember.isInHypergrowthSwarm(this.mob)) {
             this.targetMob = null;
             return;
         }

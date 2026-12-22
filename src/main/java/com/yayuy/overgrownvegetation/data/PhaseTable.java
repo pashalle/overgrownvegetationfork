@@ -174,6 +174,10 @@ public final class PhaseTable {
          * 止めたいだけのときはこちらを使う。
          */
         public Boolean autoAdvance;
+        /** Legacy Hypergrowth wave groups configured for this phase. */
+        public List<Integer> hypergrowthWaveGroups;
+        /** Whether the legacy Hypergrowth raid is enabled for this phase. */
+        public Boolean hypergrowthEnabled;
         /** 自由記述の内容メモ(挙動には影響しない — マネージャー表示用)。 */
         public String notes;
         /** このフェーズの小さな段の倍率と区切り(2026-11-14。書いた欄だけ {@code global.stages} を上書き)。{@link Stages}。 */

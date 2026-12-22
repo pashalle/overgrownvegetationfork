@@ -16,8 +16,8 @@ import java.util.EnumSet;
  * {@code vine2}・{@code vine3} の近接防御。本体は回転させず、この2本の蔦だけを振って
  * 薙ぎ払う({@code HypergrowthNexusModel} が {@code DATA_SWEEP_STATE}/{@code DATA_SWEEP_PROGRESS} を見て
  * 2本を左右対称にひねる)。プレイヤー、またはグループ1〜10いずれにも属さない Mob
- * ({@link HypergrowthNexusEntity#isHostileTarget})が {@code raidNexusSweepRange}(既定8)まで
- * 近づくと発動し、{@code raidNexusSweepHitRange}(既定8)以内の全対象へ大ダメージ+非常に大きい
+ * ({@link HypergrowthNexusEntity#isHostileTarget})が {@code hypergrowthNexusSweepRange}(既定8)まで
+ * 近づくと発動し、{@code hypergrowthNexusSweepHitRange}(既定8)以内の全対象へ大ダメージ+非常に大きい
  * ノックバックで本体から引き剥がす。振り抜いた後は {@code SWEEP_RETURN} 状態で
  * なめらかにレストポーズへ戻る({@link #updateReturn}）。
  */
@@ -53,7 +53,7 @@ public class HypergrowthNexusSweepGoal extends Goal {
         if (nexus.isSweepBusy() || nexus.tickCount < nextTime) {
             return false;
         }
-        double range = OvergrownVegetationConfig.COMMON.raidNexusSweepRange.get();
+        double range = OvergrownVegetationConfig.COMMON.hypergrowthNexusSweepRange.get();
         return !nexus.level().getEntitiesOfClass(LivingEntity.class, nexus.getBoundingBox().inflate(range),
                 nexus::isHostileTarget).isEmpty();
     }
@@ -94,7 +94,7 @@ public class HypergrowthNexusSweepGoal extends Goal {
             if (--returnLeft <= 0) {
                 nexus.setSweepState(HypergrowthNexusEntity.SWEEP_IDLE);
                 nexus.setSweepProgress(0.0F);
-                nextTime = nexus.tickCount + OvergrownVegetationConfig.COMMON.raidNexusSweepCooldownTicks.get();
+                nextTime = nexus.tickCount + OvergrownVegetationConfig.COMMON.hypergrowthNexusSweepCooldownTicks.get();
             }
             return;
         }
@@ -129,9 +129,9 @@ public class HypergrowthNexusSweepGoal extends Goal {
             return;
         }
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        double hitRange = cfg.raidNexusSweepHitRange.get();
-        float damage = (float) (double) cfg.raidNexusSweepDamage.get();
-        double knockback = cfg.raidNexusSweepKnockback.get();
+        double hitRange = cfg.hypergrowthNexusSweepHitRange.get();
+        float damage = (float) (double) cfg.hypergrowthNexusSweepDamage.get();
+        double knockback = cfg.hypergrowthNexusSweepKnockback.get();
         Vec3 center = nexus.position().add(0.0D, 1.0D, 0.0D);
 
         for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, nexus.getBoundingBox().inflate(hitRange),

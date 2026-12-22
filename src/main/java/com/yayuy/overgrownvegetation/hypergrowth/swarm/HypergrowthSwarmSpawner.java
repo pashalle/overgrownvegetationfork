@@ -3,7 +3,7 @@ package com.yayuy.overgrownvegetation.hypergrowth.swarm;
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.entity.SpawnFit;
 import com.yayuy.overgrownvegetation.phase.TreeCanopyGroundFinder;
-import com.yayuy.overgrownvegetation.raid.HypergrowthEventMobs;
+import com.yayuy.overgrownvegetation.hypergrowth.HypergrowthEventMobs;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

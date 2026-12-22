@@ -485,7 +485,7 @@ public final class FrontRaids extends SavedData {
         boolean playerNear = level.players().stream().anyMatch(p -> !p.isSpectator()
                 && p.distanceToSqr(raid.beaconX + 0.5D, y, raid.beaconZ + 0.5D) <= 128.0D * 128.0D);
         if (!playerNear) return;
-        OvergrownNexusEntity beacon = new OvergrownNexusEntity(ModEntities.OVERGROWN_NEXUS.get(), level);
+        OvergrownNexusEntity beacon = new OvergrownNexusEntity(ModEntities.FRONT_RAID_BEACON.get(), level);
         beacon.setFrontRaidId(raid.id);
         beacon.setRaidStartGameTime(level.getGameTime());
         beacon.moveTo(raid.beaconX + 0.5D, y, raid.beaconZ + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);

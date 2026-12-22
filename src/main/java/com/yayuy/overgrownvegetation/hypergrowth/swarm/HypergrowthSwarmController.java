@@ -1063,6 +1063,22 @@ final class HypergrowthSwarmController {
         return !insideLamp(level, Vec3.atBottomCenterOf(p));
     }
 
+    /**
+     * Whether the column is open enough for an air swarm to descend and spread spores.
+     * This matches the historical canopy-height versus leaf-free ground-height test.
+     */
+    private static final int OPEN_GROUND_TOLERANCE = 3;
+
+    static boolean isOpenGround(ServerLevel level, int x, int z) {
+        LevelChunk chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
+        if (chunk == null) {
+            return false;
+        }
+        int canopy = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x & 15, z & 15);
+        int ground = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x & 15, z & 15);
+        return canopy - ground <= OPEN_GROUND_TOLERANCE;
+    }
+
     /** 点いている忌避灯の半径の中か(群れの Goal は灯りの中へ行く点を選ばない。ユーザー指定「灯りのそばには寄れない」)。 */
     static boolean insideLamp(ServerLevel level, Vec3 point) {
         return false;

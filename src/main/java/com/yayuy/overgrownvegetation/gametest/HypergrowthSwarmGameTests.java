@@ -121,7 +121,7 @@ public final class HypergrowthSwarmGameTests {
             return;
         }
         List<Mob> order = List.of(first, second, shielder, sporophyll);
-        int interval = DesignData.hypergrowthHypergrowthSwarm().thinkIntervalTicks();
+        int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
         int[] stage = {0};
         long[] changedAt = {s.level.getGameTime()};
         helper.onEachTick(() -> {
@@ -306,7 +306,7 @@ public final class HypergrowthSwarmGameTests {
         }
 
         private void walking(HypergrowthSwarm swarm, long now) {
-            HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+            HypergrowthSwarmTable table = DesignData.hypergrowthSwarm();
             Mob vanguard = swarm.vanguard();
             if (vanguard == null) {
                 if (now - this.phaseAt > table.thinkIntervalTicks() + 1) {
@@ -337,7 +337,7 @@ public final class HypergrowthSwarmGameTests {
          * 「全員が遅れの距離の内側・遅れの印なし」の瞬間があればよい。
          */
         private void formation(HypergrowthSwarm swarm, long now) {
-            HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+            HypergrowthSwarmTable table = DesignData.hypergrowthSwarm();
             double tolerance = table.laggardDistance();
             double worst = 0.0D;
             String worstWho = "";
@@ -427,7 +427,7 @@ public final class HypergrowthSwarmGameTests {
         }
 
         private void afterKill(HypergrowthSwarm swarm, long now) {
-            int interval = DesignData.hypergrowthHypergrowthSwarm().thinkIntervalTicks();
+            int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
             Mob vanguard = swarm.vanguard();
             if (vanguard == null || vanguard == this.lead) {
                 if (now - this.phaseAt > interval + 1) {
@@ -493,7 +493,7 @@ public final class HypergrowthSwarmGameTests {
             return;
         }
         swarm.commandTarget(quarry);
-        int interval = DesignData.hypergrowthHypergrowthSwarm().thinkIntervalTicks();
+        int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
 
         helper.runAfterDelay(interval + 1L, () -> {
             HypergrowthSwarm sw = s.swarmNow(id);
@@ -639,7 +639,7 @@ public final class HypergrowthSwarmGameTests {
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 240)
     public static void remnantJoinsOnlyACompatibleHypergrowthSwarmWithRoom(GameTestHelper helper) {
         Stage s = new Stage(helper);
-        HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+        HypergrowthSwarmTable table = DesignData.hypergrowthSwarm();
         int max = table.maxSize(HypergrowthSwarm.Kind.GROUND);
         int interval = table.thinkIntervalTicks();
         int settle = table.settleWindowTicks();
@@ -786,7 +786,7 @@ public final class HypergrowthSwarmGameTests {
                 return;
             }
         }
-        int interval = DesignData.hypergrowthHypergrowthSwarm().thinkIntervalTicks();
+        int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
         helper.runAfterDelay(4L * interval + 2L, () -> {
             if (s.done) {
                 return;
@@ -881,9 +881,9 @@ public final class HypergrowthSwarmGameTests {
                     this.settleWorst = Math.max(this.settleWorst, horizontal(v.position(), this.leader.position()));
                 }
                 Vec3 rel = this.s.helper.relativeVec(v.position());
-                b.append(String.format(Locale.ROOT, " | #%d (%.1f,%.1f,%.1f) yaw=%.0f v=%.2f st=%d 標的=%s 離れ=%.1f",
+                b.append(String.format(Locale.ROOT, " | #%d (%.1f,%.1f,%.1f) yaw=%.0f v=%.2f grounded=%s 標的=%s 離れ=%.1f",
                         swarm.slot(v), rel.x, rel.y, rel.z, v.getYRot(), v.getDeltaMovement().horizontalDistance(),
-                        v.getActionState(), v.hasAttackTarget(), horizontal(v.position(), this.leader.position())));
+                        v.onGround(), v.getTarget() != null, horizontal(v.position(), this.leader.position())));
             }
             this.trace.add(b.toString());
         }
@@ -923,7 +923,7 @@ public final class HypergrowthSwarmGameTests {
                         this.phaseAt = now;
                     } else if (vanguard != null && vanguard != this.leader) {
                         this.s.fail("空の群れの先頭が番号 0 でない: " + name(swarm, vanguard));
-                    } else if (now - this.phaseAt > 2L * DesignData.hypergrowthHypergrowthSwarm().thinkIntervalTicks() + 2L) {
+                    } else if (now - this.phaseAt > 2L * DesignData.hypergrowthSwarm().thinkIntervalTicks() + 2L) {
                         this.s.fail("空の群れの先頭が決まらない・狩りにならない(先頭 " + name(swarm, vanguard) + "、モード " + swarm.mode() + ")");
                     }
                 }
@@ -943,7 +943,7 @@ public final class HypergrowthSwarmGameTests {
         private void setUp(long now) {
             this.spawnedAt = now;
             EntityType<VelophyllEntity> type = ModEntities.VELOPHYLL.get();
-            double spacing = DesignData.hypergrowthHypergrowthSwarm().airLateralSpacing();
+            double spacing = DesignData.hypergrowthSwarm().airLateralSpacing();
             // V 字の位置に並べておく(東を向いて右 = +Z が番号の偶数、左 = -Z が奇数。後ろへ 1 間隔)。
             this.leader = this.s.member(type, new Vec3(6.5D, ALTITUDE, 3.5D), EAST, this.id, 0, 3, HypergrowthSwarmOrigin.TEST, "", false);
             this.followers.add(this.s.member(type, new Vec3(6.5D - spacing, ALTITUDE, 3.5D + spacing), EAST, this.id, 1, 3,
@@ -969,9 +969,9 @@ public final class HypergrowthSwarmGameTests {
         }
 
         private void observe(HypergrowthSwarm swarm, long now) {
-            double tolerance = AIR_TOLERANCE_SPACINGS * DesignData.hypergrowthHypergrowthSwarm().airLateralSpacing();
+            double tolerance = AIR_TOLERANCE_SPACINGS * DesignData.hypergrowthSwarm().airLateralSpacing();
             for (VelophyllEntity f : this.followers) {
-                if (f.isGrounded()) {
+                if (f.onGround()) {
                     this.s.fail("空の群れの後続が地上に降りた: " + name(swarm, f));
                     return;
                 }
@@ -1022,7 +1022,7 @@ public final class HypergrowthSwarmGameTests {
             return;
         }
         swarm.commandTarget(quarry);
-        int interval = DesignData.hypergrowthHypergrowthSwarm().thinkIntervalTicks();
+        int interval = DesignData.hypergrowthSwarm().thinkIntervalTicks();
         boolean[] arboraGotIt = {false};
         helper.onEachTick(() -> {
             if (s.done) {

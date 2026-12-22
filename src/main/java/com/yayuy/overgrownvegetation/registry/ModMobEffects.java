@@ -40,7 +40,7 @@ public final class ModMobEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> PHYLLOSENS_GUIDANCE =
             MOB_EFFECTS.register("phyllosens_guidance",
-                    () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xC7E36B));
+                    () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xC7E36B) { });
 
     public static void register(IEventBus modBus) {
         MOB_EFFECTS.register(modBus);

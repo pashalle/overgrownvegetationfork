@@ -135,7 +135,7 @@ public final class HypergrowthSwarmBenchCommand {
             source.sendFailure(Component.literal("計測用(BENCH)の Mob がまだ " + leftover + " 体います。次の tick に片付くので、少し待ってから打ち直してください"));
             return 0;
         }
-        HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+        HypergrowthSwarmTable table = DesignData.hypergrowthSwarm();
         HypergrowthSwarmTable.Template template = table.template(Integer.MAX_VALUE, HypergrowthSwarm.Kind.GROUND);
         if (template == null) {
             source.sendFailure(Component.literal("Hypergrowth swarm design table に地上の編成(templates.ground)がありません"));

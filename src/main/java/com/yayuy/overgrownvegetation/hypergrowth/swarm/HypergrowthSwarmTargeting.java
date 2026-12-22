@@ -7,7 +7,7 @@ import com.yayuy.overgrownvegetation.entity.PhyllosensInfluence;
 import com.yayuy.overgrownvegetation.entity.Predation;
 import com.yayuy.overgrownvegetation.entity.VelophyllTargetGoal;
 import com.yayuy.overgrownvegetation.phase.MobGroup;
-import com.yayuy.overgrownvegetation.raid.HypergrowthSmallRaidHunt;
+import com.yayuy.overgrownvegetation.hypergrowth.HypergrowthSmallRaidHunt;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

@@ -34,6 +34,12 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(OvergrownVegetation.MODID);
 
+    /** Usable legacy Hypergrowth defense-block items. */
+    public static final DeferredItem<BlockItem> REPELLENT_LAMP_ITEM = ITEMS.registerItem(
+            "repellent_lamp", props -> new BlockItem(ModBlocks.REPELLENT_LAMP.get(), props), new Item.Properties());
+    public static final DeferredItem<BlockItem> SPORE_ALARM_ITEM = ITEMS.registerItem(
+            "spore_alarm", props -> new BlockItem(ModBlocks.SPORE_ALARM.get(), props), new Item.Properties());
+
     static {
         // 全ての汚染ブロックに対応する BlockItem を自動登録する(死体・抜け殻の立体アイコンは 2026-10-30 に parked/ へ)。
         ModBlocks.displayOrder().forEach(block -> {

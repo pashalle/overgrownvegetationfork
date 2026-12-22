@@ -1669,6 +1669,23 @@ public final class ModBlocks {
         return List.of(OVERGROWN_TALL_FERN, OVERGROWN_SPORE_REED);
     }
 
+    /** Legacy Hypergrowth repellent lamp; remains separate from current FrontRaids. */
+    public static final DeferredBlock<Block> REPELLENT_LAMP = BLOCKS.registerBlock(
+            "repellent_lamp",
+            com.yayuy.overgrownvegetation.block.RepellentLampBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .noOcclusion()
+                    .lightLevel(state -> com.yayuy.overgrownvegetation.block.RepellentLampBlock.isActive(state) ? 14 : (state.getValue(com.yayuy.overgrownvegetation.block.RepellentLampBlock.COVERED) ? 3 : 0)));
+
+    /** Legacy Hypergrowth spore alarm block. */
+    public static final DeferredBlock<Block> SPORE_ALARM = BLOCKS.registerBlock(
+            "spore_alarm",
+            com.yayuy.overgrownvegetation.block.SporeAlarmBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .mapColor(MapColor.COLOR_RED)
+                    .noOcclusion());
+
     public static void register(IEventBus modBus) {
         // 消した壁の植物(2026-11-08)を新しい植物へ写す。向き(facing)は同じ名前なので引き継がれ、form は既定の 0。
         BLOCKS.addAlias(OvergrownVegetation.id("overgrown_creeping_vine"), OvergrownVegetation.id("wall_lycopsid"));

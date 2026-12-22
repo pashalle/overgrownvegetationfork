@@ -48,6 +48,16 @@ public final class ModBlockEntities {
                     OvergrownBarrelBlockEntity::new,
                     ModBlocks.OVERGROWN_BARREL.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.yayuy.overgrownvegetation.block.RepellentLampBlockEntity>> REPELLENT_LAMP =
+            BLOCK_ENTITY_TYPES.register("repellent_lamp", () -> BlockEntityType.Builder.of(
+                    com.yayuy.overgrownvegetation.block.RepellentLampBlockEntity::new,
+                    ModBlocks.REPELLENT_LAMP.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.yayuy.overgrownvegetation.block.SporeAlarmBlockEntity>> SPORE_ALARM =
+            BLOCK_ENTITY_TYPES.register("spore_alarm", () -> BlockEntityType.Builder.of(
+                    com.yayuy.overgrownvegetation.block.SporeAlarmBlockEntity::new,
+                    ModBlocks.SPORE_ALARM.get()).build(null));
+
     public static void register(IEventBus modBus) {
         BLOCK_ENTITY_TYPES.register(modBus);
     }

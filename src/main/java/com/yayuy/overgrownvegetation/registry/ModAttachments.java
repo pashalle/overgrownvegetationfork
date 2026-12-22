@@ -272,7 +272,8 @@ public final class ModAttachments {
             ATTACHMENT_TYPES.register("swarm",
                     () -> AttachmentType.builder(
                                     () -> com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.NONE)
-                            .serialize(com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.CODEC)
+                            .serialize(com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.CODEC,
+                                    membership -> !membership.isNone())
                             .build());
 
     /**

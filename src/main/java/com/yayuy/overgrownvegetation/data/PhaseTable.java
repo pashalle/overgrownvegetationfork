@@ -57,6 +57,10 @@ public final class PhaseTable {
         public OmenJson omen;
         /** 小さな段(導入 → 定着 → 最盛)の既定の倍率と区切り(2026-11-14)。フェーズごとの {@code stages} が無い欄はここを使う。 */
         public Stages stages;
+        /** Legacy Hypergrowth raid wave groups; independent from the current front system. */
+        public List<Integer> hypergrowthWaveGroups;
+        /** Whether the legacy Hypergrowth raid can start in this phase. */
+        public Boolean hypergrowthEnabled;
     }
 
     /**
@@ -419,6 +423,22 @@ public final class PhaseTable {
         return n >= MIN_PHASE + 1 && n <= MAX_PHASE;
     }
 
+    /** Groups eligible for legacy Hypergrowth raid waves in phase {@code n}. */
+    public List<Integer> hypergrowthWaveGroups(int n) {
+        List<Integer> groups = phase(n).hypergrowthWaveGroups;
+        return groups != null ? groups : List.of();
+    }
+
+    /** First phase that enables the legacy Hypergrowth raid, or MAX_PHASE + 1 if disabled. */
+    public int hypergrowthMinPhase() {
+        for (int n = MIN_PHASE; n <= MAX_PHASE; n++) {
+            if (Boolean.TRUE.equals(phases[n].hypergrowthEnabled)) {
+                return n;
+            }
+        }
+        return MAX_PHASE + 1;
+    }
+
     public Phase phase(int n) {
         int clamped = Math.max(MIN_PHASE, Math.min(MAX_PHASE, n));
         return phases[clamped];
@@ -432,6 +452,10 @@ public final class PhaseTable {
         r.normalArea = over != null && over.normalArea != null ? over.normalArea : def.normalArea;
         r.autoAdvance = over != null && over.autoAdvance != null ? over.autoAdvance : def.autoAdvance;
         r.notes = over != null && over.notes != null ? over.notes : def.notes;
+        r.hypergrowthWaveGroups = over != null && over.hypergrowthWaveGroups != null
+                ? over.hypergrowthWaveGroups : def.hypergrowthWaveGroups;
+        r.hypergrowthEnabled = over != null && over.hypergrowthEnabled != null
+                ? over.hypergrowthEnabled : def.hypergrowthEnabled;
         // 小さな段(2026-11-14)。フェーズの欄は書いた欄だけ。global との重ね合わせはコンストラクタで行う。
         Stages ds = def.stages;
         Stages os = over != null ? over.stages : null;
@@ -526,6 +550,13 @@ public final class PhaseTable {
             Phase p = new Phase();
             p.pointsToAdvance = pointsToAdvance[n] > 0 ? Long.valueOf(pointsToAdvance[n]) : null;
             p.normalArea = normalArea[n];
+            // Legacy Hypergrowth raid compatibility: restore the old per-phase spawn gates.
+            List<Integer> waveGroups = new ArrayList<>(List.of(1));
+            if (n >= 3) waveGroups.add(2);
+            if (n >= 4) waveGroups.add(3);
+            if (n >= 5) waveGroups.add(4);
+            p.hypergrowthWaveGroups = waveGroups;
+            p.hypergrowthEnabled = n >= 5;
             if (stageFrom[n] != null) {
                 Stages ps = new Stages();
                 ps.establishedFrom = stageFrom[n][0];

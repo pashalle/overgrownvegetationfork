@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.hypergrowth;
 
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
-import com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity;
+import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
 import com.yayuy.overgrownvegetation.mixin.EntityPersistentDataAccessor;
 import com.yayuy.overgrownvegetation.mixin.MobPersistenceAccessor;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
@@ -245,7 +245,7 @@ public final class HypergrowthEventMobs {
                 return true;
             }
         }
-        return level.getEntity(nexusId) instanceof OvergrownNexusEntity nexus && nexus.isAlive();
+        return level.getEntity(nexusId) instanceof HypergrowthNexusEntity nexus && nexus.isAlive();
     }
 
     private static boolean matches(Mob mob, Kind kind, @Nullable String id) {

@@ -45,6 +45,7 @@ public class OvergrownVegetation {
         // 設計データ(Mob ステータス・捕食表・フェーズ・デバフ)を最初に読む。
         // エンティティ登録・EntityAttributeCreationEvent・MobEffect 生成より前に走る必要がある。
         DesignData.load();
+        com.yayuy.overgrownvegetation.hypergrowth.data.DesignData.load();
 
         // 研究台の 5×5 作業台レシピ({@link com.yayuy.overgrownvegetation.crafting.SizedCraftingRecipe})を
         // ロードできるよう、定形レシピパターンの上限を 5×5 に広げる(バニラの作業台は 3×3 のまま)。

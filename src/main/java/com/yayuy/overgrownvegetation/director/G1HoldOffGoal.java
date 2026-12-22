@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.director;
 
-import com.yayuy.overgrownvegetation.data.DesignData;
-import com.yayuy.overgrownvegetation.data.HoardTable;
+import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
+import com.yayuy.overgrownvegetation.hypergrowth.data.HoardTable;
 import com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
@@ -34,9 +34,9 @@ public final class G1HoldOffGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!RaidScales.holdingOff() || G1Fate.retaliating(mob) || mob.isRising() || mob.omen() != G1Fate.OMEN_NONE) return false;
+        if (!com.yayuy.overgrownvegetation.hypergrowth.director.RaidScales.holdingOff() || G1Fate.retaliating(mob) || mob.isRising() || mob.omen() != G1Fate.OMEN_NONE) return false;
         G1Fate f = mob.fate();
-        if (f != null && (f.route() != ForestDirector.Route.NONE || f.scout().active())) return false;
+        if (f != null && (f.route() != com.yayuy.overgrownvegetation.hypergrowth.director.ForestDirector.Route.NONE || f.scout().active())) return false;
         HoardTable t = DesignData.director().hoard;
         watched = mob.level().getNearestPlayer(mob.getX(), mob.getY(), mob.getZ(), t.holdMaxBlocks + 24.0D,
                 e -> !e.isSpectator() && !((Player) e).isCreative());

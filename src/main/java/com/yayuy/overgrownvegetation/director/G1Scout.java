@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.director;
 
-import com.yayuy.overgrownvegetation.data.BaseMemoryTable;
-import com.yayuy.overgrownvegetation.data.DesignData;
+import com.yayuy.overgrownvegetation.hypergrowth.data.BaseMemoryTable;
+import com.yayuy.overgrownvegetation.hypergrowth.data.DesignData;
 import com.yayuy.overgrownvegetation.entity.AbstractParasitizedMonster;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -76,7 +76,7 @@ public final class G1Scout {
         phase = Phase.GO;
         explore = false;
         returning = false;
-        ForestVision.addBaseScout(mob); // 偵察の周りは森の視界(11-20)
+        com.yayuy.overgrownvegetation.hypergrowth.director.ForestVision.addBaseScout(mob); // 偵察の周りは森の視界(11-20)
         baseId = base.id();
         baseX = base.centerX();
         baseZ = base.centerZ();
@@ -90,7 +90,7 @@ public final class G1Scout {
         double dist = t.scoutWatchMin + mob.getRandom().nextDouble() * (t.scoutWatchMax - t.scoutWatchMin);
         // 弱い所を突く: 守りの薄い方角から眺める(回り込む割合 × 偵察の段の強さ。第 3 段)
         if (base.weakSector() >= 0 && mob.level() instanceof ServerLevel sl
-                && mob.getRandom().nextDouble() < t.flankShare * DirectorGates.strength(sl, DirectorGates.Gate.SCOUT)) {
+                && mob.getRandom().nextDouble() < t.flankShare * com.yayuy.overgrownvegetation.hypergrowth.director.DirectorGates.strength(sl, com.yayuy.overgrownvegetation.hypergrowth.director.DirectorGates.Gate.SCOUT)) {
             double a = BaseDefense.angleOf(base.weakSector(), t.weakSectors);
             dx = Math.cos(a);
             dz = Math.sin(a);

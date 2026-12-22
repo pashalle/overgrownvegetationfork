@@ -1257,7 +1257,8 @@ public final class PhaseData extends SavedData {
         fire(new PhaseEvents.PhaseChanged(overworld, oldPhase, newPhase, true));
         // Local spore alarms notify only players close enough to a placed alarm; no global chat broadcast.
         com.yayuy.overgrownvegetation.defense.SporeAlarms.warn(overworld,
-                Component.translatable("message.overgrown_vegetation.alarm.phase_changed", phaseAnnouncement(newPhase)), null);
+                Component.translatable("message.overgrown_vegetation.alarm.phase_changed",
+                        Component.translatableWithFallback("message.overgrown_vegetation.phase_name." + newPhase, "Phase " + newPhase)), null);
         syncToClients(overworld);
     }
 

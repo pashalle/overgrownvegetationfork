@@ -17,9 +17,9 @@ import java.util.EnumSet;
 /**
  * {@code vine}(本体)の防衛反応。次のいずれかが成立すると発動する:
  * <ul>
- *   <li>プレイヤーが {@code raidNexusSporeTriggerRange}(既定10)以内にいる。</li>
+ *   <li>プレイヤーが {@code hypergrowthNexusSporeTriggerRange}(既定10)以内にいる。</li>
  *   <li>グループ1〜10いずれにも属さない Mob(まだ寄生されていない野生の Mob、
- *   {@link HypergrowthNexusEntity#isHostileTarget}）が {@code raidNexusSporeMobTriggerRange}(既定15)
+ *   {@link HypergrowthNexusEntity#isHostileTarget}）が {@code hypergrowthNexusSporeMobTriggerRange}(既定15)
  *   以内にいる。</li>
  * </ul>
  *
@@ -48,8 +48,8 @@ public class HypergrowthNexusSporeBurstGoal extends Goal {
             return false;
         }
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        return hasNearbyPlayer(cfg.raidNexusSporeTriggerRange.get())
-                || hasNearbyUngroupedMob(cfg.raidNexusSporeMobTriggerRange.get());
+        return hasNearbyPlayer(cfg.hypergrowthNexusSporeTriggerRange.get())
+                || hasNearbyUngroupedMob(cfg.hypergrowthNexusSporeMobTriggerRange.get());
     }
 
     @Override
@@ -91,7 +91,7 @@ public class HypergrowthNexusSporeBurstGoal extends Goal {
             if (ticksInPhase >= DEFLATE_TICKS) {
                 nexus.setSporeState(HypergrowthNexusEntity.SPORE_IDLE);
                 nexus.setSporeProgress(0.0F);
-                nextTime = nexus.tickCount + OvergrownVegetationConfig.COMMON.raidNexusSporeBurstCooldownTicks.get();
+                nextTime = nexus.tickCount + OvergrownVegetationConfig.COMMON.hypergrowthNexusSporeBurstCooldownTicks.get();
             } else {
                 nexus.setSporeProgress(1.0F - (float) ticksInPhase / DEFLATE_TICKS);
             }
@@ -115,7 +115,7 @@ public class HypergrowthNexusSporeBurstGoal extends Goal {
         if (!(nexus.level() instanceof ServerLevel level)) {
             return;
         }
-        double radius = OvergrownVegetationConfig.COMMON.raidNexusSporeBurstRadius.get();
+        double radius = OvergrownVegetationConfig.COMMON.hypergrowthNexusSporeBurstRadius.get();
         Vec3 hana = nexus.hanaWorldPosition();
 
         // hana の位置から、まず密な噴出。
@@ -142,7 +142,9 @@ public class HypergrowthNexusSporeBurstGoal extends Goal {
             if (victim.distanceToSqr(nexus) > radius * radius) {
                 continue;
             }
-            SporeInfectionEffects.plantAttack(victim, 1);
+            if (victim instanceof net.minecraft.world.entity.player.Player player) {
+                SporeInfectionEffects.plantAttack(player);
+            }
         }
     }
 }

@@ -1048,9 +1048,10 @@
   "key.categories.overgrown_vegetation": "Overgrown Vegetation",
   "key.overgrown_vegetation.belt_pouch": "ベルトの小物入れを開く",
   "entity.overgrown_vegetation.overgrown_nexus": "過繫茂の苗床",
-  "item.overgrown_vegetation.overgrown_nexus_spawn_egg": "レイドビーコンのスポーンエッグ",
+  "item.overgrown_vegetation.overgrown_nexus_spawn_egg": "過繫茂成長の苗床のスポーンエッグ",
   "event.overgrown_vegetation.raid.boss": "レイドビーコン",
   "message.overgrown_vegetation.raid.started": "レイドビーコンが出現した。",
   "message.overgrown_vegetation.raid.ended": "レイドビーコンが破壊された。",
-  "entity.overgrown_vegetation.front_raid_beacon": "前線ビーコン"
+  "entity.overgrown_vegetation.front_raid_beacon": "前線ビーコン",
+  "item.overgrown_vegetation.front_raid_beacon_spawn_egg": "前線ビーコンのスポーンエッグ"
 }

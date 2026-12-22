@@ -35,8 +35,8 @@ public final class ModItems {
             DeferredRegister.createItems(OvergrownVegetation.MODID);
 
     /** Usable legacy Hypergrowth defense-block items. */
-    public static final DeferredItem<BlockItem> REPELLENT_LAMP_ITEM = ITEMS.registerItem(
-            "repellent_lamp", props -> new BlockItem(ModBlocks.REPELLENT_LAMP.get(), props), new Item.Properties());
+    public static final DeferredItem<com.yayuy.overgrownvegetation.item.RepellentLampItem> REPELLENT_LAMP_ITEM = ITEMS.registerItem(
+            "repellent_lamp", props -> new com.yayuy.overgrownvegetation.item.RepellentLampItem(ModBlocks.REPELLENT_LAMP.get(), props), new Item.Properties());
     public static final DeferredItem<BlockItem> SPORE_ALARM_ITEM = ITEMS.registerItem(
             "spore_alarm", props -> new BlockItem(ModBlocks.SPORE_ALARM.get(), props), new Item.Properties());
 

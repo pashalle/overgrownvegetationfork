@@ -1056,7 +1056,7 @@
   "item.overgrown_vegetation.front_raid_beacon_spawn_egg": "Front Raid Beacon Spawn Egg",
   "block.overgrown_vegetation.repellent_lamp": "Repellent Lamp",
   "block.overgrown_vegetation.spore_alarm": "Spore Alarm",
-  "tooltip.overgrown_vegetation.repellent_lamp": "Repels nearby Hypergrowth ground mobs while active.",
+  "tooltip.overgrown_vegetation.repellent_lamp": "Insert a charged Ley Battery to power the lamp. Sneak-use to remove the battery. Covering the lamp disables it.",
   "message.overgrown_vegetation.alarm.prefix": "§c[ALARM]§r %s",
   "message.overgrown_vegetation.alarm.prefix_with_bearing": "§c[ALARM]§r %s (%s, about %s m)",
   "message.overgrown_vegetation.alarm.raid": "A Hypergrowth Raid Beacon signature has been detected.",

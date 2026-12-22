@@ -164,12 +164,13 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.hypergrowth.director.G1WalkAwayGoal(this));
         // 司令塔の偵察に出された個体は、拠点を眺めに行って帰る(第 2 段、2026-11-14)
-        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.director.G1ScoutGoal(this));
+        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.hypergrowth.director.G1ScoutGoal(this));
         // 森が貯めている間は、襲わず遠巻きにうろつく(第 3 段「貯めて一気に使う」。1 段目も持つ)
-        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.director.G1HoldOffGoal(this));
+        this.goalSelector.addGoal(1, new com.yayuy.overgrownvegetation.hypergrowth.director.G1HoldOffGoal(this));
         // 司令塔が認識した拠点へ送り込まれた個体は、拠点へ歩く(獲物がいればそちらが先。1 段目も持つ)
-        this.goalSelector.addGoal(3, new com.yayuy.overgrownvegetation.director.G1MarchGoal(this));
+        this.goalSelector.addGoal(3, new com.yayuy.overgrownvegetation.hypergrowth.director.G1MarchGoal(this));
         if (attacks()) {
             this.goalSelector.addGoal(2, new G1StrikeGoal(this));
         }
@@ -202,14 +203,14 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
     // ------------------------------------------------------------------ 司令塔(2026-11-13、第 1 段)
     /** 司令塔との約束(見に来る時刻・決まった道)。持たない個体(1 段目・ゴーレム・ウォーデン)は null。作るのは最初に要るとき。 */
     @Nullable
-    private com.yayuy.overgrownvegetation.director.G1Fate fate;
+    private com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate fate;
     private boolean fateChecked;
     /** 前兆が始まってからの tick(クライアントだけ。震えと膨らみの強さ)。 */
     private int omenClientTicks;
 
     /** 司令塔が見に来る個体か。既定は「1 段目のある種の段階 0」。 */
     protected boolean directorVisits() {
-        return com.yayuy.overgrownvegetation.director.G1Fate.developedOf(this) != null;
+        return com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate.developedOf(this) != null;
     }
 
     /**
@@ -239,18 +240,18 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
 
     /** 司令塔との約束。持たない個体は null。 */
     @Nullable
-    public com.yayuy.overgrownvegetation.director.G1Fate fate() {
+    public com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate fate() {
         if (!fateChecked) {
             fateChecked = true;
-            fate = directorVisits() ? new com.yayuy.overgrownvegetation.director.G1Fate(this) : null;
+            fate = directorVisits() ? new com.yayuy.overgrownvegetation.hypergrowth.director.G1Fate(this) : null;
         }
         return fate;
     }
 
     /** 拠点へ攻めて行く使い(司令塔 第 2 段。段階 0 も 1 段目も持つ)。 */
-    private final com.yayuy.overgrownvegetation.director.G1March march = new com.yayuy.overgrownvegetation.director.G1March();
+    private final com.yayuy.overgrownvegetation.hypergrowth.director.G1March march = new com.yayuy.overgrownvegetation.hypergrowth.director.G1March();
 
-    public com.yayuy.overgrownvegetation.director.G1March march() {
+    public com.yayuy.overgrownvegetation.hypergrowth.director.G1March march() {
         return march;
     }
 

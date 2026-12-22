@@ -179,7 +179,7 @@ public final class G1Fate {
             return;
         }
         if (now < nextVisit) return;
-        if (com.yayuy.overgrownvegetation.front.FrontDirector.replacesOldSpawns(level)) {
+        if (com.yayuy.overgrownvegetation.hypergrowth.director.DirectorGates.replacesOldSpawns(level)) {
             // 11-21 前線と部隊: 実物の進化・根付き・苗床は止め、部隊の中の進化(FrontDirector#evolve)に任せる
             nextVisit = now + BUSY_WAIT * 6;
             return;

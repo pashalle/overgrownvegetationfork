@@ -93,6 +93,11 @@ public final class DirectorGates {
         return phaseOverride;
     }
 
+    /** Hypergrowth is independent of FrontRaids; the new front system never disables these legacy spawns. */
+    public static boolean replacesOldSpawns(ServerLevel level) {
+        return false;
+    }
+
     public static boolean open(ServerLevel level, Gate gate) {
         return DesignData.director().enabled && open(DesignData.director().gates, gate, phase(level));
     }

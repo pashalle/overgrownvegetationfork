@@ -56,6 +56,8 @@ public final class DesignData {
     private static volatile NetherSpreadTable netherSpread = NetherSpreadTable.DEFAULT;
     /** 前線と部隊(2026-11-21)。 */
     private static volatile FrontTable front = FrontTable.DEFAULT;
+    private static volatile com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable hypergrowthSwarm =
+            com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable.DEFAULT;
 
     private static volatile DirectorTable director = DirectorTable.DEFAULT;
 
@@ -150,6 +152,11 @@ public final class DesignData {
     /** 前線と部隊の設計値({@code front.json}、2026-11-21)。 */
     public static FrontTable front() {
         return front;
+    }
+
+    /** Independent swarm design data used only by the legacy Hypergrowth raid system. */
+    public static com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable hypergrowthSwarm() {
+        return hypergrowthSwarm;
     }
 
     public static NetherSpreadTable netherSpread() {
@@ -258,6 +265,9 @@ public final class DesignData {
         perf = PerfTable.fromJson(read(dir, "perf.json", PerfTable.Json.class));
         netherSpread = NetherSpreadTable.fromJson(read(dir, "nether_spread.json", NetherSpreadTable.Json.class));
         front = FrontTable.fromJson(read(dir, "front.json", FrontTable.Json.class));
+        hypergrowthSwarm = com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable.fromJson(
+                read(dir, "hypergrowth_swarm.json",
+                        com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable.Json.class));
         director = DirectorTable.fromJson(read(dir, "director.json", DirectorTable.Json.class));
         spawns = com.yayuy.overgrownvegetation.spawn.SpawnTable.fromJson(read(dir, "spawns.json", com.yayuy.overgrownvegetation.spawn.SpawnTable.Json.class));
         ecosystem = com.yayuy.overgrownvegetation.ecosystem.EcoTable.fromJson(read(dir, "ecosystem.json", com.yayuy.overgrownvegetation.ecosystem.EcoTable.Json.class));

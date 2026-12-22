@@ -61,13 +61,13 @@ import java.util.List;
  * <h2>汚染の広げ方は2段構え</h2>
  * <ol>
  *     <li><b>根の伸長</b>({@link HypergrowthRootGrowth})—— ビーコンから水平距離
- *     {@code raidRootMaxDistance}(既定100)まで根を這わせ、沿道に汚染の起点
+ *     {@code hypergrowthRootMaxDistance}(既定100)まで根を這わせ、沿道に汚染の起点
  *     ({@link HypergrowthCorruptionNode})を落としていく。根は限界に近づくほど細くなる。</li>
  *     <li><b>面汚染</b>({@link HypergrowthAreaCorruption})—— 全ての根が限界距離で止まったら
  *     (残りが全部、読み込まれていないチャンクの手前で待っているときも。{@link HypergrowthRootGrowth#isFinished()})
  *     そちらへ切り替え、ビーコンを中心とした
- *     半径 {@code raidAreaCorruptionRadius} の球を、近い順に(地表も地下も)塗りつぶす。
- *     所要時間は {@code raidAreaCorruptionSweepMinutes}(既定20分)で、
+ *     半径 {@code hypergrowthAreaCorruptionRadius} の球を、近い順に(地表も地下も)塗りつぶす。
+ *     所要時間は {@code hypergrowthAreaCorruptionSweepMinutes}(既定20分)で、
  *     <b>遠い層ほど同時に処理する量が増える</b>。</li>
  * </ol>
  * 敵対 Mob の増援({@link HypergrowthWaveSpawner})はどちらの段階でも並行して続く(ただし近くに狙えるプレイヤーが
@@ -193,12 +193,12 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
             Component.translatable("event.overgrown_vegetation.raid.boss"),
             BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.PROGRESS);
 
-    /** レイドビーコンから時間経過で伸びていく根。{@code raidRootMaxDistance} まで伸びると止まる。 */
+    /** レイドビーコンから時間経過で伸びていく根。{@code hypergrowthRootMaxDistance} まで伸びると止まる。 */
     private final HypergrowthRootGrowth roots = new HypergrowthRootGrowth();
 
     /**
      * 根が伸びきったあとに引き継ぐ「面汚染」。ビーコンを中心とした球の中を、近い順に
-     * {@code raidAreaCorruptionSweepMinutes} かけて塗りつぶしていく(遠い層ほど速い)。
+     * {@code hypergrowthAreaCorruptionSweepMinutes} かけて塗りつぶしていく(遠い層ほど速い)。
      */
     private final HypergrowthAreaCorruption areaCorruption = new HypergrowthAreaCorruption();
 
@@ -209,10 +209,10 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
     private int nodeCursor;
 
     /** このレイドが始まったゲーム内時刻(tick)。 */
-    private long raidStartGameTime;
+    private long hypergrowthStartGameTime;
 
     /**
-     * ウェーブの時計(tick)。近くに狙えるプレイヤーが居る間だけ 1 tick ずつ進み、{@code raidWaveIntervalTicks} に
+     * ウェーブの時計(tick)。近くに狙えるプレイヤーが居る間だけ 1 tick ずつ進み、{@code hypergrowthWaveIntervalTicks} に
      * 達したらウェーブを出して 0 に戻る(2026-09-25、ユーザー承認「レイドの見直し」、報告 410)。
      * 以前はゲーム内時刻(最後のウェーブの時刻)で数えていたので、誰も居ない強制ロードの中でも 1 分ごとに
      * ウェーブが湧き続けていた。居なかった間のぶんは取り戻さない(戻ってきたら、離れたときの続きから数える)。
@@ -279,11 +279,11 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
     }
 
     public long getRaidStartGameTime() {
-        return raidStartGameTime;
+        return hypergrowthStartGameTime;
     }
 
     public void setRaidStartGameTime(long gameTime) {
-        this.raidStartGameTime = gameTime;
+        this.hypergrowthStartGameTime = gameTime;
     }
 
     // --- vine4: 衝撃波の状態 ---
@@ -498,7 +498,7 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
         }
         if (e instanceof Player player) {
             return !player.isSpectator() && !player.isCreative()
-                    && !com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player);
+;
         }
         if (e instanceof BlightFernEntity || e instanceof HypergrowthNexusEntity) {
             return false;
@@ -599,17 +599,17 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
             return; // /ov corruption false(2026-10-10 ユーザー指定): 苗床の根も伸ばさない(ウェーブは止めない)
         }
         if (roots.isFullyGrown()) {
-            return; // 全ての先端が raidRootMaxDistance まで到達済み。以降は面汚染に任せる。
+            return; // 全ての先端が hypergrowthRootMaxDistance まで到達済み。以降は面汚染に任せる。
         }
         // isFinished(面汚染へ切り替え済み)でも、読み込まれていないチャンクの手前で待っている先端が残っていれば
         // 呼び続ける —— プレイヤーが近くに来てその先が読み込まれたら、止まったところから伸び直す(2026-09-25)。
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        int interval = Math.max(1, cfg.raidRootGrowthIntervalTicks.get());
+        int interval = Math.max(1, cfg.hypergrowthRootGrowthIntervalTicks.get());
         if (this.tickCount % interval != 0) {
             return;
         }
         List<BlockPos> newNodes = roots.grow(level, this.blockPosition(), this.getRandom());
-        int cap = cfg.raidMaxActiveCorruptionNodes.get();
+        int cap = cfg.hypergrowthMaxActiveCorruptionNodes.get();
         for (BlockPos pos : newNodes) {
             corruptionNodes.add(new HypergrowthCorruptionNode(pos));
         }
@@ -637,11 +637,11 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
             return;
         }
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        int interval = Math.max(1, cfg.raidCorruptionTickInterval.get());
+        int interval = Math.max(1, cfg.hypergrowthCorruptionTickInterval.get());
         if (this.tickCount % interval != 0) {
             return;
         }
-        int perCycle = Math.min(cfg.raidCorruptionNodesPerCycle.get(), corruptionNodes.size());
+        int perCycle = Math.min(cfg.hypergrowthCorruptionNodesPerCycle.get(), corruptionNodes.size());
         for (int i = 0; i < perCycle; i++) {
             if (nodeCursor >= corruptionNodes.size()) {
                 nodeCursor = 0;
@@ -716,7 +716,7 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putLong("RaidStartGameTime", raidStartGameTime);
+        tag.putLong("RaidStartGameTime", hypergrowthStartGameTime);
         tag.putInt("WaveClock", waveClock);
         tag.putInt("NodeCursor", nodeCursor);
         tag.put("Roots", roots.save());
@@ -731,7 +731,7 @@ public class HypergrowthNexusEntity extends PathfinderMob implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        raidStartGameTime = tag.getLong("RaidStartGameTime");
+        hypergrowthStartGameTime = tag.getLong("RaidStartGameTime");
         if (tag.contains("WaveClock")) {
             waveClock = tag.getInt("WaveClock");
         } else if (tag.contains("LastWaveGameTime") && tag.getLong("LastWaveGameTime") >= 0L) {

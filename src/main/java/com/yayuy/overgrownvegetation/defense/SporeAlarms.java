@@ -1,5 +1,10 @@
 package com.yayuy.overgrownvegetation.defense;
 
+import com.yayuy.overgrownvegetation.OvergrownVegetation;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
 import com.yayuy.overgrownvegetation.data.DesignData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -34,6 +39,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * </ul>
  * 警報器が 1 台も無ければ何も出ない(= 警報器を作る動機)。
  */
+@EventBusSubscriber(modid = OvergrownVegetation.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class SporeAlarms {
 
     private static final Map<ResourceKey<Level>, Set<BlockPos>> ALARMS = new ConcurrentHashMap<>();
@@ -109,6 +115,11 @@ public final class SporeAlarms {
         int octant = (int) Math.floor(((angle % 360.0D + 360.0D) % 360.0D + 22.5D) / 45.0D) % 8;
         String[] keys = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
         return Component.translatable("message.overgrown_vegetation.bearing." + keys[octant]);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        clearAll();
     }
 
     private SporeAlarms() {

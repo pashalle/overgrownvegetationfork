@@ -1,5 +1,10 @@
 package com.yayuy.overgrownvegetation.defense;
 
+import com.yayuy.overgrownvegetation.OvergrownVegetation;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
 import com.yayuy.overgrownvegetation.block.RepellentLampBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -26,6 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * ブロックを走査せずに済む。登録・解除は {@link com.yayuy.overgrownvegetation.block.RepellentLampBlockEntity}
  * のロード/アンロード/破壊と、{@link RepellentLampBlock#setCovered} の状態変更から。
  */
+@EventBusSubscriber(modid = OvergrownVegetation.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class RepellentLamps {
 
     private static final Map<ResourceKey<Level>, Set<BlockPos>> ACTIVE = new ConcurrentHashMap<>();
@@ -211,6 +217,11 @@ public final class RepellentLamps {
             }
         }
         return covered;
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        clearAll();
     }
 
     private RepellentLamps() {

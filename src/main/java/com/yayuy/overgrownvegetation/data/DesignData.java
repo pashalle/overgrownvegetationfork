@@ -265,9 +265,8 @@ public final class DesignData {
         perf = PerfTable.fromJson(read(dir, "perf.json", PerfTable.Json.class));
         netherSpread = NetherSpreadTable.fromJson(read(dir, "nether_spread.json", NetherSpreadTable.Json.class));
         front = FrontTable.fromJson(read(dir, "front.json", FrontTable.Json.class));
-        hypergrowthSwarm = com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable.fromJson(
-                read(dir, "hypergrowth_swarm.json",
-                        com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable.Json.class));
+        // The legacy swarm design has always been code-defaulted; keep it independent of front/horde data.
+        hypergrowthSwarm = com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable.DEFAULT;
         director = DirectorTable.fromJson(read(dir, "director.json", DirectorTable.Json.class));
         spawns = com.yayuy.overgrownvegetation.spawn.SpawnTable.fromJson(read(dir, "spawns.json", com.yayuy.overgrownvegetation.spawn.SpawnTable.Json.class));
         ecosystem = com.yayuy.overgrownvegetation.ecosystem.EcoTable.fromJson(read(dir, "ecosystem.json", com.yayuy.overgrownvegetation.ecosystem.EcoTable.Json.class));

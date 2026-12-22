@@ -7,9 +7,9 @@ import com.yayuy.overgrownvegetation.entity.SpawnFit;
 import com.yayuy.overgrownvegetation.phase.MobGroup;
 import com.yayuy.overgrownvegetation.phase.PhaseData;
 import com.yayuy.overgrownvegetation.phase.TreeCanopyGroundFinder;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.Swarm;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.SwarmOrigin;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.SwarmSpawner;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarm;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmOrigin;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -33,7 +33,7 @@ import java.util.Map;
  * レイド中、レイドビーコン({@link HypergrowthNexusEntity})の周囲へ敵対 Mob(過繫茂した Mob)の群れを
  * 一定間隔で湧かせる。フェーズが高いほど1ウェーブの数が増える。
  *
- * <p>湧ける種族は {@code phases.json} の {@code raidWaveGroups} が決めるが、<b>実際にどの種が
+ * <p>湧ける種族は {@code phases.json} の {@code hypergrowthWaveGroups} が決めるが、<b>実際にどの種が
  * どれくらいの割合で出るかは {@link #WAVE_WEIGHTS} の表</b>が決める。表に載っていない種は
  * 重み 0 = ウェーブには出ない。過繫茂バイオームの内外を問わずビーコンの周囲に直接湧かせる点が
  * 生態系スポーン({@link com.yayuy.overgrownvegetation.phase.OvergrownBiomeSpawner})との違いで、
@@ -42,10 +42,10 @@ import java.util.Map;
  * <h2>群れで湧かせる(群れ v2、2026-09-25)</h2>
  * 1 ウェーブの頭数と編成の抽選は今までどおり。抽選した G4 は、地上の種・ヴェロフィル(空)ごとに上限
  * ({@code swarm.json} の {@code maxSize}、地上 12 / 空 6)以下の<b>群れ</b>にまとめ、群れごとにビーコンの輪
- * (8〜{@code raidWaveSpawnRadius})の 1 点を中心に湧かせる({@link SwarmSpawner}、出どころ {@code RAID}、
+ * (8〜{@code hypergrowthWaveSpawnRadius})の 1 点を中心に湧かせる({@link HypergrowthSwarmSpawner}、出どころ {@code RAID}、
  * イベント ID = ビーコンの UUID で {@link HypergrowthEventMobs} の NEXUS の印も addFreshEntity の前に付く)。
  * 以前は 1 体ずつ輪のあちこちに散らしていた —— 群れにすると後続は経路を引かずに先導役の足跡を追うので、
- * 最初から固まって湧かせる。近くのプレイヤーは群れの<b>ふつうの</b>標的として指定する({@code Swarm#offerTarget}:
+ * 最初から固まって湧かせる。近くのプレイヤーは群れの<b>ふつうの</b>標的として指定する({@code HypergrowthSwarm#offerTarget}:
  * 追う距離はふつうのプレイヤーと同じ。狙い {@code commandTarget} にすると、永続の群れが苗床を離れて 1 人をどこまでも追う。
  * 仮決め 2026-09-25、レビュー指摘)。
  * 群れに入らない種(表に足した場合)は今までどおり 1 体ずつ散らして湧かせる。
@@ -63,7 +63,7 @@ public final class HypergrowthWaveSpawner {
      * スポロフィルのような「1体で効く支援/索敵/爆撃役」が出過ぎていた。
      *
      * <p><b>この表に載っていない種はウェーブに出ない</b>(重み 0)。つまり汚染シダ・汚染水草のような
-     * 動けない種も、{@code raidWaveGroups} に入っているグループ3(原生消費種)も現在は出ない。
+     * 動けない種も、{@code hypergrowthWaveGroups} に入っているグループ3(原生消費種)も現在は出ない。
      * 出したくなったらここへ 1 行足すだけでよい。
      *
      * <p>生態系スポーンの表({@link com.yayuy.overgrownvegetation.phase.OvergrownSpawnProfile})とは
@@ -81,11 +81,11 @@ public final class HypergrowthWaveSpawner {
     }
 
     /**
-     * ウェーブの時計を進めてよいか = {@code pos}(苗床)から {@code raidWavePlayerRadius} 以内に、生きている
+     * ウェーブの時計を進めてよいか = {@code pos}(苗床)から {@code hypergrowthWavePlayerRadius} 以内に、生きている
      * サバイバル / アドベンチャーのプレイヤーが 1 人でも居るか(2026-09-25、ユーザー承認「レイドの見直し」、報告 410)。
      *
      * <p>苗床は強制ロードの中で誰も居なくても動くので、以前は 1 分ごとのウェーブが誰にも向かわずに湧き続け、
-     * 永続の個体が上限({@code raidWaveMaxNearby})まで溜まっていた。居ない間は時計ごと止め、戻ってきたら続きから数える
+     * 永続の個体が上限({@code hypergrowthWaveMaxNearby})まで溜まっていた。居ない間は時計ごと止め、戻ってきたら続きから数える
      * ({@link HypergrowthNexusEntity} の {@code waveClock})。止まっていた間のウェーブは出さない。
      */
     public static boolean hasWavePlayerNearby(ServerLevel level, Vec3 pos) {
@@ -103,7 +103,7 @@ public final class HypergrowthWaveSpawner {
     }
 
     /**
-     * {@link HypergrowthNexusEntity} の serverTick から、ウェーブの時計が {@code raidWaveIntervalTicks} に達するたびに呼ばれる
+     * {@link HypergrowthNexusEntity} の serverTick から、ウェーブの時計が {@code hypergrowthWaveIntervalTicks} に達するたびに呼ばれる
      * (時計は {@link #hasWavePlayerNearby} の間だけ進む)。
      */
     public static void tryWave(ServerLevel level, HypergrowthNexusEntity nexus) {
@@ -116,8 +116,8 @@ public final class HypergrowthWaveSpawner {
         }
 
         BlockPos origin = nexus.blockPosition();
-        int spawnRadius = cfg.raidWaveSpawnRadius.get();
-        int maxNearby = cfg.raidWaveMaxNearby.get();
+        int spawnRadius = cfg.hypergrowthWaveSpawnRadius.get();
+        int maxNearby = cfg.hypergrowthWaveMaxNearby.get();
 
         // 数えるのは「このビーコンのウェーブで湧いて、いま読み込まれている個体」(2026-09-24、ユーザー承認)。
         // 以前は苗床のまわりの箱(約 64 ブロック)の過繫茂 Mob を数えていたので、プレイヤーを追って
@@ -129,14 +129,14 @@ public final class HypergrowthWaveSpawner {
         }
 
         RandomSource random = level.random;
-        int min = cfg.raidWaveMinSize.get();
-        int max = Math.max(min, cfg.raidWaveMaxSize.get());
+        int min = cfg.hypergrowthWaveMinSize.get();
+        int max = Math.max(min, cfg.hypergrowthWaveMaxSize.get());
         int size = min + (max > min ? random.nextInt(max - min + 1) : 0);
         if (size <= 0) {
             return;
         }
 
-        ServerPlayer targetPlayer = nearestPlayer(level, origin, cfg.raidBossBarRadius.get());
+        ServerPlayer targetPlayer = nearestPlayer(level, origin, cfg.hypergrowthBossBarRadius.get());
 
         // 編成は今までどおり 1 体ずつ重みで抽選し、群れに入る種は群れにまとめる。
         List<EntityType<?>> planned = new ArrayList<>(size);
@@ -145,10 +145,10 @@ public final class HypergrowthWaveSpawner {
         }
         HypergrowthEventSwarms.Split split = HypergrowthEventSwarms.split(planned);
         int spawned = 0;
-        for (List<EntityType<?>> batch : HypergrowthEventSwarms.batches(split.ground(), Swarm.Kind.GROUND)) {
+        for (List<EntityType<?>> batch : HypergrowthEventSwarms.batches(split.ground(), HypergrowthSwarm.Kind.GROUND)) {
             spawned += spawnSwarm(level, origin, spawnRadius, batch, targetPlayer, random, nexusId);
         }
-        for (List<EntityType<?>> batch : HypergrowthEventSwarms.batches(split.air(), Swarm.Kind.AIR)) {
+        for (List<EntityType<?>> batch : HypergrowthEventSwarms.batches(split.air(), HypergrowthSwarm.Kind.AIR)) {
             spawned += spawnSwarm(level, origin, spawnRadius, batch, targetPlayer, random, nexusId);
         }
         // 群れに入らない種は今までどおり 1 体ずつ散らす(1 体あたり 4 回まで)。
@@ -191,7 +191,7 @@ public final class HypergrowthWaveSpawner {
             if (center == null) {
                 continue;
             }
-            SwarmSpawner.Result result = SwarmSpawner.spawn(level, center, remaining, SwarmOrigin.RAID, nexusId,
+            HypergrowthSwarmSpawner.Result result = HypergrowthSwarmSpawner.spawn(level, center, remaining, HypergrowthSwarmOrigin.RAID, nexusId,
                     targetPlayer);
             for (Mob mob : result.members()) {
                 remaining.remove(mob.getType());
@@ -203,7 +203,7 @@ public final class HypergrowthWaveSpawner {
 
     /**
      * 群れの中心にする地表(読み込み済みのチャンク・木の天蓋の下の地面・足元と頭が乾いている)。使えなければ null。
-     * 体が入るかは群れを置くときに 1 体ずつ見る({@link SwarmSpawner})。
+     * 体が入るかは群れを置くときに 1 体ずつ見る({@link HypergrowthSwarmSpawner})。
      */
     @Nullable
     private static BlockPos swarmCenter(ServerLevel level, int x, int z) {

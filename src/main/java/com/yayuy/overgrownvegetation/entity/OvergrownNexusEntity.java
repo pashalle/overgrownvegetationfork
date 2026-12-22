@@ -205,8 +205,6 @@ public class OvergrownNexusEntity extends PathfinderMob implements GeoEntity {
     /** 現在の前線襲撃に属する id。スポーンエッグ等の独立個体は 0。 */
     private long frontRaidId;
 
-    /** このレイドが始まったゲーム内時刻(tick)。旧ワールドの保存値との互換用。 */
-    private long raidStartGameTime;
 
     public OvergrownNexusEntity(EntityType<? extends OvergrownNexusEntity> type, Level level) {
         super(type, level);
@@ -481,8 +479,7 @@ public class OvergrownNexusEntity extends PathfinderMob implements GeoEntity {
             return false;
         }
         if (e instanceof Player player) {
-            return !player.isSpectator() && !player.isCreative()
-                    && !com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player);
+            return !player.isSpectator() && !player.isCreative();
         }
         if (e instanceof BlightFernEntity || e instanceof OvergrownNexusEntity) {
             return false;

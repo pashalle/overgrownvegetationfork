@@ -142,7 +142,7 @@ public class NexusSporeBurstGoal extends Goal {
             if (victim.distanceToSqr(nexus) > radius * radius) {
                 continue;
             }
-            SporeInfectionEffects.plantAttack(victim, 1);
+            if (victim instanceof Player player) SporeInfectionEffects.plantAttack(player);
         }
     }
 }

@@ -42,11 +42,11 @@ public final class HypergrowthCorruptionNode {
         spreader.seedGround(level, origin);
         int before = spreader.getCorruptedCount();
         spreader.tick(level, origin,
-                cfg.raidCorruptionRadius.get(),
+                cfg.hypergrowthCorruptionRadius.get(),
                 cfg.blightFernInteriorDepth.get(),
-                cfg.raidCorruptionCoreRadius.get(),
-                cfg.raidTendrilInitialCount.get(),
-                cfg.raidTendrilMaxActive.get());
+                cfg.hypergrowthCorruptionCoreRadius.get(),
+                cfg.hypergrowthTendrilInitialCount.get(),
+                cfg.hypergrowthTendrilMaxActive.get());
         CorruptionCounter.record(level, spreader.getCorruptedCount() - before);
     }
 

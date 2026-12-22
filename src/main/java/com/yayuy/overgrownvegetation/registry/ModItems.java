@@ -76,10 +76,16 @@ public final class ModItems {
             props -> new DeferredSpawnEggItem(ModEntities.BLIGHT_FERN, 0x3F5A28, 0x7B2D8C, props),
             new Item.Properties());
 
-    /** Creative/testing egg for the restored Raid Beacon. */
+    /** Legacy Hypergrowth Nexus egg; keeps its historical item ID. */
     public static final DeferredItem<DeferredSpawnEggItem> OVERGROWN_NEXUS_SPAWN_EGG = ITEMS.registerItem(
             "overgrown_nexus_spawn_egg",
-            props -> new DeferredSpawnEggItem(ModEntities.OVERGROWN_NEXUS, 0x2A3320, 0xC85A8E, props),
+            props -> new DeferredSpawnEggItem(ModEntities.HYPERGROWTH_NEXUS, 0x2A3320, 0xC85A8E, props),
+            new Item.Properties());
+
+    /** Spawn egg for the newer, independent FrontRaids beacon. */
+    public static final DeferredItem<DeferredSpawnEggItem> FRONT_RAID_BEACON_SPAWN_EGG = ITEMS.registerItem(
+            "front_raid_beacon_spawn_egg",
+            props -> new DeferredSpawnEggItem(ModEntities.FRONT_RAID_BEACON, 0x263B32, 0xD77A62, props),
             new Item.Properties());
 
     /**

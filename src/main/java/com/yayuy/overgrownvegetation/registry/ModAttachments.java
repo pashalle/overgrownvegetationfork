@@ -269,7 +269,7 @@ public final class ModAttachments {
 
     /** Persistent swarm membership for the isolated legacy Hypergrowth system. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership>> HYPERGROWTH_SWARM =
-            ATTACHMENT_TYPES.register("hypergrowth_swarm",
+            ATTACHMENT_TYPES.register("swarm",
                     () -> AttachmentType.builder(
                                     () -> com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.NONE)
                             .serialize(com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.CODEC)

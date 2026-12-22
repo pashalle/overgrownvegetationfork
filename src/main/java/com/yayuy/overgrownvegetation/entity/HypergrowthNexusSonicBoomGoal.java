@@ -17,7 +17,7 @@ import java.util.List;
  * {@code vine4} の遠距離攻撃。本体は回転させず、{@code vine4} の先端(houkou ボーン)から
  * ウォーデンと同じ衝撃波を放つ:
  * <ol>
- *   <li><b>溜め</b> {@code raidNexusSonicChargeTicks}(既定34)tick。この間 {@code vine4} 自体を
+ *   <li><b>溜め</b> {@code hypergrowthNexusSonicChargeTicks}(既定34)tick。この間 {@code vine4} 自体を
  *       {@link HypergrowthNexusEntity#solveBoomAim}経由でゆっくり(イージングをかけて)対象へ
  *       向け続け、溜めが終わる = ちょうど向き終わったタイミングで発射する({@link #updateAim}）。
  *       {@code WARDEN_SONIC_CHARGE}。</li>
@@ -30,9 +30,9 @@ import java.util.List;
  *   <li><b>復帰</b>(既定15tick、狙い(ヨー・ピッチ)を発射時点の値から0へなめらかに戻す
  *       {@link #updateReturn}）— 反動が終わった瞬間に狙いだけ急に0へ戻ってしまうと
  *       「カクッ」と不自然に見えるため、専用のイージング区間を設けてある。</li>
- *   <li>{@code raidNexusSonicCooldownTicks}(既定300=15秒)tick のクールダウン後、再度狙う。</li>
+ *   <li>{@code hypergrowthNexusSonicCooldownTicks}(既定300=15秒)tick のクールダウン後、再度狙う。</li>
  * </ol>
- * {@code raidNexusSonicMinRange}(既定8)より近い相手には発動しない(近距離は薙ぎ払いに任せる)。
+ * {@code hypergrowthNexusSonicMinRange}(既定8)より近い相手には発動しない(近距離は薙ぎ払いに任せる)。
  */
 public class HypergrowthNexusSonicBoomGoal extends Goal {
 
@@ -192,8 +192,8 @@ public class HypergrowthNexusSonicBoomGoal extends Goal {
         level.playSound(null, muzzle.x, muzzle.y, muzzle.z, SoundEvents.WARDEN_SONIC_BOOM,
                 net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 1.0F);
 
-        double range = cfg.raidNexusSonicRange.get();
-        float damage = (float) (double) cfg.raidNexusSonicDamage.get();
+        double range = cfg.hypergrowthNexusSonicRange.get();
+        float damage = (float) (double) cfg.hypergrowthNexusSonicDamage.get();
         double coneCos = Math.cos(Math.toRadians(CONE_DEGREES));
         List<LivingEntity> victims = level.getEntitiesOfClass(LivingEntity.class,
                 nexus.getBoundingBox().inflate(range), nexus::isHostileTarget);
@@ -246,11 +246,11 @@ public class HypergrowthNexusSonicBoomGoal extends Goal {
         nextTime = nexus.tickCount + Math.max(1, cooldown);
     }
 
-    /** {@code raidNexusSonicMinRange}〜{@code raidNexusSonicRange} の間にいる最も近い対象。 */
+    /** {@code hypergrowthNexusSonicMinRange}〜{@code hypergrowthNexusSonicRange} の間にいる最も近い対象。 */
     private LivingEntity findTarget() {
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        double maxRange = cfg.raidNexusSonicRange.get();
-        double minRange = cfg.raidNexusSonicMinRange.get();
+        double maxRange = cfg.hypergrowthNexusSonicRange.get();
+        double minRange = cfg.hypergrowthNexusSonicMinRange.get();
         double minRangeSq = minRange * minRange;
         double maxRangeSq = maxRange * maxRange;
 

@@ -1058,7 +1058,24 @@ public final class PhaseData extends SavedData {
      * 達したら、胞子警報器のあるところへ「移行が近い」と 1 回だけ警告する(2026-09-19)。
      */
     private void warnIfPhaseNear(ServerLevel overworld) {
-        // 胞子警報器(defense/SporeAlarms)は 2026-10-30 に parked/ へ。戻すときは parked の写しの中身へ
+        if (phaseWarned || phase < 1) {
+            return;
+        }
+        long need = DesignData.phases().pointsToAdvance(phase + 1);
+        if (need == Long.MAX_VALUE) {
+            return;
+        }
+        double fraction = DesignData.defense().alarmPhaseWarnFraction();
+        if (fraction <= 0.0D || points < (long) (need * fraction)) {
+            return;
+        }
+        phaseWarned = true;
+        setDirty();
+        com.yayuy.overgrownvegetation.defense.SporeAlarms.warn(overworld,
+                Component.translatable("message.overgrown_vegetation.alarm.phase_near",
+                        Component.translatableWithFallback(
+                                "message.overgrown_vegetation.phase_name." + (phase + 1), "Phase " + (phase + 1)),
+                        (int) Math.round(fraction * 100.0D)), null);
     }
 
     /**
@@ -1238,6 +1255,9 @@ public final class PhaseData extends SavedData {
             startAdvancementIds.clear();
         }
         fire(new PhaseEvents.PhaseChanged(overworld, oldPhase, newPhase, true));
+        // Local spore alarms notify only players close enough to a placed alarm; no global chat broadcast.
+        com.yayuy.overgrownvegetation.defense.SporeAlarms.warn(overworld,
+                Component.translatable("message.overgrown_vegetation.alarm.phase_changed", phaseAnnouncement(newPhase)), null);
         syncToClients(overworld);
     }
 

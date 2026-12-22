@@ -2,7 +2,7 @@ package com.yayuy.overgrownvegetation.hypergrowth.swarm;
 
 import com.yayuy.overgrownvegetation.entity.InvaderNavigation;
 import com.yayuy.overgrownvegetation.phase.TreeCanopyGroundFinder;
-import com.yayuy.overgrownvegetation.raid.HypergrowthSmallRaidHunt;
+import com.yayuy.overgrownvegetation.hypergrowth.HypergrowthSmallRaidHunt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;

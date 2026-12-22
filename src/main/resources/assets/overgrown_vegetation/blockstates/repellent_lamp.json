@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "covered=false,lit=true": {
+      "model": "minecraft:block/lantern"
+    },
+    "covered=false,lit=false": {
+      "model": "minecraft:block/lantern"
+    },
+    "covered=true,lit=true": {
+      "model": "minecraft:block/soul_lantern"
+    },
+    "covered=true,lit=false": {
+      "model": "minecraft:block/soul_lantern"
+    }
+  }
+}

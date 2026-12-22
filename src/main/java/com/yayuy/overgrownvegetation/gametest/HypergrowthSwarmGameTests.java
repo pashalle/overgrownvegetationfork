@@ -7,12 +7,12 @@ import com.yayuy.overgrownvegetation.entity.VelophyllEntity;
 import com.yayuy.overgrownvegetation.registry.ModAttachments;
 import com.yayuy.overgrownvegetation.registry.ModEntities;
 import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarm;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmManager;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMember;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthHypergrowthSwarmMembership;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmOrigin;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmPaths;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmTable;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmManager;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMembership;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmOrigin;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmPaths;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmTable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -54,7 +54,7 @@ import java.util.UUID;
  *     ({@link #followersKeepFormationAndInheritTheLeg})。</li>
  *     <li>殴られた後続はその場で自分だけ反撃し、プレイヤーに殴られたら群れの標的がそのプレイヤーへ替わる
  *     ({@link #hurtFollowerRetaliatesAloneAndPlayerTakesTheHypergrowthSwarm})。</li>
- *     <li>同じ群れどうしは押し合わず、違う群れとは押し合う({@link #sameHypergrowthHypergrowthSwarmMembersDoNotPush})。</li>
+ *     <li>同じ群れどうしは押し合わず、違う群れとは押し合う({@link #sameHypergrowthSwarmMembersDoNotPush})。</li>
  *     <li>残党(3 体以上だった群れが 2 体以下)は、鍵の合う・空きのある群れへだけ移る。上限を超えない。出どころが違えば移らない。
  *     テストの群れは合流しない({@link #remnantJoinsOnlyACompatibleHypergrowthSwarmWithRoom})。</li>
  *     <li>プレイヤーが 1 人もいなければ消さない。一員は {@code removeWhenFarAway} が false({@link #naturalHypergrowthSwarmStaysWithoutPlayers})。</li>
@@ -65,11 +65,11 @@ import java.util.UUID;
  * <h2>テスト場の決まり(メモリ「GameTest のテスト場の作り」)</h2>
  * <ul>
  *     <li>床は相対 y = 1、立たせるのは y = 2。外周と天井(相対 y ≒ 8)はバリア。同じバッチのテストは 12〜13 ブロック間隔に並んで同時に走る。</li>
- *     <li>群れはテストの群れ({@link HypergrowthHypergrowthSwarmOrigin#TEST}: 合流しない・消えない)にして、標的を探す範囲を
+ *     <li>群れはテストの群れ({@link HypergrowthSwarmOrigin#TEST}: 合流しない・消えない)にして、標的を探す範囲を
  *     {@link HypergrowthSwarm#setTestBounds} でそのテストの箱に絞る(隣のテストのハスク・群れを狙わない)。合流を確かめるテストだけは
  *     合流する出どころ(SUMMON / DEFENSE)を使い、イベント ID をテストごとの UUID にして、ほかのテストの群れと鍵が合わないようにする。</li>
- *     <li>湧かせ方は {@code HypergrowthHypergrowthSwarmSpawner} と同じ順番(所属を <b>addFreshEntity の前に</b>書く → Join で登録)。置き場所は決め打ち
- *     ({@code HypergrowthHypergrowthSwarmSpawner} は中心のまわりにばらまくので、7×7 の箱では天井のバリアの上に立つことがある)。</li>
+ *     <li>湧かせ方は {@code HypergrowthSwarmSpawner} と同じ順番(所属を <b>addFreshEntity の前に</b>書く → Join で登録)。置き場所は決め打ち
+ *     ({@code HypergrowthSwarmSpawner} は中心のまわりにばらまくので、7×7 の箱では天井のバリアの上に立つことがある)。</li>
  *     <li>標的・反撃は群れの仕組みだけを見たいので、動かなくてよいテストは NoAI にする({@code spawnWithNoFreeWill} では
  *     標的の Goal が残る。群れの一員は個体の索敵を止めているが、止め忘れがあれば別のテストで見える)。</li>
  *     <li>7×7 に収まらないテスト(通路を 20 ブロック歩く・空を飛ぶ)は、テスト場の<b>上空</b>に通路を作り、そのチャンクを
@@ -84,7 +84,7 @@ import java.util.UUID;
  */
 @GameTestHolder(OvergrownVegetation.MODID)
 @PrefixGameTestTemplate(false)
-public final class HypergrowthHypergrowthSwarmGameTests {
+public final class HypergrowthSwarmGameTests {
 
     private static final String TEMPLATE = "gametest_empty7";
     private static final String BATCH = "hypergrowth_swarm";
@@ -95,7 +95,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
     public static final class Registration {
         @SubscribeEvent
         public static void onRegisterGameTests(RegisterGameTestsEvent event) {
-            event.register(HypergrowthHypergrowthSwarmGameTests.class);
+            event.register(HypergrowthSwarmGameTests.class);
         }
 
         private Registration() {
@@ -113,10 +113,10 @@ public final class HypergrowthHypergrowthSwarmGameTests {
     public static void vanguardPrefersFrontAndReelectsOnDeath(GameTestHelper helper) {
         Stage s = new Stage(helper);
         UUID id = UUID.randomUUID();
-        Mob sporophyll = s.arenaMember(ModEntities.SPOROPHYLL.get(), 1.5D, 1.5D, id, 0, 4, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob shielder = s.arenaMember(ModEntities.OVERGROWN_SHIELDER.get(), 5.0D, 1.8D, id, 1, 4, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob first = s.arenaMember(ModEntities.ARBORA.get(), 1.5D, 5.5D, id, 2, 4, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob second = s.arenaMember(ModEntities.ARBORA.get(), 4.5D, 5.5D, id, 3, 4, HypergrowthHypergrowthSwarmOrigin.TEST, "");
+        Mob sporophyll = s.arenaMember(ModEntities.SPOROPHYLL.get(), 1.5D, 1.5D, id, 0, 4, HypergrowthSwarmOrigin.TEST, "");
+        Mob shielder = s.arenaMember(ModEntities.OVERGROWN_SHIELDER.get(), 5.0D, 1.8D, id, 1, 4, HypergrowthSwarmOrigin.TEST, "");
+        Mob first = s.arenaMember(ModEntities.ARBORA.get(), 1.5D, 5.5D, id, 2, 4, HypergrowthSwarmOrigin.TEST, "");
+        Mob second = s.arenaMember(ModEntities.ARBORA.get(), 4.5D, 5.5D, id, 3, 4, HypergrowthSwarmOrigin.TEST, "");
         if (s.swarm(id, helper.getBounds()) == null) {
             return;
         }
@@ -129,14 +129,14 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                 return;
             }
             long now = s.level.getGameTime();
-            HypergrowthSwarm swarm = HypergrowthHypergrowthSwarmManager.get(s.level, id);
+            HypergrowthSwarm swarm = HypergrowthSwarmManager.get(s.level, id);
             if (swarm == null) {
                 s.fail("群れが名簿から消えた(倒したのは " + stage[0] + " 体)");
                 return;
             }
             int vanguards = 0;
             for (Mob m : order) {
-                if (HypergrowthHypergrowthSwarmMember.isVanguard(m)) {
+                if (HypergrowthSwarmMember.isVanguard(m)) {
                     vanguards++;
                 }
             }
@@ -249,7 +249,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                 }
                 return;
             }
-            HypergrowthSwarm swarm = HypergrowthHypergrowthSwarmManager.get(this.s.level, this.id);
+            HypergrowthSwarm swarm = HypergrowthSwarmManager.get(this.s.level, this.id);
             if (swarm == null) {
                 this.s.fail("群れが名簿から消えた(段階 " + this.phase + ")");
                 return;
@@ -284,11 +284,11 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             double feet = y + 1;
             EntityType<ArboraEntity> arbora = ModEntities.ARBORA.get();
             // 陣形どおりに並べておく(1 列目: 中央・右・左、2 列目: 中央。右 = 東を向いて右 = +Z)。
-            this.lead = st.member(arbora, new Vec3(12.5D, feet, 3.5D), EAST, this.id, 0, 5, HypergrowthHypergrowthSwarmOrigin.TEST, "", false);
-            this.followers.add(st.member(arbora, new Vec3(10.0D, feet, 3.5D), EAST, this.id, 1, 5, HypergrowthHypergrowthSwarmOrigin.TEST, "", false));
-            this.followers.add(st.member(arbora, new Vec3(10.0D, feet, 5.5D), EAST, this.id, 2, 5, HypergrowthHypergrowthSwarmOrigin.TEST, "", false));
-            this.followers.add(st.member(arbora, new Vec3(10.0D, feet, 1.5D), EAST, this.id, 3, 5, HypergrowthHypergrowthSwarmOrigin.TEST, "", false));
-            this.followers.add(st.member(arbora, new Vec3(7.5D, feet, 3.5D), EAST, this.id, 4, 5, HypergrowthHypergrowthSwarmOrigin.TEST, "", false));
+            this.lead = st.member(arbora, new Vec3(12.5D, feet, 3.5D), EAST, this.id, 0, 5, HypergrowthSwarmOrigin.TEST, "", false);
+            this.followers.add(st.member(arbora, new Vec3(10.0D, feet, 3.5D), EAST, this.id, 1, 5, HypergrowthSwarmOrigin.TEST, "", false));
+            this.followers.add(st.member(arbora, new Vec3(10.0D, feet, 5.5D), EAST, this.id, 2, 5, HypergrowthSwarmOrigin.TEST, "", false));
+            this.followers.add(st.member(arbora, new Vec3(10.0D, feet, 1.5D), EAST, this.id, 3, 5, HypergrowthSwarmOrigin.TEST, "", false));
+            this.followers.add(st.member(arbora, new Vec3(7.5D, feet, 3.5D), EAST, this.id, 4, 5, HypergrowthSwarmOrigin.TEST, "", false));
             this.leadStart = this.lead.position();
             for (Mob f : this.followers) {
                 this.followerStarts.add(f.position());
@@ -306,7 +306,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
         }
 
         private void walking(HypergrowthSwarm swarm, long now) {
-            HypergrowthHypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+            HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
             Mob vanguard = swarm.vanguard();
             if (vanguard == null) {
                 if (now - this.phaseAt > table.thinkIntervalTicks() + 1) {
@@ -328,7 +328,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             if (now - this.phaseAt > WALK_LIMIT) {
                 this.s.fail(String.format(Locale.ROOT, "先導役が %d tick で %.0f ブロック歩かない(歩いたのは %.1f、モード %s、標的 %s、"
                                 + "待ち %s、区間 %d 本)", WALK_LIMIT, WALK_DISTANCE, walked, swarm.mode(), swarm.target(),
-                        swarm.shouldVanguardWait(), swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG)));
+                        swarm.shouldVanguardWait(), swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG)));
             }
         }
 
@@ -337,7 +337,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
          * 「全員が遅れの距離の内側・遅れの印なし」の瞬間があればよい。
          */
         private void formation(HypergrowthSwarm swarm, long now) {
-            HypergrowthHypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+            HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
             double tolerance = table.laggardDistance();
             double worst = 0.0D;
             String worstWho = "";
@@ -357,7 +357,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                 }
                 ok &= d <= tolerance && !swarm.isLagging(f);
             }
-            long recoveries = swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.RECOVERY);
+            long recoveries = swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.RECOVERY);
             if (recoveries != 0L) {
                 this.s.fail("ふつうに付いていく後続が経路を引いた(立て直し " + recoveries + " 本)");
                 return;
@@ -377,27 +377,27 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                     return;
                 }
             }
-            if (swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG) < 1L) {
+            if (swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG) < 1L) {
                 this.s.fail("先導役の区間が数えに入っていない(区間を使わずに歩いた?)");
                 return;
             }
             this.phase = Phase.WAIT_LEG;
             this.phaseAt = now;
-            this.legsAtCheck = swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG);
+            this.legsAtCheck = swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG);
             this.pathAtCheck = this.lead.getNavigation().getPath();
         }
 
         /** 次の区間を歩き始めるのを待つ(区間の頭で倒すため)。 */
         private void waitLeg(HypergrowthSwarm swarm, long now) {
             Path path = this.lead.getNavigation().getPath();
-            if (swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG) > this.legsAtCheck && path != null && path != this.pathAtCheck
+            if (swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG) > this.legsAtCheck && path != null && path != this.pathAtCheck
                     && !path.isDone() && swarm.vanguard() == this.lead) {
                 this.phase = Phase.KILL_WAIT;
                 this.phaseAt = now;
                 return;
             }
             if (now - this.phaseAt > NEXT_LEG_LIMIT) {
-                this.s.fail("先導役が次の区間を歩き始めない(区間 " + swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG) + " 本、モード "
+                this.s.fail("先導役が次の区間を歩き始めない(区間 " + swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG) + " 本、モード "
                         + swarm.mode() + "、待ち " + swarm.shouldVanguardWait() + ")");
             }
         }
@@ -411,12 +411,12 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                 // 遅れを待って区間を捨てた・もう歩き終えた。次の区間を待ち直す。
                 this.phase = Phase.WAIT_LEG;
                 this.phaseAt = now;
-                this.legsAtCheck = swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG);
+                this.legsAtCheck = swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG);
                 this.pathAtCheck = path;
                 return;
             }
             this.oldLegTarget = path.getTarget();
-            this.legsBeforeKill = swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG);
+            this.legsBeforeKill = swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG);
             this.lead.kill();
             if (this.lead.isAlive()) {
                 this.s.fail("先導役を倒せなかった");
@@ -460,7 +460,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                         + this.oldLegTarget.toShortString() + " と違う(区間を引き継がずに引き直した?)");
                 return;
             }
-            long legs = swarm.pathRequests(HypergrowthHypergrowthSwarmPaths.RequestKind.LEG);
+            long legs = swarm.pathRequests(HypergrowthSwarmPaths.RequestKind.LEG);
             if (legs != this.legsBeforeKill) {
                 this.s.fail("新しい先導役が区間を引き直した(区間の数え " + this.legsBeforeKill + " → " + legs + ")");
                 return;
@@ -482,9 +482,9 @@ public final class HypergrowthHypergrowthSwarmGameTests {
         Stage s = new Stage(helper);
         UUID id = UUID.randomUUID();
         EntityType<ArboraEntity> arbora = ModEntities.ARBORA.get();
-        Mob lead = s.arenaMember(arbora, 1.5D, 1.5D, id, 0, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob near = s.arenaMember(arbora, 3.5D, 1.5D, id, 1, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob bitten = s.arenaMember(arbora, 5.5D, 1.5D, id, 2, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "");
+        Mob lead = s.arenaMember(arbora, 1.5D, 1.5D, id, 0, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob near = s.arenaMember(arbora, 3.5D, 1.5D, id, 1, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob bitten = s.arenaMember(arbora, 5.5D, 1.5D, id, 2, 3, HypergrowthSwarmOrigin.TEST, "");
         Husk quarry = s.husk(1.5D, 5.5D);
         Husk biter = s.husk(5.5D, 5.5D);
         Player player = s.mockPlayer(new Vec3(3.5D, 2.0D, 5.5D));
@@ -580,15 +580,15 @@ public final class HypergrowthHypergrowthSwarmGameTests {
      * 違う群れの 2 体も 0.4 のまま離れず必ず失敗し、同じ群れの側は何を確かめてもいなかった。
      */
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 60)
-    public static void sameHypergrowthHypergrowthSwarmMembersDoNotPush(GameTestHelper helper) {
+    public static void sameHypergrowthSwarmMembersDoNotPush(GameTestHelper helper) {
         Stage s = new Stage(helper);
         UUID a = UUID.randomUUID();
         UUID b = UUID.randomUUID();
         EntityType<ArboraEntity> arbora = ModEntities.ARBORA.get();
-        Mob a1 = s.arenaMember(arbora, 1.5D, 1.5D, a, 0, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob a2 = s.arenaMember(arbora, 1.8D, 1.5D, a, 1, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob a3 = s.arenaMember(arbora, 4.9D, 5.5D, a, 2, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "");
-        Mob b1 = s.arenaMember(arbora, 5.3D, 5.5D, b, 0, 1, HypergrowthHypergrowthSwarmOrigin.TEST, "");
+        Mob a1 = s.arenaMember(arbora, 1.5D, 1.5D, a, 0, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob a2 = s.arenaMember(arbora, 1.8D, 1.5D, a, 1, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob a3 = s.arenaMember(arbora, 4.9D, 5.5D, a, 2, 3, HypergrowthSwarmOrigin.TEST, "");
+        Mob b1 = s.arenaMember(arbora, 5.3D, 5.5D, b, 0, 1, HypergrowthSwarmOrigin.TEST, "");
         if (s.swarm(a, helper.getBounds()) == null || s.swarm(b, helper.getBounds()) == null) {
             return;
         }
@@ -639,7 +639,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
     @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 240)
     public static void remnantJoinsOnlyACompatibleHypergrowthSwarmWithRoom(GameTestHelper helper) {
         Stage s = new Stage(helper);
-        HypergrowthHypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
+        HypergrowthSwarmTable table = DesignData.hypergrowthHypergrowthSwarm();
         int max = table.maxSize(HypergrowthSwarm.Kind.GROUND);
         int interval = table.thinkIntervalTicks();
         int settle = table.settleWindowTicks();
@@ -657,28 +657,28 @@ public final class HypergrowthHypergrowthSwarmGameTests {
         boolean[][] used = new boolean[7][7];
 
         UUID rId = UUID.randomUUID();
-        Mob r0 = s.cellMember(used, arbora, 0, 0, rId, 0, 3, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
-        Mob r1 = s.cellMember(used, arbora, 1, 0, rId, 1, 3, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
-        Mob r2 = s.cellMember(used, arbora, 2, 0, rId, 2, 3, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
+        Mob r0 = s.cellMember(used, arbora, 0, 0, rId, 0, 3, HypergrowthSwarmOrigin.SUMMON, event);
+        Mob r1 = s.cellMember(used, arbora, 1, 0, rId, 1, 3, HypergrowthSwarmOrigin.SUMMON, event);
+        Mob r2 = s.cellMember(used, arbora, 2, 0, rId, 2, 3, HypergrowthSwarmOrigin.SUMMON, event);
         UUID mId = UUID.randomUUID();
-        s.cellMember(used, arbora, 6, 0, mId, 0, 2, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
-        s.cellMember(used, arbora, 6, 1, mId, 1, 2, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
+        s.cellMember(used, arbora, 6, 0, mId, 0, 2, HypergrowthSwarmOrigin.SUMMON, event);
+        s.cellMember(used, arbora, 6, 1, mId, 1, 2, HypergrowthSwarmOrigin.SUMMON, event);
         UUID dId = UUID.randomUUID();
-        s.cellMember(used, arbora, 0, 2, dId, 0, 2, HypergrowthHypergrowthSwarmOrigin.DEFENSE, event);
-        s.cellMember(used, arbora, 1, 2, dId, 1, 2, HypergrowthHypergrowthSwarmOrigin.DEFENSE, event);
+        s.cellMember(used, arbora, 0, 2, dId, 0, 2, HypergrowthSwarmOrigin.DEFENSE, event);
+        s.cellMember(used, arbora, 1, 2, dId, 1, 2, HypergrowthSwarmOrigin.DEFENSE, event);
         UUID tId = UUID.randomUUID();
-        Mob t0 = s.cellMember(used, arbora, 3, 2, tId, 0, 3, HypergrowthHypergrowthSwarmOrigin.TEST, testEvent);
-        Mob t1 = s.cellMember(used, arbora, 4, 2, tId, 1, 3, HypergrowthHypergrowthSwarmOrigin.TEST, testEvent);
-        Mob t2 = s.cellMember(used, arbora, 5, 2, tId, 2, 3, HypergrowthHypergrowthSwarmOrigin.TEST, testEvent);
+        Mob t0 = s.cellMember(used, arbora, 3, 2, tId, 0, 3, HypergrowthSwarmOrigin.TEST, testEvent);
+        Mob t1 = s.cellMember(used, arbora, 4, 2, tId, 1, 3, HypergrowthSwarmOrigin.TEST, testEvent);
+        Mob t2 = s.cellMember(used, arbora, 5, 2, tId, 2, 3, HypergrowthSwarmOrigin.TEST, testEvent);
         UUID t2Id = UUID.randomUUID();
-        s.cellMember(used, arbora, 3, 3, t2Id, 0, 2, HypergrowthHypergrowthSwarmOrigin.TEST, testEvent);
-        s.cellMember(used, arbora, 4, 3, t2Id, 1, 2, HypergrowthHypergrowthSwarmOrigin.TEST, testEvent);
+        s.cellMember(used, arbora, 3, 3, t2Id, 0, 2, HypergrowthSwarmOrigin.TEST, testEvent);
+        s.cellMember(used, arbora, 4, 3, t2Id, 1, 2, HypergrowthSwarmOrigin.TEST, testEvent);
         // 満杯の手前の群れ F。先導役(番号 0)は R の先導役から 4 ブロック(D の 2 と M の 6 の間)。
         UUID fId = UUID.randomUUID();
-        s.cellMember(used, arbora, 0, 4, fId, 0, max - 1, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
+        s.cellMember(used, arbora, 0, 4, fId, 0, max - 1, HypergrowthSwarmOrigin.SUMMON, event);
         for (int slot = 1; slot < max - 1; slot++) {
             int[] cell = freeCell(used);
-            s.cellMember(used, arbora, cell[0], cell[1], fId, slot, max - 1, HypergrowthHypergrowthSwarmOrigin.SUMMON, event);
+            s.cellMember(used, arbora, cell[0], cell[1], fId, slot, max - 1, HypergrowthSwarmOrigin.SUMMON, event);
         }
         int[] c1 = freeCell(used);
         Mob extra = s.cellLoner(used, arbora, c1[0], c1[1]);
@@ -692,11 +692,11 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             return;
         }
         // 上限: 上限の手前の群れに 1 体入れると満杯、もう 1 体は断られる(所属も残らない)。
-        if (HypergrowthHypergrowthSwarmManager.join(extra, f) != f || f.size() != max) {
+        if (HypergrowthSwarmManager.join(extra, f) != f || f.size() != max) {
             s.fail("上限の手前の群れに 1 体入れられない(大きさ " + f.size() + " / 上限 " + max + ")");
             return;
         }
-        if (HypergrowthHypergrowthSwarmManager.join(overflow, f) != null || HypergrowthHypergrowthSwarmMember.isInHypergrowthSwarm(overflow) || HypergrowthHypergrowthSwarmMember.hasHypergrowthSwarmAttachment(overflow)
+        if (HypergrowthSwarmManager.join(overflow, f) != null || HypergrowthSwarmMember.isInHypergrowthSwarm(overflow) || HypergrowthSwarmMember.hasHypergrowthSwarmAttachment(overflow)
                 || f.size() != max) {
             s.fail("満杯の群れにさらに入った(大きさ " + f.size() + " / 上限 " + max + ")");
             return;
@@ -710,41 +710,41 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                 return;
             }
             for (Mob m : List.of(r0, r1)) {
-                HypergrowthSwarm sw = HypergrowthHypergrowthSwarmManager.get(m);
+                HypergrowthSwarm sw = HypergrowthSwarmManager.get(m);
                 if (sw != null && (sw.id().equals(dId) || sw.id().equals(fId) || sw.id().equals(tId) || sw.id().equals(t2Id))) {
                     s.fail("残党が合流してはいけない群れへ入った: " + sw);
                     return;
                 }
             }
             for (Mob m : List.of(t0, t1)) {
-                HypergrowthSwarm sw = HypergrowthHypergrowthSwarmManager.get(m);
+                HypergrowthSwarm sw = HypergrowthSwarmManager.get(m);
                 if (sw == null || !sw.id().equals(tId)) {
                     s.fail("テストの群れの残りが合流・離脱した(テストの群れは合流しない): " + sw);
                     return;
                 }
             }
-            for (HypergrowthSwarm sw : HypergrowthHypergrowthSwarmManager.swarms(s.level)) {
+            for (HypergrowthSwarm sw : HypergrowthSwarmManager.swarms(s.level)) {
                 if (sw.size() > table.maxSize(sw.kind())) {
                     s.fail("上限を超えた群れがある: " + sw);
                     return;
                 }
             }
-            HypergrowthSwarm ofR0 = HypergrowthHypergrowthSwarmManager.get(r0);
-            HypergrowthSwarm ofR1 = HypergrowthHypergrowthSwarmManager.get(r1);
+            HypergrowthSwarm ofR0 = HypergrowthSwarmManager.get(r0);
+            HypergrowthSwarm ofR1 = HypergrowthSwarmManager.get(r1);
             if (ofR0 != null && ofR1 != null && ofR0.id().equals(mId) && ofR1.id().equals(mId)) {
                 if (helper.getTick() < settle) {
                     s.fail("組み直し直後の猶予(" + settle + " tick)より前に合流した(" + helper.getTick() + " tick)");
                     return;
                 }
                 HypergrowthSwarm m = ofR0;
-                HypergrowthSwarm d = HypergrowthHypergrowthSwarmManager.get(s.level, dId);
-                HypergrowthSwarm full = HypergrowthHypergrowthSwarmManager.get(s.level, fId);
+                HypergrowthSwarm d = HypergrowthSwarmManager.get(s.level, dId);
+                HypergrowthSwarm full = HypergrowthSwarmManager.get(s.level, fId);
                 if (m.size() != 4 || d == null || d.size() != 2 || full == null || full.size() != max) {
                     s.fail("合流のあとの大きさが違う: M " + m.size() + "(期待 4)/ D " + (d == null ? "なし" : d.size())
                             + " / F " + (full == null ? "なし" : full.size()) + "(期待 " + max + ")");
                     return;
                 }
-                if (HypergrowthHypergrowthSwarmManager.get(s.level, rId) != null) {
+                if (HypergrowthSwarmManager.get(s.level, rId) != null) {
                     s.fail("全員が移ったのに元の群れが名簿に残っている");
                     return;
                 }
@@ -772,9 +772,9 @@ public final class HypergrowthHypergrowthSwarmGameTests {
         }
         UUID id = UUID.randomUUID();
         EntityType<ArboraEntity> arbora = ModEntities.ARBORA.get();
-        Mob plain = s.arenaMember(arbora, 1.5D, 1.5D, id, 0, 3, HypergrowthHypergrowthSwarmOrigin.NATURAL, "");
-        Mob second = s.arenaMember(arbora, 3.5D, 3.5D, id, 1, 3, HypergrowthHypergrowthSwarmOrigin.NATURAL, "");
-        Mob persistent = s.arenaMember(arbora, 5.5D, 5.5D, id, 2, 3, HypergrowthHypergrowthSwarmOrigin.NATURAL, "");
+        Mob plain = s.arenaMember(arbora, 1.5D, 1.5D, id, 0, 3, HypergrowthSwarmOrigin.NATURAL, "");
+        Mob second = s.arenaMember(arbora, 3.5D, 3.5D, id, 1, 3, HypergrowthSwarmOrigin.NATURAL, "");
+        Mob persistent = s.arenaMember(arbora, 5.5D, 5.5D, id, 2, 3, HypergrowthSwarmOrigin.NATURAL, "");
         persistent.setPersistenceRequired();
         if (s.swarm(id, helper.getBounds()) == null) {
             return;
@@ -797,7 +797,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                     return;
                 }
             }
-            HypergrowthSwarm sw = HypergrowthHypergrowthSwarmManager.get(s.level, id);
+            HypergrowthSwarm sw = HypergrowthSwarmManager.get(s.level, id);
             if (sw == null || sw.size() != 3) {
                 s.fail("群れの一員が減った: " + sw);
                 return;
@@ -901,7 +901,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
                 }
                 return;
             }
-            HypergrowthSwarm swarm = HypergrowthHypergrowthSwarmManager.get(this.s.level, this.id);
+            HypergrowthSwarm swarm = HypergrowthSwarmManager.get(this.s.level, this.id);
             if (swarm == null) {
                 this.s.fail("空の群れが名簿から消えた(段階 " + this.phase + ")");
                 return;
@@ -945,11 +945,11 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             EntityType<VelophyllEntity> type = ModEntities.VELOPHYLL.get();
             double spacing = DesignData.hypergrowthHypergrowthSwarm().airLateralSpacing();
             // V 字の位置に並べておく(東を向いて右 = +Z が番号の偶数、左 = -Z が奇数。後ろへ 1 間隔)。
-            this.leader = this.s.member(type, new Vec3(6.5D, ALTITUDE, 3.5D), EAST, this.id, 0, 3, HypergrowthHypergrowthSwarmOrigin.TEST, "", false);
+            this.leader = this.s.member(type, new Vec3(6.5D, ALTITUDE, 3.5D), EAST, this.id, 0, 3, HypergrowthSwarmOrigin.TEST, "", false);
             this.followers.add(this.s.member(type, new Vec3(6.5D - spacing, ALTITUDE, 3.5D + spacing), EAST, this.id, 1, 3,
-                    HypergrowthHypergrowthSwarmOrigin.TEST, "", false));
+                    HypergrowthSwarmOrigin.TEST, "", false));
             this.followers.add(this.s.member(type, new Vec3(6.5D - spacing, ALTITUDE, 3.5D - spacing), EAST, this.id, 2, 3,
-                    HypergrowthHypergrowthSwarmOrigin.TEST, "", false));
+                    HypergrowthSwarmOrigin.TEST, "", false));
             // 標的を探す箱はテスト場(相対 0〜8)と上空の通路(相対 12〜14)より上だけ。下を含めると、同じ列に並んだほかのテストの
             // ハスクが候補に入る(狩りの相手のほうが優先なので替わりはしないが、確かめる範囲は自分のものだけにする)。
             AABB bounds = this.s.box(-40, 20, -80, 720, 300, 90);
@@ -1013,8 +1013,8 @@ public final class HypergrowthHypergrowthSwarmGameTests {
     public static void sporophyllIsNeverHandedATarget(GameTestHelper helper) {
         Stage s = new Stage(helper);
         UUID id = UUID.randomUUID();
-        Mob arbora = s.member(ModEntities.ARBORA.get(), new Vec3(1.5D, 2.0D, 3.5D), EAST, id, 0, 2, HypergrowthHypergrowthSwarmOrigin.TEST, "", false);
-        Mob sporophyll = s.member(ModEntities.SPOROPHYLL.get(), new Vec3(4.5D, 2.0D, 3.5D), EAST, id, 1, 2, HypergrowthHypergrowthSwarmOrigin.TEST, "", false);
+        Mob arbora = s.member(ModEntities.ARBORA.get(), new Vec3(1.5D, 2.0D, 3.5D), EAST, id, 0, 2, HypergrowthSwarmOrigin.TEST, "", false);
+        Mob sporophyll = s.member(ModEntities.SPOROPHYLL.get(), new Vec3(4.5D, 2.0D, 3.5D), EAST, id, 1, 2, HypergrowthSwarmOrigin.TEST, "", false);
         Husk quarry = s.husk(1.5D, 6.0D);
         quarry.setInvulnerable(true);
         HypergrowthSwarm swarm = s.swarm(id, helper.getBounds());
@@ -1028,7 +1028,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             if (s.done) {
                 return;
             }
-            HypergrowthSwarm sw = HypergrowthHypergrowthSwarmManager.get(s.level, id);
+            HypergrowthSwarm sw = HypergrowthSwarmManager.get(s.level, id);
             LivingEntity held = sporophyll.getTarget();
             if (held != null) {
                 s.fail("スポロフィルが標的を持った: " + held);
@@ -1073,8 +1073,8 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             this.level = helper.getLevel();
         }
 
-        /** Mob を 1 体置く({@code HypergrowthHypergrowthSwarmSpawner} と同じく、所属は addFreshEntity の前に書く)。 */
-        <T extends Mob> T mob(EntityType<T> type, Vec3 rel, float yaw, boolean noAi, @Nullable HypergrowthHypergrowthHypergrowthSwarmMembership membership) {
+        /** Mob を 1 体置く({@code HypergrowthSwarmSpawner} と同じく、所属は addFreshEntity の前に書く)。 */
+        <T extends Mob> T mob(EntityType<T> type, Vec3 rel, float yaw, boolean noAi, @Nullable HypergrowthHypergrowthSwarmMembership membership) {
             T mob = type.create(this.level);
             if (mob == null) {
                 fail("作れない: " + EntityType.getKey(type));
@@ -1095,20 +1095,20 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             return mob;
         }
 
-        <T extends Mob> T member(EntityType<T> type, Vec3 rel, float yaw, UUID id, int slot, int peak, HypergrowthHypergrowthSwarmOrigin origin,
+        <T extends Mob> T member(EntityType<T> type, Vec3 rel, float yaw, UUID id, int slot, int peak, HypergrowthSwarmOrigin origin,
                                  String eventId, boolean noAi) {
-            return mob(type, rel, yaw, noAi, new HypergrowthHypergrowthHypergrowthSwarmMembership(id, slot, origin, eventId, peak));
+            return mob(type, rel, yaw, noAi, new HypergrowthHypergrowthSwarmMembership(id, slot, origin, eventId, peak));
         }
 
         /** テスト場の床の上(y = 2)に NoAI の一員を置く。 */
-        <T extends Mob> T arenaMember(EntityType<T> type, double x, double z, UUID id, int slot, int peak, HypergrowthHypergrowthSwarmOrigin origin,
+        <T extends Mob> T arenaMember(EntityType<T> type, double x, double z, UUID id, int slot, int peak, HypergrowthSwarmOrigin origin,
                                       String eventId) {
             return member(type, new Vec3(x, 2.0D, z), EAST, id, slot, peak, origin, eventId, true);
         }
 
         /** 7×7 のマス(x, z)の真ん中に NoAI の一員を置き、マスを使用済みにする。 */
         <T extends Mob> T cellMember(boolean[][] used, EntityType<T> type, int x, int z, UUID id, int slot, int peak,
-                                     HypergrowthHypergrowthSwarmOrigin origin, String eventId) {
+                                     HypergrowthSwarmOrigin origin, String eventId) {
             used[x][z] = true;
             return arenaMember(type, x + 0.5D, z + 0.5D, id, slot, peak, origin, eventId);
         }
@@ -1135,7 +1135,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
         /** 登録された群れを引き、標的を探す範囲を {@code bounds}(絶対座標)に絞る。登録されていなければ失敗。 */
         @Nullable
         HypergrowthSwarm swarm(UUID id, AABB bounds) {
-            HypergrowthSwarm swarm = HypergrowthHypergrowthSwarmManager.get(this.level, id);
+            HypergrowthSwarm swarm = HypergrowthSwarmManager.get(this.level, id);
             if (swarm == null) {
                 fail("群れ " + id + " が湧かせた時点で登録されていない(所属を addFreshEntity の前に書いたのに Join で入らない)");
                 return null;
@@ -1150,7 +1150,7 @@ public final class HypergrowthHypergrowthSwarmGameTests {
             if (this.done) {
                 return null;
             }
-            HypergrowthSwarm swarm = HypergrowthHypergrowthSwarmManager.get(this.level, id);
+            HypergrowthSwarm swarm = HypergrowthSwarmManager.get(this.level, id);
             if (swarm == null) {
                 fail("群れ " + id + " が名簿から消えた");
             }
@@ -1267,6 +1267,6 @@ public final class HypergrowthHypergrowthSwarmGameTests {
         return EntityType.getKey(mob.getType()).getPath() + "#" + swarm.slot(mob) + (mob.isAlive() ? "" : "(死亡)");
     }
 
-    private HypergrowthHypergrowthSwarmGameTests() {
+    private HypergrowthSwarmGameTests() {
     }
 }

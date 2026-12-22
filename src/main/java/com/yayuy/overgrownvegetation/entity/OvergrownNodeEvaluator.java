@@ -58,7 +58,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
      * 置かずに探すので、先導役自身の体のまま(レビュー指摘: 評価器にずっと置くと全部の探索が太い体になる)。
      */
     @Nullable
-    private InvaderNavigation.Envelope requestInvaderNavigation.Envelope;
+    private InvaderNavigation.Envelope requestEnvelope;
     /** 同じく探索 1 回ぶんの「水を渡る」上書き。重みそのものは Mob 側で掛け替える(群れの航法(InvaderNavigation、退避中))。 */
     private boolean requestWaterCrossing;
     /** 上書きつきの探索の最中か(包絡が無く、水だけの上書きでも true)。 */
@@ -71,7 +71,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
 
     /** 群れの航法(InvaderNavigation、退避中) から。探索の前に置く。 */
     void beginRequest(@Nullable InvaderNavigation.Envelope envelope, boolean waterCrossing) {
-        this.requestInvaderNavigation.Envelope = envelope;
+        this.requestEnvelope = envelope;
         this.requestWaterCrossing = waterCrossing;
         this.requestActive = true;
     }
@@ -84,7 +84,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
      * 包絡の幅で調べた控えが、次の(自分の体の)探索へ持ち越されないように。
      */
     void endRequest() {
-        this.requestInvaderNavigation.Envelope = null;
+        this.requestEnvelope = null;
         this.requestWaterCrossing = false;
         this.requestActive = false;
         if (this.mob != null) {
@@ -94,8 +94,8 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
 
     /** いまの探索に掛かっている体の包絡。無ければ null。 */
     @Nullable
-    InvaderNavigation.Envelope requestInvaderNavigation.Envelope() {
-        return this.requestInvaderNavigation.Envelope;
+    InvaderNavigation.Envelope requestEnvelope() {
+        return this.requestEnvelope;
     }
 
     boolean requestWaterCrossing() {
@@ -123,7 +123,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
     @Override
     public void prepare(PathNavigationRegion level, Mob mob) {
         super.prepare(level, mob);
-        InvaderNavigation.Envelope envelope = this.requestInvaderNavigation.Envelope;
+        InvaderNavigation.Envelope envelope = this.requestEnvelope;
         if (envelope != null) {
             int blocks = envelope.blockWidth();
             this.entityWidth = blocks;

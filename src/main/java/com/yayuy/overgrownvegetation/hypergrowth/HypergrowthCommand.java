@@ -11,13 +11,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-import java.util.List;
-
 /**
- * {@code /ov hypergrowth start [near|far]} — レイドを即座に発生させる
- * (near = 実行者付近、far = 通常の抽選)。
- * {@code /ov hypergrowth stop} — 進行中の全レイドを終了する。
- * {@code /ov hypergrowth list} — 進行中のレイド一覧を表示する。
+ * {@code /ov hypergrowth start} — Hypergrowth レイドを即座に発生させる。
+ * {@code /ov hypergrowth stop} — 進行中の Hypergrowth レイドをすべて終了する。
  *
  * <p>{@code PhaseCommand} と同じく最上位の {@code overgrownvegetation} リテラルを別途 register するが、
  * Brigadier は同名リテラルの子ノードをマージするので共存する。全体が OP 専用。

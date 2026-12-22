@@ -19,9 +19,9 @@ import net.minecraft.world.level.ChunkPos;
 import javax.annotation.Nullable;
 
 /**
- * 根({@link HypergrowthRootGrowth})が {@code raidRootMaxDistance} まで伸びきったあとの<b>面汚染</b>。
+ * 根({@link HypergrowthRootGrowth})が {@code hypergrowthRootMaxDistance} まで伸びきったあとの<b>面汚染</b>。
  * レイドビーコン({@link com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity})を中心とした
- * 半径 {@code raidAreaCorruptionRadius}(既定100)の球の中のブロックを、<b>近い順に・同じ距離の中では
+ * 半径 {@code hypergrowthAreaCorruptionRadius}(既定100)の球の中のブロックを、<b>近い順に・同じ距離の中では
  * ランダムに</b>汚染していく(ユーザー要望 2026-09-17)。地表だけでなく地下も対象。
  *
  * <h2>順番の作り方(メモリを食わないように)</h2>
@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
  *
  * <h2>速さ —— 遠いほど同時に汚染する量が増える</h2>
  * <p>ペースは「毎秒◯ブロック」ではなく <b>殻1枚あたりの持ち時間</b>で決める
- * ({@code raidAreaCorruptionSweepMinutes} ÷ 半径。既定なら 20分 ÷ 100 = 1枚あたり12秒)。
+ * ({@code hypergrowthAreaCorruptionSweepMinutes} ÷ 半径。既定なら 20分 ÷ 100 = 1枚あたり12秒)。
  * 殻の広さは距離の2乗で増えるので、<b>ビーコンから離れるほど1 tick に処理するマスが自動で増える</b>
  * (ユーザー要望 2026-09-17:「離れれば離れるほど同時に汚染する量を上げたい、20分程度で塗りきりたい」)。
  * 半径100・20分なら、足元付近が毎秒数十マス、外周付近で毎秒1万マス前後という配分になる。
@@ -41,14 +41,14 @@ import javax.annotation.Nullable;
  * <p>ノルマに数えるのは<b>調べたマス</b>であって汚染できたマスではない —— 球の上半分はたいてい空気で、
  * 「実際に置き換わった数」で数えると空気の多さ次第で所要時間が読めなくなるため。おかげで
  * 「{@code sweepMinutes} で必ず一周し終える」が地形によらず成り立つ。
- * 1 tick の上限は {@code raidAreaCorruptionMaxCellsPerTick} で頭打ちにしてある(安全弁)。
+ * 1 tick の上限は {@code hypergrowthAreaCorruptionMaxCellsPerTick} で頭打ちにしてある(安全弁)。
  *
  * <p>シャッフルの種はビーコンの座標から決める({@link #shellSeed})ので、
  * ワールドを読み直しても同じ並びが再現できる —— NBT には「今どの殻の何番目か」だけを保存し、
  * 読み込み時に殻を作り直して途中まで読み飛ばす(並べ方の版 {@link #SHELL_ORDER_VERSION} が違えばその殻は頭から)。
  *
  * <h2>読み込まれていないチャンク(取りこぼしは捨てずに待つ)</h2>
- * <p>半径100はチャンク12枚半ぶんで、レイドが自分で読み込んでおく範囲({@code raidForceLoadRadius} + 2 チャンク、
+ * <p>半径100はチャンク12枚半ぶんで、レイドが自分で読み込んでおく範囲({@code hypergrowthForceLoadRadius} + 2 チャンク、
  * 既定で苗床から約 64 ブロック)の外側を含む。読み込み終わっていないチャンクのマスはその場では飛ばし、
  * そのチャンク(列)を {@link #missedChunks} に覚えておく。
  * 1 周し終えた時点で取りこぼしがあれば、それを {@link #retryChunks} に移して<b>そのどれかが読み込まれるまで待ち</b>
@@ -147,7 +147,7 @@ public final class HypergrowthAreaCorruption {
         }
         final BlockPos origin = center;
         OvergrownVegetationConfig.Common cfg = OvergrownVegetationConfig.COMMON;
-        final int radius = cfg.raidAreaCorruptionRadius.get();
+        final int radius = cfg.hypergrowthAreaCorruptionRadius.get();
 
         if (awaitingLoad) {
             // 取りこぼしたチャンクのどれかが読み込まれるまで待つ(誰も来なければいつまでも待つ。苗床ごとに見る tick をずらす)。
@@ -168,7 +168,7 @@ public final class HypergrowthAreaCorruption {
             return;
         }
         budget -= quota;
-        quota = Math.min(quota, cfg.raidAreaCorruptionMaxCellsPerTick.get());
+        quota = Math.min(quota, cfg.hypergrowthAreaCorruptionMaxCellsPerTick.get());
 
         int corruptedNow = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -212,7 +212,7 @@ public final class HypergrowthAreaCorruption {
      * 広い殻(＝遠い殻)ほど 1 tick あたりの本数が増える。
      */
     private double cellsPerTick(OvergrownVegetationConfig.Common cfg, int radius) {
-        long sweepTicks = (long) cfg.raidAreaCorruptionSweepMinutes.get() * 60L * 20L;
+        long sweepTicks = (long) cfg.hypergrowthAreaCorruptionSweepMinutes.get() * 60L * 20L;
         double ticksPerShell = Math.max(1.0D, (double) sweepTicks / Math.max(1, radius));
         return shellCells.size() / ticksPerShell;
     }
@@ -514,7 +514,7 @@ public final class HypergrowthAreaCorruption {
         if (!tag.contains("missed") && tag.getBoolean("skipped") && center != null && !finished) {
             // 2026-09-25 より前のセーブ(取りこぼしの有無だけを覚えていた)。どのチャンクかは分からないので、
             // 球の足もとのチャンクを全部取りこぼし扱いにする(塗り済みのマスは拾い直しで空振りするだけ)。
-            // 以前の既定(raidForceLoadRadius 7)は既定の球をまるごと読み込んでいたので、ふつうはここに来ない。
+            // 以前の既定(hypergrowthForceLoadRadius 7)は既定の球をまるごと読み込んでいたので、ふつうはここに来ない。
             addFootprint(missedChunks, center, OvergrownVegetationConfig.COMMON.hypergrowthAreaCorruptionRadius.get());
         }
         if (tag.getInt("order") != SHELL_ORDER_VERSION) {

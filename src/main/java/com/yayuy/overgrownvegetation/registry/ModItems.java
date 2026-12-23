@@ -53,6 +53,14 @@ public final class ModItems {
             "empty_battery", com.yayuy.overgrownvegetation.item.EmptyBatteryItem::new,
             new Item.Properties().stacksTo(16));
 
+    /** Legacy Siege ammunition and interactable block items. */
+    public static final DeferredItem<BlockItem> SIEGE_CANNON_ITEM = ITEMS.registerItem(
+            "siege_cannon", props -> new BlockItem(ModBlocks.SIEGE_CANNON.get(), props), new Item.Properties());
+    public static final DeferredItem<Item> SIEGE_SHELL = ITEMS.registerSimpleItem(
+            "siege_shell", new Item.Properties().stacksTo(16));
+    public static final DeferredItem<BlockItem> BEAM_SHIELD_ITEM = ITEMS.registerItem(
+            "beam_shield", props -> new BlockItem(ModBlocks.BEAM_SHIELD.get(), props), new Item.Properties());
+
     static {
         // 全ての汚染ブロックに対応する BlockItem を自動登録する(死体・抜け殻の立体アイコンは 2026-10-30 に parked/ へ)。
         ModBlocks.displayOrder().forEach(block -> {

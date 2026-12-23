@@ -1694,6 +1694,29 @@ public final class ModBlocks {
                     .mapColor(MapColor.COLOR_RED)
                     .noOcclusion());
 
+    /** Legacy Hypergrowth siege cannon and beam shield. */
+    public static final DeferredBlock<Block> SIEGE_CANNON = BLOCKS.registerBlock(
+            "siege_cannon", com.yayuy.overgrownvegetation.block.SiegeCannonBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .mapColor(MapColor.COLOR_GRAY).strength(5.0F, 12.0F)
+                    .noOcclusion().dynamicShape()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false));
+    public static final DeferredBlock<Block> SIEGE_STRUCTURE_PART = BLOCKS.registerBlock(
+            "siege_structure_part", com.yayuy.overgrownvegetation.block.SiegeStructurePartBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .mapColor(MapColor.COLOR_GRAY).strength(5.0F, 12.0F)
+                    .noOcclusion().dynamicShape()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false).noLootTable());
+    public static final DeferredBlock<Block> BEAM_SHIELD = BLOCKS.registerBlock(
+            "beam_shield", com.yayuy.overgrownvegetation.block.BeamShieldBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .mapColor(MapColor.COLOR_GRAY).strength(5.0F, 12.0F)
+                    .noOcclusion().dynamicShape()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false));
+
     public static void register(IEventBus modBus) {
         // 消した壁の植物(2026-11-08)を新しい植物へ写す。向き(facing)は同じ名前なので引き継がれ、form は既定の 0。
         BLOCKS.addAlias(OvergrownVegetation.id("overgrown_creeping_vine"), OvergrownVegetation.id("wall_lycopsid"));

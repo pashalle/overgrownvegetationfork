@@ -2,6 +2,11 @@ package com.yayuy.overgrownvegetation.network;
 
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import com.yayuy.overgrownvegetation.client.ClientEarthquake;
+import com.yayuy.overgrownvegetation.client.ClientShells;
+import com.yayuy.overgrownvegetation.client.ClientSiegeBarrage;
+import com.yayuy.overgrownvegetation.client.ClientSiegeBoss;
+import com.yayuy.overgrownvegetation.client.ClientSiegeCry;
+import com.yayuy.overgrownvegetation.entity.SiegeCannonSeatEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -46,7 +51,7 @@ public final class ModNetwork {
         // 2026-11-16 に 31 へ(積乱雲から地面への落雷 CloudStrikePayload を足した。weather-system)。
         // 2026-11-16 に 32 へ(今のワールドイベント WorldEventPayload を足した。world-events)。
         // 2026-11-17 に 33 へ(まわりの升の環境生物の賑わい EcoCellsPayload を足した。見た目だけの小さな生き物)。
-        PayloadRegistrar registrar = event.registrar("33");
+        PayloadRegistrar registrar = event.registrar("39");
         registrar.playToClient(
                 EcoCellsPayload.TYPE,
                 EcoCellsPayload.STREAM_CODEC,
@@ -82,6 +87,23 @@ public final class ModNetwork {
                 CloudDriftPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(
                         () -> com.yayuy.overgrownvegetation.client.sky.CloudDriftClient.accept(payload)));
+
+        registrar.playToClient(SiegeBossStatePayload.TYPE, SiegeBossStatePayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientSiegeBoss.onPayload(payload)));
+        registrar.playToClient(ShellFiredPayload.TYPE, ShellFiredPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientShells.onFired(payload)));
+        registrar.playToClient(ShellImpactPayload.TYPE, ShellImpactPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientShells.onImpact(payload)));
+        registrar.playToClient(SiegeBarragePayload.TYPE, SiegeBarragePayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientSiegeBarrage.onShot(payload)));
+        registrar.playToClient(SiegeBossCryPayload.TYPE, SiegeBossCryPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> ClientSiegeCry.onPayload(payload)));
+        registrar.playToServer(CannonControlPayload.TYPE, CannonControlPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof ServerPlayer player) {
+                        SiegeCannonSeatEntity.control(player, payload.action(), payload.value());
+                    }
+                }));
 
         registrar.playToClient(
                 EarthquakeShakePayload.TYPE,

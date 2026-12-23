@@ -49,6 +49,8 @@ public final class OvergrownVegetationClient {
      */
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(OvergrownVegetationModelLayers.SIEGE_BOMB,
+                SiegeBombModel::createBodyLayer);
     }
 
     /**
@@ -136,6 +138,7 @@ public final class OvergrownVegetationClient {
 
     @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.SIEGE_CANNON.get(), SiegeCannonScreen::new);
     }
 
     @SubscribeEvent
@@ -157,6 +160,12 @@ public final class OvergrownVegetationClient {
         // 過繫茂したチェスト(バニラのチェストモデル + 緑の色味 + 蔦・コケのオーバーレイ)。
         event.registerBlockEntityRenderer(ModBlockEntities.OVERGROWN_CHEST.get(), OvergrownChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GUN_TURRET.get(), GunTurretRenderer::new);
+        event.registerEntityRenderer(ModEntities.DORGA_ARCHELAUS_TITANICA.get(), DorgaArchelausTitanicaRenderer::new);
+        event.registerEntityRenderer(ModEntities.TITANICA_HITBOX.get(), NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.SIEGE_BOMB.get(), SiegeBombRenderer::new);
+        event.registerEntityRenderer(ModEntities.SIEGE_CANNON_SEAT.get(), NoopRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SIEGE_CANNON.get(), SiegeCannonRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BEAM_SHIELD.get(), BeamShieldRenderer::new);
         com.yayuy.overgrownvegetation.block.GunTurretBlockEntity.setClientTracerSink(GunTracerRenderer::add);
 
         // 他の「過繁茂した(MOB名)」— バニラの対応 Mob と同じ骨格/アニメーションに、シダ/コケの

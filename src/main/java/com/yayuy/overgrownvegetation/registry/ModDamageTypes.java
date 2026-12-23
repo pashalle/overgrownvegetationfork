@@ -106,6 +106,23 @@ public final class ModDamageTypes {
         }
     }
 
+    /** Legacy Titanica beam attack (armor bypass is defined by its damage-type tag). */
+    public static final ResourceKey<DamageType> SIEGE_BEAM =
+            ResourceKey.create(Registries.DAMAGE_TYPE, OvergrownVegetation.id("siege_beam"));
+    public static DamageSource siegeBeam(ServerLevel level) {
+        return level.damageSources().source(SIEGE_BEAM);
+    }
+    public static final ResourceKey<DamageType> SIEGE_SHELL =
+            ResourceKey.create(Registries.DAMAGE_TYPE, OvergrownVegetation.id("siege_shell"));
+    public static DamageSource siegeShell(ServerLevel level) {
+        return level.damageSources().source(SIEGE_SHELL);
+    }
+    public static final ResourceKey<DamageType> SIEGE_BOMB =
+            ResourceKey.create(Registries.DAMAGE_TYPE, OvergrownVegetation.id("siege_bomb"));
+    public static DamageSource siegeBomb(ServerLevel level) {
+        return level.damageSources().source(SIEGE_BOMB);
+    }
+
     private ModDamageTypes() {
     }
 }

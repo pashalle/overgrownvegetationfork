@@ -63,6 +63,15 @@ public final class ModBlockEntities {
                     com.yayuy.overgrownvegetation.block.SporeAlarmBlockEntity::new,
                     ModBlocks.SPORE_ALARM.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.yayuy.overgrownvegetation.block.SiegeCannonBlockEntity>> SIEGE_CANNON =
+            BLOCK_ENTITY_TYPES.register("siege_cannon", () -> BlockEntityType.Builder.of(
+                    com.yayuy.overgrownvegetation.block.SiegeCannonBlockEntity::new,
+                    ModBlocks.SIEGE_CANNON.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.yayuy.overgrownvegetation.block.BeamShieldBlockEntity>> BEAM_SHIELD =
+            BLOCK_ENTITY_TYPES.register("beam_shield", () -> BlockEntityType.Builder.of(
+                    com.yayuy.overgrownvegetation.block.BeamShieldBlockEntity::new,
+                    ModBlocks.BEAM_SHIELD.get()).build(null));
+
     public static void register(IEventBus modBus) {
         BLOCK_ENTITY_TYPES.register(modBus);
     }

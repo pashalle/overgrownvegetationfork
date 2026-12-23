@@ -1,6 +1,7 @@
 package com.yayuy.overgrownvegetation.registry;
 
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
+import com.yayuy.overgrownvegetation.menu.SiegeCannonMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -16,6 +17,9 @@ public final class ModMenus {
 
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, OvergrownVegetation.MODID);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SiegeCannonMenu>> SIEGE_CANNON =
+            MENUS.register("siege_cannon", () -> IMenuTypeExtension.create(SiegeCannonMenu::new));
 
     public static void register(IEventBus modBus) {
         MENUS.register(modBus);

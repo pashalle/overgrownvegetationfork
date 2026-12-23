@@ -11,6 +11,10 @@ import com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity;
 import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
 import com.yayuy.overgrownvegetation.entity.OvergrownShielderEntity;
 import com.yayuy.overgrownvegetation.entity.SporophyllEntity;
+import com.yayuy.overgrownvegetation.entity.DorgaArchelausTitanicaEntity;
+import com.yayuy.overgrownvegetation.entity.TitanicaHitboxEntity;
+import com.yayuy.overgrownvegetation.entity.SiegeBombEntity;
+import com.yayuy.overgrownvegetation.entity.SiegeCannonSeatEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -178,6 +182,50 @@ public final class ModEntities {
                     .updateInterval(3)
                     .fireImmune()
                     .build("front_raid_beacon"));
+
+    /** Legacy Siege boss: only instantiated within the configured close range. */
+    public static final DeferredHolder<EntityType<?>, EntityType<DorgaArchelausTitanicaEntity>> DORGA_ARCHELAUS_TITANICA =
+            ENTITY_TYPES.register("dorga_archelaus_titanica", () -> EntityType.Builder
+                    .of(DorgaArchelausTitanicaEntity::new, MobCategory.MISC)
+                    .sized(40.0F, 16.0F)
+                    .clientTrackingRange(32)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .noSummon()
+                    .noSave()
+                    .build("dorga_archelaus_titanica"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TitanicaHitboxEntity>> TITANICA_HITBOX =
+            ENTITY_TYPES.register("titanica_hitbox", () -> EntityType.Builder
+                    .<TitanicaHitboxEntity>of(TitanicaHitboxEntity::new, MobCategory.MISC)
+                    .sized(16.0F, 16.0F)
+                    .clientTrackingRange(32)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSummon()
+                    .noSave()
+                    .build("titanica_hitbox"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SiegeBombEntity>> SIEGE_BOMB =
+            ENTITY_TYPES.register("siege_bomb", () -> EntityType.Builder
+                    .<SiegeBombEntity>of(SiegeBombEntity::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .noSummon()
+                    .build("siege_bomb"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SiegeCannonSeatEntity>> SIEGE_CANNON_SEAT =
+            ENTITY_TYPES.register("siege_cannon_seat", () -> EntityType.Builder
+                    .<SiegeCannonSeatEntity>of(SiegeCannonSeatEntity::new, MobCategory.MISC)
+                    .sized(0.1F, 0.1F)
+                    .clientTrackingRange(10)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSummon()
+                    .noSave()
+                    .build("siege_cannon_seat"));
 
     public static void register(IEventBus modBus) {
         ENTITY_TYPES.register(modBus);

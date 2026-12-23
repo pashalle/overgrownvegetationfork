@@ -1,0 +1,149 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.siege_cannon",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 12,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          3,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "dodai",
+          "pivot": [
+            15.5,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -64,
+                0,
+                -64
+              ],
+              "size": [
+                128,
+                18,
+                128
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -48,
+                18,
+                -48
+              ],
+              "size": [
+                96,
+                12,
+                96
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "housin",
+          "parent": "dodai",
+          "pivot": [
+            41.5,
+            45,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -100,
+                -10,
+                -10
+              ],
+              "size": [
+                164,
+                20,
+                20
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -108,
+                -7,
+                -7
+              ],
+              "size": [
+                12,
+                14,
+                14
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                55,
+                -16,
+                -16
+              ],
+              "size": [
+                28,
+                32,
+                32
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sousaban",
+          "parent": "dodai",
+          "pivot": [
+            -26,
+            31,
+            -19.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -14,
+                0,
+                -14
+              ],
+              "size": [
+                28,
+                12,
+                28
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

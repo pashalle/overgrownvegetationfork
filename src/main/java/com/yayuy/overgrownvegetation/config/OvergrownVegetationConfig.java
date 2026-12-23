@@ -1038,6 +1038,110 @@ public final class OvergrownVegetationConfig {
         public final ModConfigSpec.IntValue hypergrowthWaveSpawnRadius;
         public final ModConfigSpec.IntValue hypergrowthWavePlayerRadius;
 
+        public final ModConfigSpec.BooleanValue siegeEnabled;
+        public final ModConfigSpec.IntValue siegeRadius;
+        public final ModConfigSpec.IntValue siegeAltitude;
+        public final ModConfigSpec.DoubleValue siegeSpeed;
+        public final ModConfigSpec.DoubleValue siegeApproachLaps;
+        public final ModConfigSpec.DoubleValue siegeMinRadius;
+        public final ModConfigSpec.DoubleValue siegeHealth;
+        public final ModConfigSpec.DoubleValue siegeArmor;
+        public final ModConfigSpec.DoubleValue siegeBombCorruptionRadius;
+        public final ModConfigSpec.DoubleValue siegeBombCorruptionNoise;
+        public final ModConfigSpec.DoubleValue siegeScale;
+        public final ModConfigSpec.IntValue siegeSyncIntervalTicks;
+        public final ModConfigSpec.IntValue siegeCloseRange;
+        public final ModConfigSpec.DoubleValue siegeHitboxWidth;
+        public final ModConfigSpec.DoubleValue siegeHitboxHeight;
+        public final ModConfigSpec.IntValue siegeBombIntervalTicks;
+        public final ModConfigSpec.IntValue siegeBombCount;
+        public final ModConfigSpec.DoubleValue siegeBombDropOffset;
+        public final ModConfigSpec.DoubleValue siegeBombPower;
+        public final ModConfigSpec.IntValue siegeBombCraterRadius;
+        public final ModConfigSpec.DoubleValue siegeBombCraterMaxResistance;
+        public final ModConfigSpec.DoubleValue siegeBombScale;
+        public final ModConfigSpec.IntValue siegeBeamIntervalTicks;
+        public final ModConfigSpec.IntValue siegeBeamChargeTicks;
+        public final ModConfigSpec.IntValue siegeBeamFireTicks;
+        public final ModConfigSpec.IntValue siegeBeamRecoverTicks;
+        public final ModConfigSpec.IntValue siegeBeamMinRange;
+        public final ModConfigSpec.DoubleValue siegeBeamScatter;
+        public final ModConfigSpec.DoubleValue siegeBeamRadius;
+        public final ModConfigSpec.DoubleValue siegeBeamStartRadius;
+        public final ModConfigSpec.IntValue siegeBeamGrowDistance;
+        public final ModConfigSpec.IntValue siegeBeamOvershoot;
+        public final ModConfigSpec.DoubleValue siegeBeamDamage;
+        public final ModConfigSpec.DoubleValue siegeBeamPower;
+        public final ModConfigSpec.IntValue siegeBeamCraterRadius;
+        public final ModConfigSpec.IntValue siegeTentacleBeamIntervalTicks;
+        public final ModConfigSpec.IntValue siegeTentacleBeamCount;
+        public final ModConfigSpec.IntValue siegeTentacleBeamShotIntervalTicks;
+        public final ModConfigSpec.IntValue siegeTentacleBeamChargeTicks;
+        public final ModConfigSpec.IntValue siegeTentacleBeamFireTicks;
+        public final ModConfigSpec.DoubleValue siegeTentacleBeamDamage;
+        public final ModConfigSpec.DoubleValue siegeTentacleBeamRadius;
+        public final ModConfigSpec.IntValue siegeTentacleBeamOvershoot;
+        public final ModConfigSpec.DoubleValue siegeNeckFollowSpeed;
+        public final ModConfigSpec.DoubleValue siegeNeckReturnSpeed;
+        public final ModConfigSpec.IntValue siegeMortarIntervalTicks;
+        public final ModConfigSpec.IntValue siegeMortarCount;
+        public final ModConfigSpec.IntValue siegeMortarRange;
+        public final ModConfigSpec.DoubleValue siegeMortarScatter;
+        public final ModConfigSpec.DoubleValue siegeMortarSpeed;
+        public final ModConfigSpec.IntValue siegeMortarMinFlightTicks;
+        public final ModConfigSpec.DoubleValue siegeMortarGravity;
+        public final ModConfigSpec.DoubleValue siegeMortarJitter;
+        public final ModConfigSpec.DoubleValue siegeMortarDirectDamage;
+        public final ModConfigSpec.DoubleValue siegeMortarScale;
+        public final ModConfigSpec.IntValue siegeRetaliationShots;
+        public final ModConfigSpec.IntValue siegeRetaliationBombs;
+        public final ModConfigSpec.IntValue siegeRetaliationGapTicks;
+        public final ModConfigSpec.DoubleValue siegeRetaliationScatter;
+        public final ModConfigSpec.IntValue siegeRetaliationSpawnCount;
+        public final ModConfigSpec.IntValue siegeRetaliationCooldownTicks;
+        public final ModConfigSpec.IntValue siegeBarrageIntervalTicks;
+        public final ModConfigSpec.IntValue siegeBarrageCloseIntervalTicks;
+        public final ModConfigSpec.IntValue siegeBarrageDurationTicks;
+        public final ModConfigSpec.IntValue siegeBarrageShotIntervalTicks;
+        public final ModConfigSpec.IntValue siegeBarrageRange;
+        public final ModConfigSpec.IntValue siegeBarrageShotsPerStep;
+        public final ModConfigSpec.DoubleValue siegeBarrageScatter;
+        public final ModConfigSpec.DoubleValue siegeBarrageDamage;
+        public final ModConfigSpec.DoubleValue siegeBarrageRadius;
+        public final ModConfigSpec.IntValue siegeBarrageOvershoot;
+        public final ModConfigSpec.IntValue siegeTargetMobRadius;
+        public final ModConfigSpec.DoubleValue siegeMobTargetChance;
+        public final ModConfigSpec.IntValue siegeCryCooldownTicks;
+        public final ModConfigSpec.DoubleValue siegeCryVolume;
+        public final ModConfigSpec.DoubleValue siegeCryPitch;
+        public final ModConfigSpec.BooleanValue siegeCullBackFaces;
+        public final ModConfigSpec.DoubleValue cannonMuzzleVelocity;
+        public final ModConfigSpec.IntValue cannonMaxCharge;
+        public final ModConfigSpec.DoubleValue cannonGravity;
+        public final ModConfigSpec.IntValue cannonReloadTicks;
+        public final ModConfigSpec.DoubleValue cannonShellDamage;
+        public final ModConfigSpec.DoubleValue cannonShellEntityDamage;
+        public final ModConfigSpec.DoubleValue cannonShellExplosionPower;
+        public final ModConfigSpec.IntValue cannonShellCraterRadius;
+        public final ModConfigSpec.DoubleValue cannonDispersion;
+        public final ModConfigSpec.BooleanValue cannonAutoAim;
+        public final ModConfigSpec.BooleanValue cannonAutoAimHighArc;
+        public final ModConfigSpec.IntValue cannonShellLifetimeTicks;
+        public final ModConfigSpec.IntValue cannonMinElevation;
+        public final ModConfigSpec.IntValue cannonMaxElevation;
+        public final ModConfigSpec.DoubleValue cannonShellScale;
+        public final ModConfigSpec.DoubleValue cannonModelScale;
+        public final ModConfigSpec.DoubleValue cannonScopeZoom;
+        public final ModConfigSpec.DoubleValue cannonTraverseSpeed;
+        public final ModConfigSpec.DoubleValue cannonElevationSpeed;
+        public final ModConfigSpec.IntValue cannonRangingTicks;
+        public final ModConfigSpec.IntValue cannonRangingValidTicks;
+        public final ModConfigSpec.DoubleValue cannonRangingConeDegrees;
+        public final ModConfigSpec.IntValue shieldDeployTicks;
+        public final ModConfigSpec.DoubleValue shieldHandleStep;
+        public final ModConfigSpec.DoubleValue shieldSearchRadius;
+        public final ModConfigSpec.BooleanValue shieldBlocksBeam;
+
         Common(ModConfigSpec.Builder b) {
             b.comment("OvergrownVegetation — 侵食の設定").push("corruption");
 
@@ -2989,6 +3093,593 @@ public final class OvergrownVegetationConfig {
 
             b.pop();
 
+
+            b.comment("OvergrownVegetation — 攻城戦(超大型レイドボス)の設定",
+                    "プレイヤーからはるか遠くを周回し続ける巨大なボス。大砲で遠距離から削る想定。",
+                    "このボスはエンティティではなく「軌道パラメータ + 体力」だけのデータとして扱われ、",
+                    "位置はサーバーとクライアントが同じ式から計算する。そのためチャンクの読み込み状況や",
+                    "エンティティ同期距離(サーバーの view-distance)に一切左右されず、負荷もほぼゼロ。",
+                    "開始は /ov siege start(円の中心 = 実行時のプレイヤー位置で固定)。").push("siege");
+
+            siegeEnabled = b
+                    .comment("攻城戦を有効にするか。false にすると進行中のものも終了する。")
+                    .define("siegeEnabled", true);
+
+            siegeRadius = b
+                    .comment("ボスが周回する円の半径(ブロック)。中心は攻城戦開始時のプレイヤー位置で固定され、",
+                            "以後プレイヤーを追いかけない。既定 1025。")
+                    .defineInRange("siegeRadius", 1025, 64, 16384);
+
+            siegeAltitude = b
+                    .comment("ボスが飛ぶ絶対 Y 座標の基準値(実際にはここから上下に ±15 ほど揺れる)。",
+                            "遠方のチャンクは未ロードなので地形の高さは参照できない — 地形より確実に高い値にすること。",
+                            "既定 210。")
+                    .defineInRange("siegeAltitude", 210, -64, 1024);
+
+            siegeSpeed = b
+                    .comment("周回の速さ(ブロック/tick)。半径 1025・速さ 0.08 で 1 周およそ 67 分 ——",
+                            "1 戦のあいだに空をゆっくり移動していくが、一巡はしない見え方になる。",
+                            "1 戦で一巡させたいなら 0.5〜1.0 程度まで上げる。既定 0.08。")
+                    .defineInRange("siegeSpeed", 0.08D, 0.01D, 20.0D);
+
+            siegeHealth = b
+                    .comment("ボスの最大体力。既定 18000。バニラの最大体力属性は 1024 が上限だが、この MOD は",
+                            "RangedAttributeMixin でその上限を外している(ハイヴノード等も同じ上限に引っかかっていた)。",
+                            "18000 でも 1024 を超えているので、この mixin は今も必要。")
+                    .defineInRange("siegeHealth", 18000.0D, 1.0D, 1.0E9D);
+
+            siegeArmor = b
+                    .comment("ボスの防御値。バニラの防具値は 30(= 80% 軽減)が上限で大きな値を指定できないため、",
+                            "ここは<しきい値>として働く: 防具貫通(bypasses_armor)でないダメージは、この値を差し引いた",
+                            "残りだけが通る(40 未満のダメージは 0)。既定 40 —— 剣・矢はまず届かないので、",
+                            "ボスを削る手段は実質的に砲台だけ。ただし 40 は TNT の至近爆発などでは超えうる値なので、",
+                            "10000 の頃と違って「絶対に通らない」わけではない。砲弾はこの値を超える威力にすること。")
+                    .defineInRange("siegeArmor", 40.0D, 0.0D, 1.0E9D);
+
+            siegeApproachLaps = b
+                    .comment("ボスは回りながら少しずつ中心へ寄ってくる(2026-09-13 追加)。",
+                            "<b>開始半径から siegeMinRadius まで寄り切るのに、何周ぶん回るか</b>。既定 2.5 周。",
+                            "0 にすると同じ半径を回り続ける(従来の挙動)。",
+                            "接線速度(siegeSpeed)は変わらないので、寄るほど 1 周は速くなる。",
+                            "<b>周回数は速さに依らない</b> — siegeSpeed を上げると螺旋の形はそのままに、",
+                            "掛かる時間だけが短くなる。既定(半径 1025 / 速さ 0.08 / 下限 128 / 2.5 周)では",
+                            "半径 512(近距離モードに入る距離)まで<b>約 40 分・0.83 周</b>、下限まで<b>約 70 分</b>。",
+                            "siegeSpeed を 0.32 にすれば同じ 2.5 周を約 18 分で回る。")
+                    .defineInRange("siegeApproachLaps", 2.5D, 0.0D, 1000.0D);
+
+            siegeMinRadius = b
+                    .comment("これ以上は中心へ寄らない周回半径(ブロック)。既定 128。",
+                            "0 に近づけると中心で角速度が発散する(半径 0 で回ろうとする)ので下限を置いてある。",
+                            "既定値なら、寄り切ったあとは真上あたりを 8 分ほどで 1 周する。")
+                    .defineInRange("siegeMinRadius", 128.0D, 1.0D, 4096.0D);
+
+            siegeScale = b
+                    .comment("ボスのモデル倍率。ドルガ=アーケロウス・ティタニカのモデルは倍率 1 で全長およそ 24.6 ブロック、",
+                            "既定 25 で全長およそ 615 ブロック(ヒレを含む幅はおよそ 155 ブロック)。",
+                            "当たり判定(本体 + パーツ 28 個)・触手の先端・花の位置もこの倍率で決まる。",
+                            "見かけの大きさは「全長 ÷ 距離」で決まるので、半径を変えたらこちらも合わせて調整する。",
+                            "既定値(半径 1025・高度 210)では視角およそ 33 度。")
+                    .defineInRange("siegeScale", 25.0D, 0.1D, 512.0D);
+
+            siegeSyncIntervalTicks = b
+                    .comment("ボスの状態(軌道・経過 tick・体力)を全プレイヤーへ再送する間隔(tick)。",
+                            "座標そのものは送らないので、これを短くしても帯域はほとんど増えない。既定 20 = 1 秒。")
+                    .defineInRange("siegeSyncIntervalTicks", 20, 1, 200);
+
+            siegeCloseRange = b
+                    .comment("プレイヤーがボスの胴の中心にこの距離まで近づくと、ボスが「データ」から「実エンティティ」へ",
+                            "置き換わる(ブロック)。実エンティティは遠距離時とまったく同じ軌道の式で動くので、",
+                            "切り替わりの瞬間に位置は飛ばない。ボスは全長 700 ブロック超なので、頭や尾の下に立った",
+                            "プレイヤーからも胴の中心までは数百ブロックある — その状態でも砲弾が当たるよう、",
+                            "半分の全長より大きめにしておく。実エンティティが居るあいだは胴の中心の周り 3×3 チャンクを",
+                            "強制ロードする(エンティティはそのチャンクが無いと存在できないため)。既定 512。",
+                            "離れて元に戻るのは この距離 × 1.35 を超えたとき(境界での出し入れのばたつき防止)。")
+                    .defineInRange("siegeCloseRange", 512, 16, 4096);
+
+            siegeHitboxWidth = b
+                    .comment("本体(胴の中心の 1 節ぶん)の当たり判定の幅。<モデル単位>で指定し(胴の太さ = 16)、",
+                            "siegeScale に合わせて自動で拡大する(16 × 30 / 16 = 30 ブロック)。",
+                            "頭・首・胴・尾の全体は本体とは別の当たり判定パーツ 28 個(エンダードラゴンと同じマルチパート)が",
+                            "体に沿って覆うので、ここを大きくする必要はない。既定 16。")
+                    .defineInRange("siegeHitboxWidth", 16.0D, 1.0D, 256.0D);
+
+            siegeHitboxHeight = b
+                    .comment("本体の当たり判定の高さ(モデル単位、siegeScale で自動拡大)。既定 16。")
+                    .defineInRange("siegeHitboxHeight", 16.0D, 1.0D, 256.0D);
+
+            siegeBombIntervalTicks = b
+                    .comment("爆撃の間隔(tick)。ボスが真下へ爆弾をばら撒く。0 にすると爆撃しない。既定 80 = 4 秒。",
+                            "爆弾はボスの居る場所がロード済みのとき(= プレイヤーが近くに居るとき)だけ湧く。")
+                    .defineInRange("siegeBombIntervalTicks", 80, 0, 12000);
+
+            siegeBombCount = b
+                    .comment("1 回の爆撃で落とす爆弾の数。機体に沿って一直線にばら撒かれる。既定 5。")
+                    .defineInRange("siegeBombCount", 5, 1, 64);
+
+            siegeBombDropOffset = b
+                    .comment("爆弾を落とす位置の、触手の先端からさらに下へのオフセット(ブロック)。",
+                            "爆弾は腹側の触手の先端(モデルから計算)から落ちるので、通常は小さな値でよい。既定 2。")
+                    .defineInRange("siegeBombDropOffset", 2.0D, 0.0D, 128.0D);
+
+            siegeBombPower = b
+                    .comment("爆弾の爆発の強さ(TNT = 4.0)。エンティティへのダメージとノックバック、演出だけが起き、",
+                            "ブロックは一切壊れない(破壊したい場合は下の siegeBombCraterRadius)。既定 3.0。")
+                    .defineInRange("siegeBombPower", 3.0D, 0.0D, 20.0D);
+
+            siegeBombCraterRadius = b
+                    .comment("爆弾がえぐるクレーターの半径(ブロック)。既定 0 = 地形破壊を一切行わない。",
+                            "1 以上にすると、この半径の球の中で「爆発耐性が siegeBombCraterMaxResistance 未満の",
+                            "ブロックだけ」を壊す(液体・空気・岩盤などは常に対象外)。大きくしすぎると地形が荒れる。")
+                    .defineInRange("siegeBombCraterRadius", 0, 0, 8);
+
+            siegeBombCraterMaxResistance = b
+                    .comment("クレーターで壊す対象の爆発耐性の上限。石は 6、土・草・砂は 0.5、葉は 0.2。",
+                            "既定 3.0 なら土・砂・草・葉・草花などしか消えず、石やブロック建築は残る。")
+                    .defineInRange("siegeBombCraterMaxResistance", 3.0D, 0.0D, 1200.0D);
+
+            siegeBombScale = b
+                    .comment("(描画)爆弾(胞子の塊)のモデル倍率。1 で直径およそ 1 ブロック。",
+                            "全長 600 ブロック超のボスから落ちてくるものなので、小さすぎると見えない。既定 6.0。")
+                    .defineInRange("siegeBombScale", 6.0D, 0.1D, 32.0D);
+
+            siegeBombCorruptionRadius = b
+                    .comment("爆弾の着弾点を中心に、地表を円形に汚染する半径(ブロック)。過繫茂したクリーパーの爆発と",
+                            "同じ変換(CorruptionRegistry)で、地表の面だけを深さ 3 ブロックまで汚染する。0 で汚染しない。",
+                            "既定 6.5 = 直径 13。大きくしすぎると 4 秒ごとの爆撃のたびに大量のブロック更新とバイオーム変換が走り、",
+                            "クライアントのチャンク再構築で FPS が落ちる(半径 32 で顕著だった)。")
+                    .defineInRange("siegeBombCorruptionRadius", 6.5D, 0.0D, 128.0D);
+
+            siegeBombCorruptionNoise = b
+                    .comment("爆弾の汚染の輪郭の波打ち(ブロック)。0 で真円、大きいほど輪郭がいびつになる。既定 1.5。")
+                    .defineInRange("siegeBombCorruptionNoise", 1.5D, 0.0D, 32.0D);
+
+            siegeBeamIntervalTicks = b
+                    .comment("頭の先の花から放つ巨大ビーム(遠距離砲撃)の間隔(tick)。前の照射が終わってから次の溜めが",
+                            "始まるまでの時間。迫撃砲のように、かなり離れたプレイヤーの足元へ定期的に撃ち込む。",
+                            "0 で撃たない。既定 1200 = 60 秒。")
+                    .defineInRange("siegeBeamIntervalTicks", 1200, 0, 72000);
+
+            siegeBeamChargeTicks = b
+                    .comment("花のビームの溜め(予告)の長さ(tick)。このあいだ首が標的へ向き、花が開き、着弾点に光の柱が立つ。",
+                            "= 警告が出てから実際に撃たれるまでの時間。既定 200 = 10 秒。短くするほど避けにくくなる。")
+                    .defineInRange("siegeBeamChargeTicks", 200, 10, 1200);
+
+            siegeBeamFireTicks = b
+                    .comment("花のビームの照射の長さ(tick)。既定 126 = 6.3 秒。")
+                    .defineInRange("siegeBeamFireTicks", 126, 1, 1200);
+
+            siegeBeamRecoverTicks = b
+                    .comment("照射後、花が閉じるまでの長さ(tick)。既定 40。")
+                    .defineInRange("siegeBeamRecoverTicks", 40, 0, 400);
+
+            siegeBeamMinRange = b
+                    .comment("花のビームの標的にするプレイヤーの、ボス(胴の中心)からの最小距離(ブロック)。",
+                            "近距離モード(誰かが siegeCloseRange 以内に居て実エンティティが存在する)のあいだは、この値に",
+                            "関係なく花のビームは撃たない。既定 0 = 近距離モードでない限り誰でも狙う。")
+                    .defineInRange("siegeBeamMinRange", 0, 0, 8192);
+
+            siegeBeamScatter = b
+                    .comment("花のビームの着弾点の、標的プレイヤーの位置からのばらつき(半径・ブロック)。",
+                            "0 で必ず足元に落ちる。既定 6。")
+                    .defineInRange("siegeBeamScatter", 6.0D, 0.0D, 64.0D);
+
+            siegeBeamRadius = b
+                    .comment("花のビームは花では細く、離れるほど太くなる円錐。この値は花から siegeBeamGrowDistance",
+                            "離れた地点での半径(ブロック)で、その先も同じ割合で太くなり続ける(上限なし)。",
+                            "着弾のダメージ半径 = 着弾点での光線の太さ(中心で最大ダメージ、縁で半分)。",
+                            "既定 50: 800 ブロック先で半径 50、1000 ブロック先で半径 65。")
+                    .defineInRange("siegeBeamRadius", 50.0D, 1.0D, 512.0D);
+
+            siegeBeamStartRadius = b
+                    .comment("花のビームの発射点(花)での半径(ブロック)。既定 3。")
+                    .defineInRange("siegeBeamStartRadius", 3.0D, 0.1D, 128.0D);
+
+            siegeBeamGrowDistance = b
+                    .comment("花のビームが siegeBeamRadius の太さに達するまでの距離(ブロック)。既定 800。")
+                    .defineInRange("siegeBeamGrowDistance", 800, 1, 8192);
+
+            siegeBeamOvershoot = b
+                    .comment("花のビームが狙った地点で止まらず、その先へ突き進む距離(ブロック)。描画・ダメージ判定とも。",
+                            "地面に刺さった先は地形に隠れる。既定 512。")
+                    .defineInRange("siegeBeamOvershoot", 512, 0, 4096);
+
+            siegeBeamDamage = b
+                    .comment("花のビームのダメージ(<毎 tick>、光線の中に居る生物すべて)。<b>防具は貫通しない</b>",
+                            "(2026-09-13 に siege_beam から bypasses_armor を外した)。無敵時間は無視して毎 tick 入る。既定 100。")
+                    .defineInRange("siegeBeamDamage", 100.0D, 0.0D, 100000.0D);
+
+            siegeBeamPower = b
+                    .comment("花のビームの着弾の爆発の強さ(TNT = 4.0)。演出とノックバック用で、ブロックは壊れない。既定 5。")
+                    .defineInRange("siegeBeamPower", 5.0D, 0.0D, 20.0D);
+
+            siegeBeamCraterRadius = b
+                    .comment("花のビームの着弾がえぐるクレーターの半径(ブロック)。既定 0 = 地形破壊を一切行わない。",
+                            "1 以上にすると爆弾と同じ規則(siegeBombCraterMaxResistance 未満の柔らかいブロックだけ)で削る。")
+                    .defineInRange("siegeBeamCraterRadius", 0, 0, 12);
+
+            siegeTentacleBeamIntervalTicks = b
+                    .comment("腹側の触手から近くのプレイヤーへ撃つ細いビームの間隔(tick)。実エンティティが居る",
+                            "(= プレイヤーが siegeCloseRange 以内に居る)あいだだけ撃つ。0 で撃たない。既定 70。")
+                    .defineInRange("siegeTentacleBeamIntervalTicks", 70, 0, 12000);
+
+            siegeTentacleBeamCount = b
+                    .comment("触手ビーム 1 斉射で撃つ本数。既定 8 — 別々の触手から、それぞれ<b>別々の相手</b>へ 1 本ずつ。",
+                            "狙える相手がそれより少なければ同じ相手に重なる。",
+                            "同時ではなく siegeTentacleBeamShotIntervalTicks おきに<b>1 本ずつ</b>走る。")
+                    .defineInRange("siegeTentacleBeamCount", 8, 1, 18);
+
+            siegeTentacleBeamChargeTicks = b
+                    .comment("触手ビームの溜めの長さ(tick)= プレイヤーの位置を掴んでから撃つまでのディレイ。",
+                            "判定線は掴んだ時点の位置に固定されるので、このあいだに走れば避けられる。既定 10 = 0.5 秒。")
+                    .defineInRange("siegeTentacleBeamChargeTicks", 10, 1, 400);
+
+            siegeTentacleBeamFireTicks = b
+                    .comment("触手ビーム<b>1 本ごと</b>の見えている長さ(tick)。ダメージは撃った瞬間に 1 回だけ入り、",
+                            "そのあとこの時間をかけて細く薄くなりながら消える。既定 12。")
+                    .defineInRange("siegeTentacleBeamFireTicks", 12, 1, 400);
+
+            siegeTentacleBeamShotIntervalTicks = b
+                    .comment("触手ビームの斉射で、<b>1 本ずつ撃つ間隔</b>(tick)。既定 3 —— 小ビームの乱射と同じく、",
+                            "同時にどんと出すのではなく次々に走らせる(ユーザー指示 2026-09-13)。",
+                            "8 本 × 3 tick = 1 斉射に 24 tick 掛かる。")
+                    .defineInRange("siegeTentacleBeamShotIntervalTicks", 3, 1, 100);
+
+            siegeTentacleBeamDamage = b
+                    .comment("触手ビームのダメージ。<b>防具は貫通しない</b>(2026-09-13 に貫通をやめた)。",
+                            "既定 38 = ハート 19 個 — 生身なら即死、防具があれば軽減される。")
+                    .defineInRange("siegeTentacleBeamDamage", 38.0D, 0.0D, 1000.0D);
+
+            siegeTentacleBeamRadius = b
+                    .comment("触手ビームの太さ。線からこの距離(ブロック)以内の生物に当たる。既定 3。")
+                    .defineInRange("siegeTentacleBeamRadius", 3.0D, 0.1D, 32.0D);
+
+            siegeTentacleBeamOvershoot = b
+                    .comment("触手ビームが狙点を<b>通り越して</b>伸びる長さ(ブロック)。頭の花のビームと同じ考え方で、",
+                            "標的の居た場所で止まらずそのまま突き進み、線上の生物を無差別に薙ぐ。既定 512。")
+                    .defineInRange("siegeTentacleBeamOvershoot", 512, 0, 4096);
+
+            siegeNeckFollowSpeed = b
+                    .comment("首が標的へ向くときの追従の速さ（1 tick あたりに詰める残差の割合）。既定 0.10。")
+                    .defineInRange("siegeNeckFollowSpeed", 0.10D, 0.001D, 1.0D);
+
+            siegeNeckReturnSpeed = b
+                    .comment("ビームが終わったあと首が正面へ戻る速さ（1 tick あたりに詰める残差の割合）。",
+                            "既定 0.012 → 時定数およそ 4 秒、振り切った首が正面へ戻るまで 20 秒ほど。")
+                    .defineInRange("siegeNeckReturnSpeed", 0.012D, 0.0005D, 1.0D);
+
+            b.comment("胞子爆弾の曲射 — 頭のビームを撃っていないあいだ、触手の先から胞子爆弾を",
+                    "プレイヤーのいる辺りへ山なりに投げ上げる。砲台の砲弾と同じく「発射位置・初速・発射時刻」だけの",
+                    "データで飛ぶので、弾道はプレイヤー側からもはっきり見える。狙いはわざと粗い。").push("mortar");
+
+            siegeMortarIntervalTicks = b
+                    .comment("胞子爆弾を曲射する間隔(tick)。頭のビームを撃っているあいだは撃たない。0 で撃たない。",
+                            "既定 200 = 10 秒ごとに 1 斉射。")
+                    .defineInRange("siegeMortarIntervalTicks", 200, 0, 12000);
+
+            siegeMortarCount = b
+                    .comment("1 斉射で撃つ胞子爆弾の数。別々の触手から撃つ。既定 3。")
+                    .defineInRange("siegeMortarCount", 3, 1, 32);
+
+            siegeMortarRange = b
+                    .comment("曲射で狙う相手を探す距離(ブロック)。既定 4096 = 実質どこでも。")
+                    .defineInRange("siegeMortarRange", 4096, 16, 16384);
+
+            siegeMortarScatter = b
+                    .comment("狙点のばらつき(ブロック)。プレイヤーを中心にこの半径の円のどこかを狙う(円内一様)。",
+                            "直撃をまれにするための主な仕掛け。既定 45 = 平均して 30 ブロックほど外す",
+                            "(ユーザー指定 2026-09-17 に 14 → 45。反撃 siegeRetaliationScatter と同じ広さにして、",
+                            "「プレイヤーの居場所ではなく、そのまわり一帯に降ってくる」挙動に揃えた)。")
+                    .defineInRange("siegeMortarScatter", 45.0D, 0.0D, 256.0D);
+
+            siegeMortarSpeed = b
+                    .comment("胞子爆弾の水平速度(ブロック/tick)。飛翔時間 = 水平距離 / この値なので、",
+                            "小さいほど長く飛んで高く上がる。既定 3.5 → 1000 ブロック先まで 14 秒。")
+                    .defineInRange("siegeMortarSpeed", 3.5D, 0.5D, 40.0D);
+
+            siegeMortarMinFlightTicks = b
+                    .comment("胞子爆弾の最短の飛翔時間(tick)。近くへ撃つときも山なりにするための下限。既定 70。")
+                    .defineInRange("siegeMortarMinFlightTicks", 70, 1, 1200);
+
+            siegeMortarGravity = b
+                    .comment("胞子爆弾にかかる重力(ブロック/tick²)。弾道の高さ = 重力 × 飛翔時間² / 8 なので、",
+                            "大きいほど山なり。既定 0.03 → 1000 ブロック先を狙うと 300 ブロックほど上を通る。")
+                    .defineInRange("siegeMortarGravity", 0.03D, 0.001D, 1.0D);
+
+            siegeMortarJitter = b
+                    .comment("初速に乗せる誤差(ブロック/tick)。飛翔時間ぶん増幅されるので遠いほど散る。",
+                            "既定 0.004 → 14 秒の弾着で 1 ブロックほど。")
+                    .defineInRange("siegeMortarJitter", 0.004D, 0.0D, 1.0D);
+
+            siegeMortarDirectDamage = b
+                    .comment("胞子爆弾が生物に直撃したときのダメージ(着弾の爆発 siegeBombPower とは別)。既定 18。")
+                    .defineInRange("siegeMortarDirectDamage", 18.0D, 0.0D, 10000.0D);
+
+            siegeMortarScale = b
+                    .comment("飛んでいる胞子爆弾の描画の大きさ。既定 6.0 = 落としてくる爆弾(siegeBombScale)と同じ。",
+                            "煙の尾の太さもこれに比例するので、下げすぎると 1000 ブロック先からの弾道が見えなくなる。")
+                    .defineInRange("siegeMortarScale", 6.0D, 0.1D, 32.0D);
+
+            b.pop();
+
+            b.comment("砲撃への反撃 — 砲台の砲弾が命中すると、ボスは撃ってきた射手の<b>まわり一帯</b>へ",
+                    "胞子爆弾を斉射 3 回連続で撃ち返す(居場所そのものは狙わない。siegeRetaliationScatter)。",
+                    "この反撃で撃った胞子爆弾<b>だけ</b>は、着弾地点にグループ4の Mob を湧かせる",
+                    "(8 割がアルボラ)。撃ち続ける砲台は増援に囲まれるので、「撃ったら守りも要る」という圧になる。").push("retaliation");
+
+            siegeRetaliationShots = b
+                    .comment("砲弾が命中したときに撃ち返す胞子爆弾の<b>斉射</b>の回数。0 で反撃しない。",
+                            "既定 3 = 斉射を 3 回連続。")
+                    .defineInRange("siegeRetaliationShots", 3, 0, 32);
+
+            siegeRetaliationBombs = b
+                    .comment("1 斉射で撃つ胞子爆弾の数(通常の曲射の siegeMortarCount にあたる)。既定 3 =",
+                            "普段の斉射と同じ本数。既定では 3 発 × 3 回 = 9 発が飛び、",
+                            "増援は着弾 1 発ごとに湧くので合わせて 27 体になる。多すぎるならここを下げる。")
+                    .defineInRange("siegeRetaliationBombs", 3, 1, 32);
+
+            siegeRetaliationGapTicks = b
+                    .comment("斉射と斉射の間隔(tick)。既定 6 = 0.3 秒おきに 3 斉射。")
+                    .defineInRange("siegeRetaliationGapTicks", 6, 1, 200);
+
+            siegeRetaliationScatter = b
+                    .comment("反撃の狙点のばらつき(ブロック)。撃ってきたプレイヤーを中心にこの半径の円のどこかへ",
+                            "1 発ずつ落ちる(円内一様)。既定 45 —— <b>プレイヤーの居る場所そのものは狙わない</b>",
+                            "(ユーザー指定 2026-09-17)。直撃で潰すのではなく、周り一帯に増援をばら撒くための値。",
+                            "普段の曲射の siegeMortarScatter(14)とは別に持っている。")
+                    .defineInRange("siegeRetaliationScatter", 45.0D, 0.0D, 256.0D);
+
+            siegeRetaliationSpawnCount = b
+                    .comment("反撃の胞子爆弾 1 発の着弾地点に湧くグループ4の Mob の数。0 で湧かない。既定 3。",
+                            "内訳は 8 割がアルボラで、残りをスポロフィル・フィロセンス・ヴェロフィル・",
+                            "過繁茂したスカトゥリウムで分ける(SporeBombReinforcements の重み表)。")
+                    .defineInRange("siegeRetaliationSpawnCount", 3, 0, 32);
+
+            siegeRetaliationCooldownTicks = b
+                    .comment("斉射 3 回を撃ち終えてから、次の反撃を受け付けるまでの時間(tick)。既定 800 = 40 秒。",
+                            "これが無いと砲弾 1 発ごとに反撃して、増援が無限に湧く。砲台のリロード",
+                            "(cannonReloadTicks 840 = 42 秒)とほぼ同じなので、1 発撃つごとに 1 回返ってくる。")
+                    .defineInRange("siegeRetaliationCooldownTicks", 800, 0, 24000);
+
+            b.pop();
+
+            b.comment("触手の小ビームの乱射 — 頭のビームを撃っていないあいだ、腹側の触手から細いビームを",
+                    "「プレイヤーがいると思われる方角」へ撃ち散らす。狙いは始めた時点の位置に固定され、",
+                    "1 発ごとに大きくばらつくので、当たるかどうかは運次第。展開した遮蔽盾の裏では防げる。").push("barrage");
+
+            siegeBarrageIntervalTicks = b
+                    .comment("遠距離の相手に対して乱射を始める間隔(tick)。0 で乱射しない。既定 40 = 2 秒ごと。",
+                            "<b>前の乱射が終わってから</b>数えるので、1 回 6 秒 + 2 秒の間 = ほぼ降りっぱなしになる。",
+                            "実際には 0.55〜1.45 倍に散らすので、22〜58 tick のあいだで揺れる。")
+                    .defineInRange("siegeBarrageIntervalTicks", 40, 0, 24000);
+
+            siegeBarrageCloseIntervalTicks = b
+                    .comment("<b>近距離モード</b>(ボスの下や近くにプレイヤーが居て実エンティティが湧いている状態)",
+                            "のときの乱射の間隔(tick)。既定 80 = 4 秒。遠距離の siegeBarrageIntervalTicks と違い、",
+                            "こちらは<b>散らさず指定どおりちょうど</b>の間隔で来る(近くに居るあいだの決め打ちの圧)。")
+                    .defineInRange("siegeBarrageCloseIntervalTicks", 80, 0, 24000);
+
+            siegeBarrageDurationTicks = b
+                    .comment("乱射 1 回の長さ(tick)。既定 120 = 6 秒。")
+                    .defineInRange("siegeBarrageDurationTicks", 120, 1, 2400);
+
+            siegeBarrageShotIntervalTicks = b
+                    .comment("乱射中、次の発射までの間隔(tick)。既定 1 → 6 秒間で 120 発。",
+                            "2026-09-13 に 3 → 1(撃っている時間はそのままに密度を上げた)。")
+                    .defineInRange("siegeBarrageShotIntervalTicks", 1, 1, 100);
+
+            siegeBarrageShotsPerStep = b
+                    .comment("乱射の 1 回の発射で<b>同時に</b>撃つ本数。既定 1。",
+                            "まだ薄いと感じたらここを上げる —— 2 にすれば密度が倍になる。",
+                            "<b>ただし 1 発ごとに地形の判定とエンティティ検索が走る</b>ので、上げるほどサーバーが重くなる",
+                            "(既定でも 6 秒間に 120 回走っている)。")
+                    .defineInRange("siegeBarrageShotsPerStep", 1, 1, 16);
+
+            siegeBarrageRange = b
+                    .comment("乱射の相手を探す距離(ブロック)。既定 4096 = 実質どこでも。")
+                    .defineInRange("siegeBarrageRange", 4096, 16, 16384);
+
+            siegeBarrageScatter = b
+                    .comment("乱射の狙いのばらつき(ブロック)。狙点を中心にこの半径の球のどこかへ撃つ",
+                            "(上下は半分)。既定 26 — 当てに来ているのではなく、その辺りを薙いでいる見た目。")
+                    .defineInRange("siegeBarrageScatter", 26.0D, 0.0D, 256.0D);
+
+            siegeBarrageDamage = b
+                    .comment("乱射の小ビーム 1 発のダメージ。<b>防具は貫通しない</b>(2026-09-13 に貫通をやめた)。",
+                            "既定 38 = ハート 19 個 — 触手ビームと同じ。当たれば生身は即死。")
+                    .defineInRange("siegeBarrageDamage", 38.0D, 0.0D, 1000.0D);
+
+            siegeBarrageRadius = b
+                    .comment("乱射の小ビームの太さ。線からこの距離(ブロック)以内の生物に当たる。既定 1.6。")
+                    .defineInRange("siegeBarrageRadius", 1.6D, 0.1D, 32.0D);
+
+            siegeBarrageOvershoot = b
+                    .comment("乱射の小ビームが狙点を<b>通り越して</b>伸びる長さ(ブロック)。頭の花のビームと同じ考え方で、",
+                            "狙った辺りで止まらずそのまま突き進む。既定 512。")
+                    .defineInRange("siegeBarrageOvershoot", 512, 0, 4096);
+
+            b.pop();
+
+            siegeTargetMobRadius = b
+                    .comment("<b>近距離の 2 つ</b>(触手の精密ビーム・小ビームの乱射)が「プレイヤー以外の生物」を",
+                            "標的に選ぶときの探索半径(ブロック)。プレイヤーの周りだけを探すのは、",
+                            "チャンクが読み込まれているのがそこだけだから(ボスの真下でもプレイヤーが",
+                            "居なければ、そもそも生物は居ない)。既定 48。",
+                            "<b>遠距離用の頭の花のビームと胞子爆弾の曲射はプレイヤーしか狙わない</b>のでこの値に関係しない。")
+                    .defineInRange("siegeTargetMobRadius", 48, 0, 256);
+
+            siegeMobTargetChance = b
+                    .comment("<b>小ビームの乱射</b>が、プレイヤーではなく<b>周りの Mob</b> を狙う確率。",
+                            "0 でプレイヤーしか狙わない、1 で Mob が居れば必ず Mob を狙う。既定 0.5。",
+                            "触手の精密ビームは 1 斉射で 8 本撃つので確率ではなく、",
+                            "<b>プレイヤーと Mob を全部混ぜて別々の相手へ振り分ける</b>(この値に関係しない)。")
+                    .defineInRange("siegeMobTargetChance", 0.5D, 0.0D, 1.0D);
+
+            siegeCryCooldownTicks = b
+                    .comment("ボスが被弾の悲鳴を上げる最短の間隔(tick)。連続で撃たれても鳴りっぱなしにしない。既定 50。",
+                            "悲鳴は 1 回で 2 秒ほど尾を引くので、これより短くすると重なって団子になる。",
+                            "悲鳴はパケットで全員へ配り、クライアント側で鳴らす — ボスは 1000 ブロック先の",
+                            "未ロードチャンクに居るので、サーバー側の playSound では誰にも届かないため。")
+                    .defineInRange("siegeCryCooldownTicks", 50, 0, 1200);
+
+            siegeCullBackFaces = b
+                    .comment("(クライアント描画)ボスのモデルの<b>裏面を描かない</b>。既定 true(軽量化、2026-09-13)。",
+                            "GeckoLib の既定は「両面描画」だが、このモデルの箱 325 個はすべて厚みのある直方体で、",
+                            "内側が見えることは無い。画面を覆うほど大きいボスでは、裏面をやめるだけで",
+                            "塗りつぶしの負荷がおよそ半分になる。",
+                            "モデルを厚み 0 の板を含むものに差し替えて、片側から消えて見えるようになったら false に戻すこと。")
+                    .define("siegeCullBackFaces", true);
+
+            siegeCryPitch = b
+                    .comment("ボスの悲鳴のピッチの倍率。既定 0.7。<b>下げるほど低く、そして長くなる</b> —",
+                            "Minecraft はピッチを再生速度で作るので、0.5 なら倍の長さになる。",
+                            "巨体の断末魔らしく引き伸ばしたいときはここを下げる(0.5 未満は再生が許されない)。")
+                    .defineInRange("siegeCryPitch", 0.7D, 0.5D, 2.0D);
+
+            siegeCryVolume = b
+                    .comment("ボスの悲鳴の音量の倍率。既定 2.0(1.0 が素の音量)。1 を超えると Minecraft では",
+                            "位置付きの音の減衰距離も一緒に伸びるので、遠くまで響くようになる。")
+                    .defineInRange("siegeCryVolume", 2.0D, 0.0D, 10.0D);
+
+            b.pop();
+
+            b.comment("OvergrownVegetation — 砲台(攻城戦ボスを撃つ大砲)の設定",
+                    "砲弾はエンティティではなく「発射位置・初速・発射時刻」だけのデータで、サーバーとクライアントが",
+                    "同じ放物線の式から毎 tick / 毎フレームの位置を計算する(座標同期なし、チャンク強制ロードなし)。",
+                    "ボスへの命中判定は当たり判定パーツ 28 個の箱との線分交差(実エンティティが居なくても式から再現)。",
+                    "空気抵抗なしの放物線なので射程 = 初速² / 重力(仰角 45 度・同じ高さ)。").push("cannon");
+
+            cannonMuzzleVelocity = b
+                    .comment("装薬が最大(cannonMaxCharge)のときの初速(ブロック/tick)。既定 12.0 →",
+                            "重力 0.025 なら同じ高さへの最大射程およそ 5700 ブロック。ボス(1025 先・高度差 +140)へは",
+                            "低い弾道で仰角 13 度ほど・飛翔 4.4 秒。装薬を減らすと初速は sqrt(装薬 / 最大) 倍(装薬 1 で半分)。")
+                    .defineInRange("cannonMuzzleVelocity", 12.0D, 0.5D, 40.0D);
+
+            cannonMaxCharge = b
+                    .comment("装薬(1 発に消費する火薬)の最大数。既定 4。")
+                    .defineInRange("cannonMaxCharge", 4, 1, 8);
+
+            cannonGravity = b
+                    .comment("砲弾に掛かる重力(ブロック/tick²)。小さいほど弾道が平らになり射程が伸びる。既定 0.025。")
+                    .defineInRange("cannonGravity", 0.025D, 0.0D, 1.0D);
+
+            cannonReloadTicks = b
+                    .comment("発射後、次に撃てるまでの装填時間(tick)。既定 840 = 42 秒。",
+                            "1 発が重いぶん撃てる回数が少ない、という設計なので cannonShellDamage と一緒に調整すること。")
+                    .defineInRange("cannonReloadTicks", 840, 0, 12000);
+
+            cannonShellDamage = b
+                    .comment("砲弾がボスに命中したときのダメージ。ボスの防御 siegeArmor(既定 80)が<しきい値>として",
+                            "差し引かれるので、それを超える値にすること。",
+                            "既定 1880 → 実効 1800 → 体力 18000 なら<b>ちょうど 10 発</b>で倒せる。",
+                            "必要発射数 = siegeHealth / (cannonShellDamage - siegeArmor)。")
+                    .defineInRange("cannonShellDamage", 1880.0D, 0.0D, 1.0E9D);
+
+            cannonShellEntityDamage = b
+                    .comment("砲弾がボス以外の生物(mob・プレイヤー)に直撃したときのダメージ。既定 40。")
+                    .defineInRange("cannonShellEntityDamage", 40.0D, 0.0D, 10000.0D);
+
+            cannonShellExplosionPower = b
+                    .comment("砲弾の着弾の爆発の強さ(TNT = 4.0)。エンティティへのダメージとノックバック・演出だけで、",
+                            "ブロックは壊れない(壊したい場合は cannonShellCraterRadius)。既定 2.5。")
+                    .defineInRange("cannonShellExplosionPower", 2.5D, 0.0D, 20.0D);
+
+            cannonShellCraterRadius = b
+                    .comment("砲弾の着弾でえぐるクレーターの半径(ブロック)。既定 0 = 地形破壊なし。",
+                            "1 以上で爆弾と同じ規則(siegeBombCraterMaxResistance 未満の柔らかいブロックだけ)で削る。")
+                    .defineInRange("cannonShellCraterRadius", 0, 0, 8);
+
+            cannonDispersion = b
+                    .comment("発射のたびに仰角・方位へ乗る誤差の標準偏差(度)。1000 ブロック先では 1 度 ≒ 17 ブロック。",
+                            "ボスの胴の太さはおよそ 25 ブロックなので、既定 0.25 なら自動照準でほぼ当たり、たまに外れる。")
+                    .defineInRange("cannonDispersion", 0.25D, 0.0D, 30.0D);
+
+            cannonAutoAim = b
+                    .comment("騎乗中の照準器に、ボスへの偏差射撃の解(狙うべき点)のマーカーを出すか。",
+                            "false にすると距離と解の数値だけになり、どこを狙うかは自分で判断することになる。既定 true。")
+                    .define("cannonAutoAim", true);
+
+            cannonAutoAimHighArc = b
+                    .comment("照準補助で高い弾道(山なり)を選ぶか。false = 低い弾道(飛翔時間が短く偏差が小さい)。既定 false。")
+                    .define("cannonAutoAimHighArc", false);
+
+            cannonShellLifetimeTicks = b
+                    .comment("砲弾が何にも当たらないときに消えるまでの tick。既定 1200 = 60 秒。")
+                    .defineInRange("cannonShellLifetimeTicks", 1200, 20, 72000);
+
+            cannonMinElevation = b
+                    .comment("仰角(砲身ボーン housin)の下限(度)。モデルの可動域に合わせて既定 0。")
+                    .defineInRange("cannonMinElevation", 0, -89, 89);
+
+            cannonMaxElevation = b
+                    .comment("仰角(砲身ボーン housin)の上限(度)。モデルの可動域に合わせて既定 40。",
+                            "初速 7.5・重力 0.04 なら 40 度で水平射程およそ 1385 ブロック。")
+                    .defineInRange("cannonMaxElevation", 40, -89, 89);
+
+            cannonShellScale = b
+                    .comment("(描画)砲弾のモデル倍率。1 で長さおよそ 1 ブロック。既定 1.0。")
+                    .defineInRange("cannonShellScale", 1.0D, 0.1D, 16.0D);
+
+            cannonModelScale = b
+                    .comment("砲台のモデル倍率。1.0 = Blockbench のまま(底板およそ 6x4 ブロック・砲身 10 ブロック)。",
+                            "砲口と座席の位置も同じ倍率で動くので、見た目と当たりがずれることはない。既定 1.0。")
+                    .defineInRange("cannonModelScale", 1.0D, 0.1D, 4.0D);
+
+            cannonScopeZoom = b
+                    .comment("照準器(騎乗中の一人称)の視野倍率。0.4 = 視野が 0.4 倍 = 2.5 倍に拡大。",
+                            "1.0 にすると拡大しない(照準環だけになる)。既定 0.4。")
+                    .defineInRange("cannonScopeZoom", 0.4D, 0.05D, 1.0D);
+
+            cannonTraverseSpeed = b
+                    .comment("砲台の旋回速度（度/tick）。騎乗者の視点へ即座に合わせるのではなく、この速さで追従する。",
+                            "既定 1.2 → 24 度/秒、真後ろを向くのに 7.5 秒。")
+                    .defineInRange("cannonTraverseSpeed", 1.2D, 0.05D, 90.0D);
+
+            cannonElevationSpeed = b
+                    .comment("砲身の俯仰速度（度/tick）。既定 0.6 → 12 度/秒、可動域 0〜40 度を 3.3 秒。")
+                    .defineInRange("cannonElevationSpeed", 0.6D, 0.05D, 90.0D);
+
+            cannonRangingTicks = b
+                    .comment("測距（照準器でボスを捉えてホイールクリック）にかかる時間（tick）。既定 200 = 10 秒。",
+                            "完了するまで射撃ガイド（狙うべき点・必要仰角）は出ない。")
+                    .defineInRange("cannonRangingTicks", 200, 0, 6000);
+
+            cannonRangingValidTicks = b
+                    .comment("測距の結果が有効な時間（tick）。既定 1200 = 60 秒。切れたら測り直し。")
+                    .defineInRange("cannonRangingValidTicks", 1200, 20, 72000);
+
+            cannonRangingConeDegrees = b
+                    .comment("測距中にボスを視野へ捉えておく必要のある角度（度）。外すと中断。既定 6。")
+                    .defineInRange("cannonRangingConeDegrees", 6.0D, 0.5D, 90.0D);
+
+            b.pop();
+
+            b.comment("OvergrownVegetation — 遮蔽盾(攻城戦ボスの花のビームを部分的に防ぐ、展開式の盾)の設定")
+                    .push("shield");
+
+            shieldDeployTicks = b
+                    .comment("遮蔽盾が展開しきるまでの時間（tick）。既定 40 = 2 秒。",
+                            "展開しきっているあいだだけビームを遮る。")
+                    .defineInRange("shieldDeployTicks", 40, 1, 1200);
+
+            shieldHandleStep = b
+                    .comment("ハンドル(台の左側の輪)を 1 回右クリックしたときに回る角度(度)。既定 1 = 1 度ずつ。",
+                            "スニークしながらだと逆回り。右クリック押しっぱなしで 4 tick ごとに繰り返される。たたんでいるときだけ回せる。")
+                    .defineInRange("shieldHandleStep", 1.0D, 0.5D, 90.0D);
+
+            shieldScale = b
+                    .comment("遮蔽盾のモデル倍率。1.0 で幅 3・高さ 5.5 ブロック。遮蔽面の大きさも一緒に変わる。")
+                    .defineInRange("shieldScale", 1.0D, 0.1D, 4.0D);
+
+            shieldSearchRadius = b
+                    .comment("ビームのダメージを受ける生物から、この距離までの盾を見る（ブロック）。既定 32。",
+                            "ビームはほぼ平行に降ってくるので、遠くの盾の影はそもそも届かない。")
+                    .defineInRange("shieldSearchRadius", 32.0D, 4.0D, 128.0D);
+
+            shieldBlocksBeam = b
+                    .comment("展開した遮蔽盾が花のビームのダメージを遮るか。既定 true。")
+                    .define("shieldBlocksBeam", true);
+
+            b.pop();
 
             b.comment("OvergrownVegetation — クライアント描画の設定(サーバーには影響しない)").push("client");
 

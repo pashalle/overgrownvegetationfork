@@ -255,8 +255,6 @@ public final class GunTurretTargeting {
         Vec3 trunnion = GunTurretGeometry.trunnion(pos, azimuthNow);
         double range = DesignData.defense().turretRange();
         double searchRange = Math.max(range, DesignData.defense().turretVelophyllRange());
-            return true;
-        }
         return anyInReach(level, VelophyllBomb.class, nearSearchBox(trunnion, range, searchRange), trunnion)
                 || anyInReach(level, VelophyllEntity.class, new AABB(trunnion, trunnion).inflate(searchRange), trunnion);
     }

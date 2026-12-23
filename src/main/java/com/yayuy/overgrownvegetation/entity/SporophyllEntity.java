@@ -192,7 +192,6 @@ public class SporophyllEntity extends Monster implements GeoEntity, ParasitizedM
         return InvaderNavigation.createPlain(this, level);
     }
 
-    @Override
     public int sporeCorruptionRadius() {
         return OvergrownVegetationConfig.COMMON.sporophyllCorruptionRadius.get();
     }

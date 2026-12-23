@@ -999,6 +999,7 @@ public final class OvergrownVegetationConfig {
         public final ModConfigSpec.IntValue invaderDespawnRange;
         public final ModConfigSpec.IntValue invaderCorruptionRadius;
         public final ModConfigSpec.DoubleValue shielderMortarMaxRange;
+        public final ModConfigSpec.IntValue sporeConcentrationRadiusChunks;
         public final ModConfigSpec.DoubleValue shielderMortarMinRange;
         public final ModConfigSpec.IntValue shielderMortarWindupTicks;
         public final ModConfigSpec.IntValue shielderMortarShots;
@@ -2503,6 +2504,10 @@ public final class OvergrownVegetationConfig {
             invaderDespawnRange = b.defineInRange("invaderDespawnRange", 128, 32, 512);
             invaderCorruptionRadius = b.defineInRange("invaderCorruptionRadius", 4, 0, 32);
             shielderMortarMaxRange = b.defineInRange("shielderMortarMaxRange", 40.0D, 4.0D, 128.0D);
+            sporeConcentrationRadiusChunks = b
+                    .comment("胞子濃度の割合成分を計算する正方領域の半径(チャンク)。既定 3 = 7x7=49 チャンク。",
+                            "未ロードのチャンクは分母・分子どちらからも除外される。")
+                    .defineInRange("sporeConcentrationRadiusChunks", 3, 1, 16);
             shielderMortarMinRange = b
                     .comment("スカトゥリウムが迫撃砲を撃ち始める最短距離(ブロック)。これより近ければ殴るか突進する。")
                     .defineInRange("shielderMortarMinRange", 8.0D, 1.0D, 64.0D);

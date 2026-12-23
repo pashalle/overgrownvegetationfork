@@ -581,7 +581,7 @@ public class OvergrownShielderEntity extends Monster
         // 旧ワールドの後始末(2026-09-24)。アルボラの巣の衛兵(NestHome 付き)は永続にしていたので、
         // 巣を消したあとも二度と消えない。永続を戻すだけで、NestHome は次の保存で消える。
         if (tag.contains("NestHome")) {
-            com.yayuy.overgrownvegetation.raid.EventMobs.restorePersistence(this, false);
+            com.yayuy.overgrownvegetation.hypergrowth.HypergrowthEventMobs.restorePersistence(this, false);
         }
         // 旧い群れ(2026-09-25 まで)の NBT の PackId を群れ ID として引き継ぐ(attachment は先に読まれている)。
         // PackId・PackComplete のキーは次の保存で消える。

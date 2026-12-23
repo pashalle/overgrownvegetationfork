@@ -14,7 +14,7 @@ import java.util.EnumSet;
 
 /**
  * 「過繁茂したスカトゥリウム」の<b>迫撃砲</b>(ユーザー要望 2026-09-15)。
- * 背中の胞子ポッドから、ヴェロフィルと同じ胞子爆弾({@link VelophyllBombEntity})を
+ * 背中の胞子ポッドから、ヴェロフィルと同じ胞子爆弾({@link VelophyllBomb})を
  * <b>山なりに撃ち上げる</b>。
  *
  * <p>突進({@link ShielderChargeGoal})と<b>同じ役割の枠</b>——「引き離された相手への遠距離の手」——
@@ -49,7 +49,7 @@ import java.util.EnumSet;
  * 1 発目が沈み込む前（アニメの 0 秒目）に出ていた。
  *
  * <h2>初速の求め方</h2>
- * 弾の落ち方(重力 {@link VelophyllBombEntity#GRAVITY}・空気抵抗 {@link VelophyllBombEntity#DRAG})は
+ * 弾の落ち方(重力 {@link VelophyllBomb#GRAVITY}・空気抵抗 {@link VelophyllBomb#DRAG})は
  * 毎 tick の掛け算なので、閉じた式で逆算すると抵抗のぶんだけ必ずずれる。そこで
  * <b>打ち上げ角を {@value #LAUNCH_PITCH} 度に固定し、初速を二分探索する</b> ——
  * 候補の初速で弾道を実際に 1 tick ずつ回し、相手の水平距離に達した時点の高さを見て、
@@ -250,8 +250,9 @@ public class ShielderMortarGoal extends Goal {
             shot = first;
         }
         // 迫撃砲の弾の印: 機関砲台を止める確率がヴェロフィルの爆弾と違う(15%、2026-09-25)。
-        this.mob.level().addFreshEntity(
-                new VelophyllBombEntity(this.mob.level(), origin, shot.velocity(), this.mob).asMortarShell());
+        VelophyllBomb shell = new VelophyllBomb(this.mob.level(), this.mob, origin).asMortarShell();
+        shell.setDeltaMovement(shot.velocity());
+        this.mob.level().addFreshEntity(shell);
         this.mob.level().playSound(null, origin.x, origin.y, origin.z, SoundEvents.SHULKER_SHOOT,
                 SoundSource.HOSTILE, 1.4F, 0.5F);
     }
@@ -334,7 +335,7 @@ public class ShielderMortarGoal extends Goal {
     }
 
     /**
-     * 初速 {@code (vx, vy, vz)} の弾を、{@link VelophyllBombEntity} とまったく同じ式で回す。
+     * 初速 {@code (vx, vy, vz)} の弾を、{@link VelophyllBomb} とまったく同じ式で回す。
      * 水平距離 {@code horizontal} に達した時点で打ち切る。達しなければ {@code null}。
      */
     @Nullable
@@ -343,9 +344,9 @@ public class ShielderMortarGoal extends Goal {
         double y = 0.0D;
         double z = 0.0D;
         for (int tick = 1; tick <= MAX_FLIGHT_TICKS; tick++) {
-            vy = (vy - VelophyllBombEntity.GRAVITY) * VelophyllBombEntity.DRAG;
-            vx *= VelophyllBombEntity.DRAG;
-            vz *= VelophyllBombEntity.DRAG;
+            vy = (vy - VelophyllBomb.GRAVITY) * VelophyllBomb.DRAG;
+            vx *= VelophyllBomb.DRAG;
+            vz *= VelophyllBomb.DRAG;
             x += vx;
             y += vy;
             z += vz;

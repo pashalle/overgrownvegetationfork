@@ -86,7 +86,12 @@ public final class SporeSpreadSession {
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, box)) {
             if (entity == mob || entity instanceof ParasitizedMob || entity instanceof Player
                     || MobGroup.of(entity.getType()) != null || !entity.isAlive()) continue;
-            SporeInfectionEffects.plantAttack(entity, 0);
+            if (entity instanceof Player player) {
+                SporeInfectionEffects.plantAttack(player);
+            } else {
+                entity.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                        com.yayuy.overgrownvegetation.registry.ModMobEffects.CLINGING_SPORES, 100, 0));
+            }
         }
     }
 }

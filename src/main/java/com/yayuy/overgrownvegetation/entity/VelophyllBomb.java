@@ -28,6 +28,21 @@ import net.minecraft.world.phys.Vec3;
  */
 public class VelophyllBomb extends ThrowableItemProjectile {
 
+    /** Ballistic constants shared with the restored legacy Shielder mortar solver. */
+    public static final double GRAVITY = 0.05D;
+    public static final double DRAG = 0.995D;
+    private boolean mortarShell;
+
+    public VelophyllBomb asMortarShell() {
+        this.mortarShell = true;
+        return this;
+    }
+
+    public boolean isMortarShell() {
+        return this.mortarShell;
+    }
+
+
     /** 雲の半径(ブロック)・漂う長さ(tick)・中にいる間の暴露量(%秒 / 秒)【仮・Claude 11-15】(球果 2.0・60 より大きい空からの爆弾)。 */
     public static final float CLOUD_RADIUS = 3.0F;
     public static final int CLOUD_TICKS = 80;

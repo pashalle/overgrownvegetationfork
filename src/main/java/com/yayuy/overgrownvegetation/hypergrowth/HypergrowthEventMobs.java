@@ -221,7 +221,12 @@ public final class HypergrowthEventMobs {
                     && !HypergrowthSmallRaidHunt.expired(mob, level.getGameTime());
             // These event kinds retain their persisted identity across versions. The optional
             // TD and Titanica packages are not part of the active fork revision.
-            case SIEGE, TD -> false;
+            case SIEGE -> {
+                com.yayuy.overgrownvegetation.siege.SiegeData siege =
+                        com.yayuy.overgrownvegetation.siege.SiegeData.get(level);
+                yield siege.isActive() && Long.toString(siege.startGameTime()).equals(id);
+            }
+            case TD -> false;
         };
     }
 

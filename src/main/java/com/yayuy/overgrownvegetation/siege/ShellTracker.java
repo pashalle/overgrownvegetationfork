@@ -309,8 +309,11 @@ public final class ShellTracker extends SavedData {
             double angle = baseAngle + (Math.PI * 2.0D * i) / count + (level.random.nextDouble() - 0.5D) * 0.4D;
             double speed = 0.30D + level.random.nextDouble() * 0.15D;
             Vec3 velocity = new Vec3(Math.cos(angle) * speed, 0.12D, Math.sin(angle) * speed);
-            level.addFreshEntity(new com.yayuy.overgrownvegetation.entity.VelophyllBombEntity(
-                    level, at, velocity, null, size));
+            com.yayuy.overgrownvegetation.entity.VelophyllBomb bomb =
+                    new com.yayuy.overgrownvegetation.entity.VelophyllBomb(level, null, at);
+            bomb.setDeltaMovement(velocity);
+            bomb.asMortarShell();
+            level.addFreshEntity(bomb);
         }
     }
 

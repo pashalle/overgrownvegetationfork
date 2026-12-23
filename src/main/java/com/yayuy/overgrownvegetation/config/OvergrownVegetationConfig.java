@@ -1137,6 +1137,8 @@ public final class OvergrownVegetationConfig {
         public final ModConfigSpec.IntValue cannonRangingTicks;
         public final ModConfigSpec.IntValue cannonRangingValidTicks;
         public final ModConfigSpec.DoubleValue cannonRangingConeDegrees;
+        public final ModConfigSpec.IntValue raidWaveMaxNearby;
+        public final ModConfigSpec.DoubleValue shieldScale;
         public final ModConfigSpec.IntValue shieldDeployTicks;
         public final ModConfigSpec.DoubleValue shieldHandleStep;
         public final ModConfigSpec.DoubleValue shieldSearchRadius;
@@ -3651,6 +3653,12 @@ public final class OvergrownVegetationConfig {
                     .comment("測距中にボスを視野へ捉えておく必要のある角度（度）。外すと中断。既定 6。")
                     .defineInRange("cannonRangingConeDegrees", 6.0D, 0.5D, 90.0D);
 
+            b.pop();
+
+            b.comment("Legacy Siege reinforcement limit.").push("siege_limits");
+            raidWaveMaxNearby = b
+                    .comment("Maximum Siege reinforcements active in the nearby area.")
+                    .defineInRange("raidWaveMaxNearby", 100, 0, 1000);
             b.pop();
 
             b.comment("OvergrownVegetation — 遮蔽盾(攻城戦ボスの花のビームを部分的に防ぐ、展開式の盾)の設定")

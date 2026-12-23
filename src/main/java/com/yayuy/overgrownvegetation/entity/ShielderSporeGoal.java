@@ -1,8 +1,8 @@
 package com.yayuy.overgrownvegetation.entity;
 
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMember;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.goal.HypergrowthHypergrowthSwarmSpreadGoal;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.goal.HypergrowthSwarmSpreadGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;

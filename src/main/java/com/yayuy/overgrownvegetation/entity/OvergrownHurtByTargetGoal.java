@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.entity;
 
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmManager;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMember;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmManager;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 

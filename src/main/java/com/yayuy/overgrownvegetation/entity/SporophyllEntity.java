@@ -371,7 +371,7 @@ public class SporophyllEntity extends Monster implements GeoEntity, ParasitizedM
      *     ({@link HypergrowthSwarmManager#join})。殴った相手へは、殴られた一員と同じ規則で反撃させる({@link HypergrowthSwarmManager#onMemberHurt} に
      *     同じダメージの出どころを渡す: 役割の距離にいれば 100 tick その一員が反撃、群れの標的を替えるかは優先順で)。</li>
      *     <li>そうでなければ(群れに居ない・満員・組み直した直後)、呼んだ数で<b>新しい群れ</b>(出どころ SUMMON)を作り、
-     *     殴った相手を群れの標的に指定する({@link HypergrowthSwarmSpawner#spawn} → {@code Swarm#commandTarget}。プレイヤーなら
+     *     殴った相手を群れの標的に指定する({@link HypergrowthSwarmSpawner#spawn} → {@code HypergrowthSwarm#commandTarget}。プレイヤーなら
      *     小規模レイドの狙いと同じ扱いで、見失い・死亡・観戦・クリエイティブで諦める)。</li>
      * </ul>
      *
@@ -380,7 +380,7 @@ public class SporophyllEntity extends Monster implements GeoEntity, ParasitizedM
     private int summonGroup(ServerLevel level, int count, DamageSource source) {
         LivingEntity threat = this.getLastHurtByMob();
         boolean validThreat = threat != null && threat.isAlive() && Predation.isInvaderTarget(this, threat);
-        Swarm swarm = HypergrowthSwarmManager.get(this);
+        HypergrowthSwarm swarm = HypergrowthSwarmManager.get(this);
         if (swarm != null && swarm.kind() == HypergrowthSwarm.Kind.GROUND && HypergrowthSwarmManager.hasRoom(swarm, count)) {
             int placed = 0;
             for (int i = 0; i < count; i++) {

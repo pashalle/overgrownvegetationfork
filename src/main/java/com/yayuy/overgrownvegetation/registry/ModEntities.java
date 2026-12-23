@@ -9,6 +9,8 @@ import com.yayuy.overgrownvegetation.entity.PhyllosensEntity;
 import com.yayuy.overgrownvegetation.entity.VelophyllEntity;
 import com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity;
 import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
+import com.yayuy.overgrownvegetation.entity.OvergrownShielderEntity;
+import com.yayuy.overgrownvegetation.entity.SporophyllEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -137,6 +139,25 @@ public final class ModEntities {
      * Legacy Hypergrowth nexus. Keep the historical registry ID so existing world entities deserialize
      * as the original raid objective rather than being silently converted to the newer front beacon.
      */
+    /** Legacy raid frontliner restored from the pre-removal source snapshot. */
+    public static final DeferredHolder<EntityType<?>, EntityType<OvergrownShielderEntity>> OVERGROWN_SHIELDER =
+            ENTITY_TYPES.register("overgrown_shielder", () -> EntityType.Builder
+                    .of(OvergrownShielderEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("overgrown_shielder", 2.5F), MobStats.height("overgrown_shielder", 2.0F))
+                    .spawnDimensionsScale(MobStats.spawnScale("overgrown_shielder"))
+                    .clientTrackingRange(12)
+                    .updateInterval(3)
+                    .build("overgrown_shielder"));
+
+    /** Legacy support unit restored from the pre-removal source snapshot. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SporophyllEntity>> SPOROPHYLL =
+            ENTITY_TYPES.register("sporophyll", () -> EntityType.Builder
+                    .of(SporophyllEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("sporophyll", 2.0F), MobStats.height("sporophyll", 3.6F))
+                    .spawnDimensionsScale(MobStats.spawnScale("sporophyll"))
+                    .clientTrackingRange(16)
+                    .build("sporophyll"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<HypergrowthNexusEntity>> HYPERGROWTH_NEXUS =
             ENTITY_TYPES.register("overgrown_nexus", () -> EntityType.Builder
                     .of(HypergrowthNexusEntity::new, MobCategory.MONSTER)

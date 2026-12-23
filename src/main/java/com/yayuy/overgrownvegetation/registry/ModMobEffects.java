@@ -1,5 +1,8 @@
 package com.yayuy.overgrownvegetation.registry;
 
+import com.yayuy.overgrownvegetation.effect.SporophyllSporesEffect;
+import com.yayuy.overgrownvegetation.effect.ClingingSporesEffect;
+
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
@@ -48,4 +51,11 @@ public final class ModMobEffects {
 
     private ModMobEffects() {
     }
+    public static final DeferredHolder<MobEffect, SporophyllSporesEffect> SPOROPHYLL_SPORES =
+            MOB_EFFECTS.register("sporophyll_spores",
+                    () -> new SporophyllSporesEffect(MobEffectCategory.BENEFICIAL, 0xD8C24A));
+
+    public static final DeferredHolder<MobEffect, ClingingSporesEffect> CLINGING_SPORES =
+            MOB_EFFECTS.register("clinging_spores",
+                    () -> new ClingingSporesEffect(MobEffectCategory.HARMFUL, 0x8A7A3C));
 }

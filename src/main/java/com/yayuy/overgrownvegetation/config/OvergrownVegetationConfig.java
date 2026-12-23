@@ -999,6 +999,29 @@ public final class OvergrownVegetationConfig {
         public final ModConfigSpec.IntValue invaderDespawnRange;
         public final ModConfigSpec.IntValue invaderCorruptionRadius;
         public final ModConfigSpec.DoubleValue shielderMortarMaxRange;
+        public final ModConfigSpec.DoubleValue shielderMortarMinRange;
+        public final ModConfigSpec.IntValue shielderMortarWindupTicks;
+        public final ModConfigSpec.IntValue shielderMortarShots;
+        public final ModConfigSpec.IntValue shielderMortarShotIntervalTicks;
+        public final ModConfigSpec.IntValue shielderMortarCooldownTicks;
+        public final ModConfigSpec.DoubleValue shielderMortarScatter;
+        public final ModConfigSpec.IntValue shielderCorruptionRadius;
+        public final ModConfigSpec.IntValue invaderSporeCorruptionIntervalTicks;
+        public final ModConfigSpec.IntValue invaderSporeIntervalTicks;
+        public final ModConfigSpec.DoubleValue invaderSporeInfectRadius;
+        public final ModConfigSpec.DoubleValue sporophyllAuraRange;
+        public final ModConfigSpec.IntValue sporophyllAuraIntervalTicks;
+        public final ModConfigSpec.IntValue sporophyllGearContaminationIntervalTicks;
+        public final ModConfigSpec.DoubleValue sporophyllGearContaminationPercent;
+        public final ModConfigSpec.DoubleValue sporophyllConcentrationBoostPercent;
+        public final ModConfigSpec.BooleanValue sporophyllPurifierClearsAura;
+        public final ModConfigSpec.IntValue sporophyllPurifierCheckIntervalTicks;
+        public final ModConfigSpec.IntValue sporophyllCorruptionRadius;
+        public final ModConfigSpec.IntValue sporophyllCorruptionIntervalTicks;
+        public final ModConfigSpec.DoubleValue sporophyllSummonDamage;
+        public final ModConfigSpec.IntValue sporophyllSummonCount;
+        public final ModConfigSpec.IntValue sporophyllSummonNearbyCap;
+        public final ModConfigSpec.DoubleValue plantArmorSporophyllGrowthMultiplier;
         public final ModConfigSpec.IntValue hypergrowthPeriodicMinTicks;
         public final ModConfigSpec.IntValue hypergrowthPeriodicMaxTicks;
         public final ModConfigSpec.IntValue hypergrowthRetryTicks;
@@ -2480,6 +2503,106 @@ public final class OvergrownVegetationConfig {
             invaderDespawnRange = b.defineInRange("invaderDespawnRange", 128, 32, 512);
             invaderCorruptionRadius = b.defineInRange("invaderCorruptionRadius", 4, 0, 32);
             shielderMortarMaxRange = b.defineInRange("shielderMortarMaxRange", 40.0D, 4.0D, 128.0D);
+            shielderMortarMinRange = b
+                    .comment("スカトゥリウムが迫撃砲を撃ち始める最短距離(ブロック)。これより近ければ殴るか突進する。")
+                    .defineInRange("shielderMortarMinRange", 8.0D, 1.0D, 64.0D);
+            shielderMortarWindupTicks = b
+                    .comment("最初の 1 発までの待ち(tick)。既定 3。",
+                            "これは「構え」ではなく、mortar アニメーションの沈み込みが底を打つ 0.125 秒(=2.5 tick)に",
+                            "1 発目を合わせるための値。大きくすると、弾が出ないのに反動だけ起きる空撃ちが見える。",
+                            "アニメの 0 秒目から数える。アニメが始まるまでの補間(3 tick)はコードで足す。")
+                    .defineInRange("shielderMortarWindupTicks", 3, 0, 200);
+            shielderMortarShots = b
+                    .comment("1 回の斉射で撃つ胞子爆弾の数。弾はヴェロフィルのものと同じ。")
+                    .defineInRange("shielderMortarShots", 3, 1, 16);
+            shielderMortarShotIntervalTicks = b
+                    .comment("斉射の 1 発ごとの間隔(tick)。既定 20 = 1 秒。",
+                            "mortar アニメーションの長さ(1.0 秒)と揃えてある。ずらすと反動と発射がだんだん食い違う。")
+                    .defineInRange("shielderMortarShotIntervalTicks", 20, 1, 100);
+            shielderMortarCooldownTicks = b
+                    .comment("撃ち切ってから次の斉射までの間隔(tick)。既定 750 = 37.5 秒。",
+                            "ユーザー指定(2026-09-25): それまでの 300(15 秒)の 2.5 倍。機関砲台を狙う斉射も同じ間隔。")
+                    .defineInRange("shielderMortarCooldownTicks", 750, 20, 6000);
+            shielderMortarScatter = b
+                    .comment("着弾点の散らばり(ブロック、±)。0 にすると狙いが正確になりすぎて避けようがなくなる。")
+                    .defineInRange("shielderMortarScatter", 1.5D, 0.0D, 16.0D);
+            shielderCorruptionRadius = b
+                    .comment("スカトゥリウムが座って汚染を広げるときの水平半径(ブロック)。",
+                            "体が大きいぶんアルボラの invaderCorruptionRadius より広く取ってある。")
+                    .defineInRange("shielderCorruptionRadius", 7, 0, 64);
+            invaderSporeCorruptionIntervalTicks = b
+                    .comment("うずくまっている間、何 tick に1マス汚染するか(既定 5 = 1秒に4マス)。",
+                            "うずくまりは時間では終わらず、範囲を汚し尽くすか襲う相手を見つけるまで続く。")
+                    .defineInRange("invaderSporeCorruptionIntervalTicks", 5, 1, 200);
+            invaderSporeIntervalTicks = b
+                    .comment("グループ4 が次にうずくまれるようになるまでの間隔(tick)。実際は ±25% ばらつく。",
+                            "既定 1200 = 1 分に 1 回。")
+                    .defineInRange("invaderSporeIntervalTicks", 1200, 20, 72000);
+            invaderSporeInfectRadius = b
+                    .comment("うずくまっている間に「胞子感染1」を付ける半径(ブロック)。",
+                            "プレイヤーとグループ1〜10 の Mob は対象外。")
+                    .defineInRange("invaderSporeInfectRadius", 5.0D, 0.0D, 32.0D);
+            sporophyllAuraRange = b
+                    .comment("スポロフィルの傘の胞子が届く半径(ブロック)。既定 64。",
+                            "バフ・デバフ・胞子濃度の上昇・胞子感染の進行、すべてこの半径で効く。",
+                            "ユーザー指定(2026-09-26): 32 から倍に。代わりにバフの耐性をやめ、再生を II → I にした(effects.json)。")
+                    .defineInRange("sporophyllAuraRange", 64.0D, 1.0D, 256.0D);
+            sporophyllAuraIntervalTicks = b
+                    .comment("効果を配り直す間隔(tick)。既定 20 = 1 秒。",
+                            "持続(effects.json の sporophyllSpores / clingingSpores の durationTicks)より十分短くしておくこと。",
+                            "短くするほど範囲の出入りへの反応が良くなるが、そのぶん重くなる。")
+                    .defineInRange("sporophyllAuraIntervalTicks", 20, 1, 200);
+            sporophyllGearContaminationIntervalTicks = b
+                    .comment("範囲内の敵の装備に胞子汚染を進める間隔(tick)。既定 100 = 5 秒。")
+                    .defineInRange("sporophyllGearContaminationIntervalTicks", 100, 20, 12000);
+            sporophyllGearContaminationPercent = b
+                    .comment("1 回あたりに進める装備の胞子汚染(%)。既定 1.0。",
+                            "対象は防具・道具・武器(#overgrown_vegetation:spore_contaminable の規則どおり)。")
+                    .defineInRange("sporophyllGearContaminationPercent", 1.0D, 0.0D, 100.0D);
+            sporophyllConcentrationBoostPercent = b
+                    .comment("周囲の胞子濃度に上乗せする値(%)。既定 60。",
+                            "中心で最大、半径の縁で 0 まで直線的に落ちる。複数体いれば合算される。",
+                            "胞子濃度は 200 tick キャッシュされるので、反映は少し遅れる。")
+                    .defineInRange("sporophyllConcentrationBoostPercent", 60.0D, 0.0D, 100.0D);
+            sporophyllPurifierClearsAura = b
+                    .comment("稼働中の胞子除去装置の効果範囲内で、スポロフィルの効果が消えるか。既定 true。",
+                            "true だと、範囲に入った時点で",
+                            "  味方のバフ  : 配っているバニラの効果(既定は再生・攻撃力上昇)と「スポロフィルの胞子」",
+                            "  敵のデバフ  : 「纏わりついた胞子」(移動速度低下と攻撃力低下を含む)",
+                            "がどちらも剥がれ、範囲内にいるあいだは配り直されない(出れば再び掛かる)。",
+                            "消えるのは胞子由来のぶんだけで、鈍化のポーションなど他所から掛かった効果は残る。",
+                            "装備の胞子汚染も範囲内では進まない(既に付いている汚染は消えない)。",
+                            "強さ(中心からの距離)は見ないので、縁でも中心でも等しく消える。")
+                    .define("sporophyllPurifierClearsAura", true);
+            sporophyllPurifierCheckIntervalTicks = b
+                    .comment("スポロフィルの効果持ちが除去装置の圏内に入っていないか見直す間隔(tick)。既定 20 = 1 秒。",
+                            "見るのはスポロフィルのバフ/デバフが付いている個体だけなので、ふだんは走らない。",
+                            "傘の下に居る個体は sporophyllAuraIntervalTicks ごとに別途判定されるので、",
+                            "ここが効くのは「バフを持ったまま傘を離れて装置に入った」場合。")
+                    .defineInRange("sporophyllPurifierCheckIntervalTicks", 20, 1, 200);
+            sporophyllCorruptionRadius = b
+                    .comment("スポロフィルが常時汚染し続ける水平半径(ブロック)。0 で汚染しない。",
+                            "ほかのグループ4 はうずくまっている間だけ汚すが、この Mob は立っていても歩いていても撒き続ける。",
+                            "中心は歩いて半径の半分だけ離れるか、届く範囲を汚し尽くすと張り直される。")
+                    .defineInRange("sporophyllCorruptionRadius", 8, 0, 64);
+            sporophyllCorruptionIntervalTicks = b
+                    .comment("常時汚染で、何 tick に1マス汚すか(既定 5 = 1秒に4マス)。")
+                    .defineInRange("sporophyllCorruptionIntervalTicks", 5, 1, 200);
+            sporophyllSummonDamage = b
+                    .comment("スポロフィルがこれだけダメージを受けるごとにアルボラを呼ぶ。0 で呼ばない。",
+                            "数えるのは実際に減った体力(防具・吸収などを通したあとの値)。",
+                            "傘のバフは撒いている本人には掛からない(耐性も 2026-09-26 に配るのをやめた)。")
+                    .defineInRange("sporophyllSummonDamage", 15.0D, 0.0D, 1000.0D);
+            sporophyllSummonCount = b
+                    .comment("1回に呼ぶアルボラの数。")
+                    .defineInRange("sporophyllSummonCount", 4, 0, 32);
+            sporophyllSummonNearbyCap = b
+                    .comment("周囲16ブロックにグループ所属の Mob がこの数以上いるときは呼ばない。0 で無制限。",
+                            "長い戦いで無制限に増え続けるのを防ぐための歯止め。")
+                    .defineInRange("sporophyllSummonNearbyCap", 32, 0, 256);
+            plantArmorSporophyllGrowthMultiplier = b
+                    .comment("寄生植物装備の成長速度の倍率(「スポロフィルの胞子」バフが付いている間)。既定 1.5。")
+                    .defineInRange("plantArmorSporophyllGrowthMultiplier", 1.5, 0.0, 10.0);
             hypergrowthPeriodicMinTicks = b.defineInRange("periodicMinTicks", 72000, 0, Integer.MAX_VALUE);
             hypergrowthPeriodicMaxTicks = b.defineInRange("periodicMaxTicks", 120000, 0, Integer.MAX_VALUE);
             hypergrowthRetryTicks = b.defineInRange("retryTicks", 6000, 20, Integer.MAX_VALUE);

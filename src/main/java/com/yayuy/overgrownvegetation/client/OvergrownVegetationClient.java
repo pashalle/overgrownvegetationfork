@@ -148,6 +148,8 @@ public final class OvergrownVegetationClient {
         event.registerEntityRenderer(ModEntities.ARBORA.get(), ArboraRenderer::new);
         event.registerEntityRenderer(ModEntities.PHYLLOSENS.get(), PhyllosensRenderer::new);
         event.registerEntityRenderer(ModEntities.VELOPHYLL.get(), VelophyllRenderer::new);
+        event.registerEntityRenderer(ModEntities.OVERGROWN_SHIELDER.get(), OvergrownShielderRenderer::new);
+        event.registerEntityRenderer(ModEntities.SPOROPHYLL.get(), SporophyllRenderer::new);
         event.registerEntityRenderer(ModEntities.FRONT_RAID_BEACON.get(), OvergrownNexusRenderer::new);
         event.registerEntityRenderer(ModEntities.HYPERGROWTH_NEXUS.get(), com.yayuy.overgrownvegetation.client.HypergrowthNexusRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OVERGROWN_LIANA.get(), context -> new CorruptedLianaRenderer());

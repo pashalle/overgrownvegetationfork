@@ -17,7 +17,7 @@ import net.minecraft.core.Direction;
  *     2026-10-29 ユーザー決定)。色付けなし・頂点の色は白(草の側面の色が移らない)</li>
  *     <li>絵の番号と回転は座標と面のハッシュ({@link CoverLook})。いつも同じ</li>
  *     <li>奥行き: 元の面が固い層・cutout_mipped なら同じ頂点に重ねる(後から描くので「以下」の比べで勝つ。浮かせると 40 ブロックほどで
- *     奥行きの精度が足りず元の面と競る)。cutout・半透明の層(覆いより後に描かれる)のときだけ {@code cover.json} の {@code push} 外へ出す</li>
+ *     奥行きの精度が足りず元の面と競る)。全ての層で {@code cover.json} の {@code push} 外へ出す(固い層は半分)</li>
  * </ul>
  */
 public final class CoverQuads {
@@ -93,7 +93,7 @@ public final class CoverQuads {
             return null;
         }
         Direction d = q.getDirection();
-        float push = drawnBeforeCover(layer) ? 0 : (float) design.push() * 0.5F;
+        float push = (float) design.push() * 0.5F;
         int[] v = q.getVertices().clone();
         int stride = v.length / 4;
         for (int i = 0; i < 4; i++) {
@@ -191,7 +191,7 @@ public final class CoverQuads {
                     : groundTop && gt != null && index < gt.length ? gt[index] : sprites.top()[index];
         }
         int rot = CoverLook.rotation(picked);
-        float push = flush ? 0 : (float) design.push();
+        float push = flush ? (float) design.push() * 0.5F : (float) design.push();
         int stride = v.length / 4;
         for (int i = 0; i < 4; i++) {
             int o = i * stride;

@@ -22,7 +22,7 @@ public final class ModParticles {
      * {@link com.yayuy.overgrownvegetation.client.SporeJetParticle}・出す側は {@link com.yayuy.overgrownvegetation.client.SporeJets})。
      */
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FINE_SPORE =
-            PARTICLES.register("fine_spore", () -> new SimpleParticleType(false));
+            PARTICLE_TYPES.register("fine_spore", () -> new SimpleParticleType(false));
 
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FINE_SPORE =
             PARTICLES.register("fine_spore", () -> new SimpleParticleType(false));

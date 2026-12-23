@@ -64,10 +64,7 @@ public final class GearContamination {
      * {@link ModTags#SPORE_CONTAMINATION_IMMUNE} で除外できる。
      */
     public static boolean isContaminable(ItemStack stack) {
-        if (stack.getItem() instanceof com.yayuy.overgrownvegetation.item.PlantArmorItem) {
-            return false; // 寄生植物装備そのものは胞子汚染しない(仕様 2026-09-18)。
-        }
-        if (stack.isEmpty() || stack.is(ModTags.SPORE_CONTAMINATION_IMMUNE)) {
+if (stack.isEmpty() || stack.is(ModTags.SPORE_CONTAMINATION_IMMUNE)) {
             return false;
         }
         if (stack.is(ModTags.SPORE_CONTAMINABLE)) {

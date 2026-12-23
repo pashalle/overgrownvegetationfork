@@ -24,10 +24,7 @@ public final class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FINE_SPORE =
             PARTICLE_TYPES.register("fine_spore", () -> new SimpleParticleType(false));
 
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FINE_SPORE =
-            PARTICLES.register("fine_spore", () -> new SimpleParticleType(false));
-
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPORE_JET =
+public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPORE_JET =
             PARTICLE_TYPES.register("spore_jet", () -> new SimpleParticleType(false));
 
     /**

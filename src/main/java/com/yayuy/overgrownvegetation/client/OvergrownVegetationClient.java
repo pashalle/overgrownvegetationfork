@@ -240,7 +240,7 @@ public final class OvergrownVegetationClient {
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.SPORE_JET.get(), SporeJetParticle.Provider::new);
         event.registerSpriteSet(ModParticles.FINE_SPORE.get(), FineSporeParticle.Provider::new);
-        event.registerSpriteSet(ModParticles.FINE_SPORE.get(), FineSporeParticle.Provider::new);
+        
         // G1 進化体の破裂の胞子の雲(2026-11-12)
         event.registerSpriteSet(ModParticles.SPORE_BURST_CLOUD.get(), SporeCloudParticle.Provider::new);
         event.registerSpriteSet(ModParticles.MUD_CLOUD.get(), MudCloudParticle.Provider::new); // 泥煙(11-13 水まわり ⑥)

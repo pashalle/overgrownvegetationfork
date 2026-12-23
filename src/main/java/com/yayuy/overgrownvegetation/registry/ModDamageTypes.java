@@ -1,11 +1,13 @@
 package com.yayuy.overgrownvegetation.registry;
 
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * この MOD のダメージタイプ。データ駆動({@code data/overgrown_vegetation/damage_type/*.json})なので
@@ -76,6 +78,32 @@ public final class ModDamageTypes {
     public static DamageSource acumnesSpine(ServerLevel level, net.minecraft.world.entity.Entity spine,
                                             @javax.annotation.Nullable net.minecraft.world.entity.Entity owner) {
         return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ACUMNES_SPINE), spine, owner);
+    }
+
+    /** Legacy automated turret; ordinary armor mitigation applies. */
+    public static final ResourceKey<DamageType> AUTOCANNON =
+            ResourceKey.create(Registries.DAMAGE_TYPE, OvergrownVegetation.id("autocannon"));
+
+    public static DamageSource autocannon(ServerLevel level) {
+        return level.damageSources().source(AUTOCANNON);
+    }
+
+    /** Carries the firing origin for directional-shield checks. */
+    public static DamageSource autocannon(ServerLevel level, Vec3 origin) {
+        Holder<DamageType> type = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(AUTOCANNON);
+        return new AutocannonShot(type, origin);
+    }
+
+    public static final class AutocannonShot extends DamageSource {
+        private final Vec3 origin;
+        public AutocannonShot(Holder<DamageType> type, Vec3 origin) {
+            super(type);
+            this.origin = origin;
+        }
+        public Vec3 origin() {
+            return origin;
+        }
     }
 
     private ModDamageTypes() {

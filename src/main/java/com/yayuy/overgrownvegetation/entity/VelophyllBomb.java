@@ -100,13 +100,21 @@ public class VelophyllBomb extends ThrowableItemProjectile {
         if (result instanceof net.minecraft.world.phys.EntityHitResult eh) {
             eh.getEntity().hurt(this.damageSources().mobProjectile(this, this.getOwner() instanceof LivingEntity o ? o : null), (float) com.yayuy.overgrownvegetation.data.DesignData.actions().num("velophyll", "bomb", "damage", DIRECT_DAMAGE));
         }
-        burst(level, result.getLocation(), this.getOwner());
+        burst(level, result.getLocation(), this.getOwner(), this.mortarShell);
         this.discard();
     }
 
     /** 弾けた所に雲と降り積もり(GameTest からも呼ぶ)。 */
     public static void burst(ServerLevel level, Vec3 at, Entity owner) {
+        burst(level, at, owner, false);
+    }
+
+    public static void burst(ServerLevel level, Vec3 at, Entity owner, boolean mortarShell) {
         G1SporeCloud.spawn(level, at, CLOUD_RADIUS, CLOUD_TICKS, CLOUD_DOSE_PER_SECOND, -1, 0, false, owner, false);
         SporeFieldServer.depositPoint(level, BlockPos.containing(at), DesignData.sporeField().field().germThreshold * DEPOSIT_PERCENT / 100.0D);
+        double chance = mortarShell ? DesignData.defense().turretMortarDisableChance()
+                : DesignData.defense().turretBombDisableChance();
+        com.yayuy.overgrownvegetation.defense.GunTurrets.corruptNear(
+                level, at, DesignData.defense().turretCorruptRadius(), chance, level.random);
     }
 }

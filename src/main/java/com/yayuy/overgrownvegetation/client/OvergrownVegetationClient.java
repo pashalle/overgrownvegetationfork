@@ -156,6 +156,8 @@ public final class OvergrownVegetationClient {
         event.registerBlockEntityRenderer(ModBlockEntities.BLIGHT_FERN_ROOTED.get(), context -> new BlightFernRootedRenderer());
         // 過繫茂したチェスト(バニラのチェストモデル + 緑の色味 + 蔦・コケのオーバーレイ)。
         event.registerBlockEntityRenderer(ModBlockEntities.OVERGROWN_CHEST.get(), OvergrownChestRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.GUN_TURRET.get(), GunTurretRenderer::new);
+        com.yayuy.overgrownvegetation.block.GunTurretBlockEntity.setClientTracerSink(GunTracerRenderer::add);
 
         // 他の「過繁茂した(MOB名)」— バニラの対応 Mob と同じ骨格/アニメーションに、シダ/コケの
         // 成長物キューブを足しただけの専用モデル(仮のシルエット、Parasitized*Model 参照)。

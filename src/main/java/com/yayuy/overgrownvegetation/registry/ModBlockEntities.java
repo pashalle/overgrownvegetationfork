@@ -53,6 +53,11 @@ public final class ModBlockEntities {
                     com.yayuy.overgrownvegetation.block.RepellentLampBlockEntity::new,
                     ModBlocks.REPELLENT_LAMP.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.yayuy.overgrownvegetation.block.GunTurretBlockEntity>> GUN_TURRET =
+            BLOCK_ENTITY_TYPES.register("gun_turret", () -> BlockEntityType.Builder.of(
+                    com.yayuy.overgrownvegetation.block.GunTurretBlockEntity::new,
+                    ModBlocks.GUN_TURRET.get()).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.yayuy.overgrownvegetation.block.SporeAlarmBlockEntity>> SPORE_ALARM =
             BLOCK_ENTITY_TYPES.register("spore_alarm", () -> BlockEntityType.Builder.of(
                     com.yayuy.overgrownvegetation.block.SporeAlarmBlockEntity::new,

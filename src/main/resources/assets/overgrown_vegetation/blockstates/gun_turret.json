@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "facing=north,mode=dual,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=north,mode=dual,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=north,mode=air,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=north,mode=air,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=north,mode=ground,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=north,mode=ground,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=east,mode=dual,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=east,mode=dual,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=east,mode=air,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=east,mode=air,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=east,mode=ground,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=east,mode=ground,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=south,mode=dual,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=south,mode=dual,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=south,mode=air,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=south,mode=air,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=south,mode=ground,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=south,mode=ground,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=west,mode=dual,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=west,mode=dual,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=west,mode=air,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=west,mode=air,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=west,mode=ground,overgrown=false": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    },
+    "facing=west,mode=ground,overgrown=true": {
+      "model": "overgrown_vegetation:block/gun_turret"
+    }
+  }
+}

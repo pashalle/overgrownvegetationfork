@@ -40,6 +40,19 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SPORE_ALARM_ITEM = ITEMS.registerItem(
             "spore_alarm", props -> new BlockItem(ModBlocks.SPORE_ALARM.get(), props), new Item.Properties());
 
+    /** Legacy Hypergrowth machine-gun turret and ammunition. */
+    public static final DeferredItem<BlockItem> GUN_TURRET_ITEM = ITEMS.registerItem(
+            "gun_turret", props -> new BlockItem(ModBlocks.GUN_TURRET.get(), props), new Item.Properties());
+    public static final DeferredItem<Item> AUTOCANNON_ROUND = ITEMS.registerSimpleItem(
+            "autocannon_round", new Item.Properties());
+
+    /** Machine battery for the turret, kept separate from other energy items. */
+    public static final DeferredItem<com.yayuy.overgrownvegetation.item.BatteryItem> BATTERY = ITEMS.registerItem(
+            "battery", com.yayuy.overgrownvegetation.item.BatteryItem::new, new Item.Properties());
+    public static final DeferredItem<com.yayuy.overgrownvegetation.item.EmptyBatteryItem> EMPTY_BATTERY = ITEMS.registerItem(
+            "empty_battery", com.yayuy.overgrownvegetation.item.EmptyBatteryItem::new,
+            new Item.Properties().stacksTo(16));
+
     static {
         // 全ての汚染ブロックに対応する BlockItem を自動登録する(死体・抜け殻の立体アイコンは 2026-10-30 に parked/ へ)。
         ModBlocks.displayOrder().forEach(block -> {

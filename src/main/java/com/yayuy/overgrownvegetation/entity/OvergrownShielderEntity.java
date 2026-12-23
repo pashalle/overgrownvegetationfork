@@ -242,6 +242,7 @@ public class OvergrownShielderEntity extends Monster
         // 砲台の射程は 32 なので、撃たれない位置から撃ち込める。同じ優先度の先頭に置いて先に見させる。
         // The legacy turret counter-target is restored with the turret block system in a separate port.
         // 引き離された相手への手は 2 つ。どちらを出すかは shouldMortarNext() の札で交互に決まる。
+        this.goalSelector.addGoal(1, new ShielderTurretMortarGoal(this));
         this.goalSelector.addGoal(1, new ShielderMortarGoal(this));
         this.goalSelector.addGoal(1, new ShielderChargeGoal(this));
         this.goalSelector.addGoal(2, new ShielderPursueGoal(this));

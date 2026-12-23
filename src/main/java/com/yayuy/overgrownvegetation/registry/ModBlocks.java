@@ -1678,6 +1678,14 @@ public final class ModBlocks {
                     .noOcclusion()
                     .lightLevel(state -> com.yayuy.overgrownvegetation.block.RepellentLampBlock.isActive(state) ? 14 : (state.getValue(com.yayuy.overgrownvegetation.block.RepellentLampBlock.COVERED) ? 3 : 0)));
 
+    /** Legacy automated gun turret; independent of FrontRaids. */
+    public static final DeferredBlock<Block> GUN_TURRET = BLOCKS.registerBlock(
+            "gun_turret",
+            com.yayuy.overgrownvegetation.block.GunTurretBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
+                    .strength(3.5F)
+                    .noOcclusion());
+
     /** Legacy Hypergrowth spore alarm block. */
     public static final DeferredBlock<Block> SPORE_ALARM = BLOCKS.registerBlock(
             "spore_alarm",

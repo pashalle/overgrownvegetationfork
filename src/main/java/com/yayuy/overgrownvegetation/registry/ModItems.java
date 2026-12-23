@@ -34,6 +34,12 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(OvergrownVegetation.MODID);
 
+    /** Usable legacy Hypergrowth defense-block items. */
+    public static final DeferredItem<com.yayuy.overgrownvegetation.item.RepellentLampItem> REPELLENT_LAMP_ITEM = ITEMS.registerItem(
+            "repellent_lamp", props -> new com.yayuy.overgrownvegetation.item.RepellentLampItem(ModBlocks.REPELLENT_LAMP.get(), props), new Item.Properties());
+    public static final DeferredItem<BlockItem> SPORE_ALARM_ITEM = ITEMS.registerItem(
+            "spore_alarm", props -> new BlockItem(ModBlocks.SPORE_ALARM.get(), props), new Item.Properties());
+
     static {
         // 全ての汚染ブロックに対応する BlockItem を自動登録する(死体・抜け殻の立体アイコンは 2026-10-30 に parked/ へ)。
         ModBlocks.displayOrder().forEach(block -> {
@@ -76,10 +82,16 @@ public final class ModItems {
             props -> new DeferredSpawnEggItem(ModEntities.BLIGHT_FERN, 0x3F5A28, 0x7B2D8C, props),
             new Item.Properties());
 
-    /** Creative/testing egg for the restored Raid Beacon. */
+    /** Legacy Hypergrowth Nexus egg; keeps its historical item ID. */
     public static final DeferredItem<DeferredSpawnEggItem> OVERGROWN_NEXUS_SPAWN_EGG = ITEMS.registerItem(
             "overgrown_nexus_spawn_egg",
-            props -> new DeferredSpawnEggItem(ModEntities.OVERGROWN_NEXUS, 0x2A3320, 0xC85A8E, props),
+            props -> new DeferredSpawnEggItem(ModEntities.HYPERGROWTH_NEXUS, 0x2A3320, 0xC85A8E, props),
+            new Item.Properties());
+
+    /** Spawn egg for the newer, independent FrontRaids beacon. */
+    public static final DeferredItem<DeferredSpawnEggItem> FRONT_RAID_BEACON_SPAWN_EGG = ITEMS.registerItem(
+            "front_raid_beacon_spawn_egg",
+            props -> new DeferredSpawnEggItem(ModEntities.FRONT_RAID_BEACON, 0x263B32, 0xD77A62, props),
             new Item.Properties());
 
     /**

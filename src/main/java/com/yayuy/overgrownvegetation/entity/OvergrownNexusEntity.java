@@ -205,20 +205,17 @@ public class OvergrownNexusEntity extends PathfinderMob implements GeoEntity {
     /** 現在の前線襲撃に属する id。スポーンエッグ等の独立個体は 0。 */
     private long frontRaidId;
 
-    /** このレイドが始まったゲーム内時刻(tick)。旧ワールドの保存値との互換用。 */
-    private long raidStartGameTime;
-
     public OvergrownNexusEntity(EntityType<? extends OvergrownNexusEntity> type, Level level) {
         super(type, level);
         this.setPersistenceRequired();
-        this.xpReward = MobStats.xpReward("overgrown_nexus", 0);
+        this.xpReward = MobStats.xpReward("front_raid_beacon", 0);
         this.bossEvent.setVisible(true);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         // scale はモデル実寸(全高9ブロック超)をさらに 3 倍にする値。当たり判定にも素直に効く
         // ({@link #getDefaultDimensions} の相殺トリックは廃止済み)。mobs.json の "scale" で編集可。
-        return MobStats.apply(Mob.createMobAttributes(), "overgrown_nexus");
+        return MobStats.apply(Mob.createMobAttributes(), "front_raid_beacon");
     }
 
     @Override
@@ -482,7 +479,7 @@ public class OvergrownNexusEntity extends PathfinderMob implements GeoEntity {
         }
         if (e instanceof Player player) {
             return !player.isSpectator() && !player.isCreative()
-                    && !com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player);
+;
         }
         if (e instanceof BlightFernEntity || e instanceof OvergrownNexusEntity) {
             return false;

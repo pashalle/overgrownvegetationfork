@@ -143,6 +143,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.FALCIMNES_SPAWN_EGG.get());
                         output.accept(ModItems.ARBORA_SPAWN_EGG.get());
                         output.accept(ModItems.OVERGROWN_NEXUS_SPAWN_EGG.get());
+                        output.accept(ModItems.FRONT_RAID_BEACON_SPAWN_EGG.get());
                         ModG1.acceptEggs(output); // G1 段階 0(2026-11-08)
                         output.accept(ModG1.ROOTSILK_WEB_ITEM.get()); // 根糸の巣(11-19 夜 タブの載せ漏れ)
                         com.yayuy.overgrownvegetation.registry.ModPhyllosens.acceptEggs(output); // 監視塔フィロセンス(11-14。竹馬型は卵無し)

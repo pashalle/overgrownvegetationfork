@@ -370,6 +370,7 @@ public final class ModTags {
      * コード側でも G1 の寄生体({@code AbstractParasitizedMonster})・萌芽体・ハイヴノードはクラスで外す(タグから抜かれても漏れない保険)。
      */
     public static final TagKey<EntityType<?>> PLANT_SIDE = entityTag("plant_side");
+    public static final TagKey<EntityType<?>> ALLIES = entityTag("allies");
 
     /**
      * <b>水に入らずに攻撃できる</b>(= 遠距離攻撃を持つ)エンティティタイプ。

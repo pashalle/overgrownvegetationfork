@@ -8,6 +8,8 @@ import com.yayuy.overgrownvegetation.registry.ModBlocks;
 import com.yayuy.overgrownvegetation.registry.ModEntities;
 import com.yayuy.overgrownvegetation.registry.ModItems;
 import com.yayuy.overgrownvegetation.registry.ModMenus;
+import com.yayuy.overgrownvegetation.entity.PhyllosensEntity;
+import com.yayuy.overgrownvegetation.entity.VelophyllEntity;
 import com.yayuy.overgrownvegetation.registry.ModParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
@@ -144,7 +146,12 @@ public final class OvergrownVegetationClient {
         event.registerEntityRenderer(ModEntities.FALCIMNES_WAVE.get(), FalcimnesWaveRenderer::new);
         event.registerEntityRenderer(ModEntities.FALCIMNES_RIFT.get(), FalcimnesRiftRenderer::new);
         event.registerEntityRenderer(ModEntities.ARBORA.get(), ArboraRenderer::new);
-        event.registerEntityRenderer(ModEntities.OVERGROWN_NEXUS.get(), OvergrownNexusRenderer::new);
+        event.registerEntityRenderer(ModEntities.PHYLLOSENS.get(), PhyllosensRenderer::new);
+        event.registerEntityRenderer(ModEntities.VELOPHYLL.get(), VelophyllRenderer::new);
+        event.registerEntityRenderer(ModEntities.OVERGROWN_SHIELDER.get(), OvergrownShielderRenderer::new);
+        event.registerEntityRenderer(ModEntities.SPOROPHYLL.get(), SporophyllRenderer::new);
+        event.registerEntityRenderer(ModEntities.FRONT_RAID_BEACON.get(), OvergrownNexusRenderer::new);
+        event.registerEntityRenderer(ModEntities.HYPERGROWTH_NEXUS.get(), com.yayuy.overgrownvegetation.client.HypergrowthNexusRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OVERGROWN_LIANA.get(), context -> new CorruptedLianaRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.BLIGHT_FERN_ROOTED.get(), context -> new BlightFernRootedRenderer());
         // 過繫茂したチェスト(バニラのチェストモデル + 緑の色味 + 蔦・コケのオーバーレイ)。
@@ -232,6 +239,8 @@ public final class OvergrownVegetationClient {
     @SubscribeEvent
     public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.SPORE_JET.get(), SporeJetParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.FINE_SPORE.get(), FineSporeParticle.Provider::new);
+        
         // G1 進化体の破裂の胞子の雲(2026-11-12)
         event.registerSpriteSet(ModParticles.SPORE_BURST_CLOUD.get(), SporeCloudParticle.Provider::new);
         event.registerSpriteSet(ModParticles.MUD_CLOUD.get(), MudCloudParticle.Provider::new); // 泥煙(11-13 水まわり ⑥)

@@ -323,6 +323,19 @@ public final class SporeConcentration {
     }
 
     /** テスト用: チャンクの値の覚え(updateTicks の間)を捨てる。 */
+
+    /** Invalidate cached chunk concentrations around a changed spore source. */
+    public static void invalidateAround(ServerLevel level, ChunkPos center, int radius) {
+        Long2ObjectOpenHashMap<Cached> perDim = CACHE.get(level.dimension());
+        if (perDim == null) return;
+        int r = Math.max(0, radius);
+        for (int x = center.x - r; x <= center.x + r; x++) {
+            for (int z = center.z - r; z <= center.z + r; z++) {
+                perDim.remove(ChunkPos.asLong(x, z));
+            }
+        }
+    }
+
     public static void clearCacheForTests() {
         CACHE.clear();
     }

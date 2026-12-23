@@ -949,6 +949,95 @@ public final class OvergrownVegetationConfig {
         public final ModConfigSpec.DoubleValue raidNexusSweepDamage;
         public final ModConfigSpec.DoubleValue raidNexusSweepKnockback;
 
+        // ---- Legacy Hypergrowth Raid: entity combat and corruption settings ----
+        public final ModConfigSpec.IntValue hypergrowthBossBarRadius;
+        public final ModConfigSpec.IntValue hypergrowthRootGrowthIntervalTicks;
+        public final ModConfigSpec.IntValue hypergrowthMaxActiveCorruptionNodes;
+        public final ModConfigSpec.IntValue hypergrowthCorruptionTickInterval;
+        public final ModConfigSpec.IntValue hypergrowthCorruptionNodesPerCycle;
+        public final ModConfigSpec.IntValue hypergrowthAreaCorruptionRadius;
+        public final ModConfigSpec.IntValue hypergrowthAreaCorruptionMaxCellsPerTick;
+        public final ModConfigSpec.IntValue hypergrowthAreaCorruptionSweepMinutes;
+        public final ModConfigSpec.IntValue hypergrowthRootThicknessMax;
+        public final ModConfigSpec.IntValue hypergrowthRootMaxTips;
+        public final ModConfigSpec.DoubleValue hypergrowthRootBranchChance;
+        public final ModConfigSpec.IntValue hypergrowthRootBranchCooldownSteps;
+        public final ModConfigSpec.IntValue hypergrowthRootNodeSpacing;
+        public final ModConfigSpec.IntValue hypergrowthRootMaxDistance;
+        public final ModConfigSpec.IntValue hypergrowthRootYoungLength;
+        public final ModConfigSpec.IntValue hypergrowthRootMatureLength;
+        public final ModConfigSpec.IntValue hypergrowthRootThicknessMin;
+        public final ModConfigSpec.IntValue hypergrowthRootCount;
+        public final ModConfigSpec.DoubleValue hypergrowthCorruptionArchMultiplier;
+        public final ModConfigSpec.IntValue hypergrowthCorruptionRadius;
+        public final ModConfigSpec.IntValue hypergrowthCorruptionCoreRadius;
+        public final ModConfigSpec.IntValue hypergrowthTendrilInitialCount;
+        public final ModConfigSpec.IntValue hypergrowthTendrilMaxActive;
+        public final ModConfigSpec.IntValue hypergrowthNexusSonicChargeTicks;
+        public final ModConfigSpec.IntValue hypergrowthNexusSonicCooldownTicks;
+        public final ModConfigSpec.IntValue hypergrowthNexusSonicMinRange;
+        public final ModConfigSpec.IntValue hypergrowthNexusSonicRange;
+        public final ModConfigSpec.DoubleValue hypergrowthNexusSonicDamage;
+        public final ModConfigSpec.IntValue hypergrowthNexusSporeTriggerRange;
+        public final ModConfigSpec.IntValue hypergrowthNexusSporeMobTriggerRange;
+        public final ModConfigSpec.IntValue hypergrowthNexusSporeBurstCooldownTicks;
+        public final ModConfigSpec.IntValue hypergrowthNexusSporeBurstRadius;
+        public final ModConfigSpec.IntValue hypergrowthNexusSweepRange;
+        public final ModConfigSpec.IntValue hypergrowthNexusSweepCooldownTicks;
+        public final ModConfigSpec.IntValue hypergrowthNexusSweepHitRange;
+        public final ModConfigSpec.DoubleValue hypergrowthNexusSweepDamage;
+        public final ModConfigSpec.DoubleValue hypergrowthNexusSweepKnockback;
+
+        // ---- Legacy Hypergrowth raid scheduling, placement and wave settings ----
+        public final ModConfigSpec.BooleanValue hypergrowthEnabled;
+        public final ModConfigSpec.DoubleValue invaderPathRange;
+        public final ModConfigSpec.DoubleValue invaderPathBudgetMultiplier;
+        public final ModConfigSpec.DoubleValue landMobMaxTargetDepth;
+        public final ModConfigSpec.DoubleValue arboraClimbPathMalus;
+        public final ModConfigSpec.IntValue velophyllMaxTargetDepth;
+        public final ModConfigSpec.DoubleValue velophyllBiteMinAltitude;
+        public final ModConfigSpec.IntValue invaderDespawnRange;
+        public final ModConfigSpec.IntValue invaderCorruptionRadius;
+        public final ModConfigSpec.DoubleValue shielderMortarMaxRange;
+        public final ModConfigSpec.IntValue sporeConcentrationRadiusChunks;
+        public final ModConfigSpec.DoubleValue shielderMortarMinRange;
+        public final ModConfigSpec.IntValue shielderMortarWindupTicks;
+        public final ModConfigSpec.IntValue shielderMortarShots;
+        public final ModConfigSpec.IntValue shielderMortarShotIntervalTicks;
+        public final ModConfigSpec.IntValue shielderMortarCooldownTicks;
+        public final ModConfigSpec.DoubleValue shielderMortarScatter;
+        public final ModConfigSpec.IntValue shielderCorruptionRadius;
+        public final ModConfigSpec.IntValue invaderSporeCorruptionIntervalTicks;
+        public final ModConfigSpec.IntValue invaderSporeIntervalTicks;
+        public final ModConfigSpec.DoubleValue invaderSporeInfectRadius;
+        public final ModConfigSpec.DoubleValue sporophyllAuraRange;
+        public final ModConfigSpec.IntValue sporophyllAuraIntervalTicks;
+        public final ModConfigSpec.IntValue sporophyllGearContaminationIntervalTicks;
+        public final ModConfigSpec.DoubleValue sporophyllGearContaminationPercent;
+        public final ModConfigSpec.DoubleValue sporophyllConcentrationBoostPercent;
+        public final ModConfigSpec.BooleanValue sporophyllPurifierClearsAura;
+        public final ModConfigSpec.IntValue sporophyllPurifierCheckIntervalTicks;
+        public final ModConfigSpec.IntValue sporophyllCorruptionRadius;
+        public final ModConfigSpec.IntValue sporophyllCorruptionIntervalTicks;
+        public final ModConfigSpec.DoubleValue sporophyllSummonDamage;
+        public final ModConfigSpec.IntValue sporophyllSummonCount;
+        public final ModConfigSpec.IntValue sporophyllSummonNearbyCap;
+        public final ModConfigSpec.DoubleValue plantArmorSporophyllGrowthMultiplier;
+        public final ModConfigSpec.IntValue hypergrowthPeriodicMinTicks;
+        public final ModConfigSpec.IntValue hypergrowthPeriodicMaxTicks;
+        public final ModConfigSpec.IntValue hypergrowthRetryTicks;
+        public final ModConfigSpec.IntValue hypergrowthMaxConcurrent;
+        public final ModConfigSpec.IntValue hypergrowthSpawnMinDistance;
+        public final ModConfigSpec.IntValue hypergrowthSpawnMaxDistance;
+        public final ModConfigSpec.DoubleValue hypergrowthNexusHealth;
+        public final ModConfigSpec.IntValue hypergrowthForceLoadRadius;
+        public final ModConfigSpec.IntValue hypergrowthWaveIntervalTicks;
+        public final ModConfigSpec.IntValue hypergrowthWaveMinSize;
+        public final ModConfigSpec.IntValue hypergrowthWaveMaxSize;
+        public final ModConfigSpec.IntValue hypergrowthWaveMaxNearby;
+        public final ModConfigSpec.IntValue hypergrowthWaveSpawnRadius;
+        public final ModConfigSpec.IntValue hypergrowthWavePlayerRadius;
+
         Common(ModConfigSpec.Builder b) {
             b.comment("OvergrownVegetation — 侵食の設定").push("corruption");
 
@@ -2403,40 +2492,355 @@ public final class OvergrownVegetationConfig {
                             "マルチプレイではサーバー側のこの値が効く。")
                     .defineInRange("creepingWallSpeed", 5.0D, 1.0D, 20.0D);
 
+            b.comment("Legacy Hypergrowth raid — independent of FrontRaids").push("hypergrowth");
+
+            hypergrowthEnabled = b.define("enabled", true);
+            invaderPathRange = b.defineInRange("invaderPathRange", 48.0D, 16.0D, 128.0D);
+            invaderPathBudgetMultiplier = b.defineInRange("invaderPathBudgetMultiplier", 3.0D, 1.0D, 10.0D);
+            landMobMaxTargetDepth = b.defineInRange("landMobMaxTargetDepth", 8.0D, 0.0D, 256.0D);
+            arboraClimbPathMalus = b.defineInRange("arboraClimbPathMalus", 2.0D, -1.0D, 32.0D);
+            velophyllMaxTargetDepth = b.defineInRange("velophyllMaxTargetDepth", 6, 0, 256);
+            velophyllBiteMinAltitude = b.defineInRange("velophyllBiteMinAltitude", 3.0D, 0.5D, 64.0D);
+            invaderDespawnRange = b.defineInRange("invaderDespawnRange", 128, 32, 512);
+            invaderCorruptionRadius = b.defineInRange("invaderCorruptionRadius", 4, 0, 32);
+            shielderMortarMaxRange = b.defineInRange("shielderMortarMaxRange", 40.0D, 4.0D, 128.0D);
+            sporeConcentrationRadiusChunks = b
+                    .comment("胞子濃度の割合成分を計算する正方領域の半径(チャンク)。既定 3 = 7x7=49 チャンク。",
+                            "未ロードのチャンクは分母・分子どちらからも除外される。")
+                    .defineInRange("sporeConcentrationRadiusChunks", 3, 1, 16);
+            shielderMortarMinRange = b
+                    .comment("スカトゥリウムが迫撃砲を撃ち始める最短距離(ブロック)。これより近ければ殴るか突進する。")
+                    .defineInRange("shielderMortarMinRange", 8.0D, 1.0D, 64.0D);
+            shielderMortarWindupTicks = b
+                    .comment("最初の 1 発までの待ち(tick)。既定 3。",
+                            "これは「構え」ではなく、mortar アニメーションの沈み込みが底を打つ 0.125 秒(=2.5 tick)に",
+                            "1 発目を合わせるための値。大きくすると、弾が出ないのに反動だけ起きる空撃ちが見える。",
+                            "アニメの 0 秒目から数える。アニメが始まるまでの補間(3 tick)はコードで足す。")
+                    .defineInRange("shielderMortarWindupTicks", 3, 0, 200);
+            shielderMortarShots = b
+                    .comment("1 回の斉射で撃つ胞子爆弾の数。弾はヴェロフィルのものと同じ。")
+                    .defineInRange("shielderMortarShots", 3, 1, 16);
+            shielderMortarShotIntervalTicks = b
+                    .comment("斉射の 1 発ごとの間隔(tick)。既定 20 = 1 秒。",
+                            "mortar アニメーションの長さ(1.0 秒)と揃えてある。ずらすと反動と発射がだんだん食い違う。")
+                    .defineInRange("shielderMortarShotIntervalTicks", 20, 1, 100);
+            shielderMortarCooldownTicks = b
+                    .comment("撃ち切ってから次の斉射までの間隔(tick)。既定 750 = 37.5 秒。",
+                            "ユーザー指定(2026-09-25): それまでの 300(15 秒)の 2.5 倍。機関砲台を狙う斉射も同じ間隔。")
+                    .defineInRange("shielderMortarCooldownTicks", 750, 20, 6000);
+            shielderMortarScatter = b
+                    .comment("着弾点の散らばり(ブロック、±)。0 にすると狙いが正確になりすぎて避けようがなくなる。")
+                    .defineInRange("shielderMortarScatter", 1.5D, 0.0D, 16.0D);
+            shielderCorruptionRadius = b
+                    .comment("スカトゥリウムが座って汚染を広げるときの水平半径(ブロック)。",
+                            "体が大きいぶんアルボラの invaderCorruptionRadius より広く取ってある。")
+                    .defineInRange("shielderCorruptionRadius", 7, 0, 64);
+            invaderSporeCorruptionIntervalTicks = b
+                    .comment("うずくまっている間、何 tick に1マス汚染するか(既定 5 = 1秒に4マス)。",
+                            "うずくまりは時間では終わらず、範囲を汚し尽くすか襲う相手を見つけるまで続く。")
+                    .defineInRange("invaderSporeCorruptionIntervalTicks", 5, 1, 200);
+            invaderSporeIntervalTicks = b
+                    .comment("グループ4 が次にうずくまれるようになるまでの間隔(tick)。実際は ±25% ばらつく。",
+                            "既定 1200 = 1 分に 1 回。")
+                    .defineInRange("invaderSporeIntervalTicks", 1200, 20, 72000);
+            invaderSporeInfectRadius = b
+                    .comment("うずくまっている間に「胞子感染1」を付ける半径(ブロック)。",
+                            "プレイヤーとグループ1〜10 の Mob は対象外。")
+                    .defineInRange("invaderSporeInfectRadius", 5.0D, 0.0D, 32.0D);
+            sporophyllAuraRange = b
+                    .comment("スポロフィルの傘の胞子が届く半径(ブロック)。既定 64。",
+                            "バフ・デバフ・胞子濃度の上昇・胞子感染の進行、すべてこの半径で効く。",
+                            "ユーザー指定(2026-09-26): 32 から倍に。代わりにバフの耐性をやめ、再生を II → I にした(effects.json)。")
+                    .defineInRange("sporophyllAuraRange", 64.0D, 1.0D, 256.0D);
+            sporophyllAuraIntervalTicks = b
+                    .comment("効果を配り直す間隔(tick)。既定 20 = 1 秒。",
+                            "持続(effects.json の sporophyllSpores / clingingSpores の durationTicks)より十分短くしておくこと。",
+                            "短くするほど範囲の出入りへの反応が良くなるが、そのぶん重くなる。")
+                    .defineInRange("sporophyllAuraIntervalTicks", 20, 1, 200);
+            sporophyllGearContaminationIntervalTicks = b
+                    .comment("範囲内の敵の装備に胞子汚染を進める間隔(tick)。既定 100 = 5 秒。")
+                    .defineInRange("sporophyllGearContaminationIntervalTicks", 100, 20, 12000);
+            sporophyllGearContaminationPercent = b
+                    .comment("1 回あたりに進める装備の胞子汚染(%)。既定 1.0。",
+                            "対象は防具・道具・武器(#overgrown_vegetation:spore_contaminable の規則どおり)。")
+                    .defineInRange("sporophyllGearContaminationPercent", 1.0D, 0.0D, 100.0D);
+            sporophyllConcentrationBoostPercent = b
+                    .comment("周囲の胞子濃度に上乗せする値(%)。既定 60。",
+                            "中心で最大、半径の縁で 0 まで直線的に落ちる。複数体いれば合算される。",
+                            "胞子濃度は 200 tick キャッシュされるので、反映は少し遅れる。")
+                    .defineInRange("sporophyllConcentrationBoostPercent", 60.0D, 0.0D, 100.0D);
+            sporophyllPurifierClearsAura = b
+                    .comment("稼働中の胞子除去装置の効果範囲内で、スポロフィルの効果が消えるか。既定 true。",
+                            "true だと、範囲に入った時点で",
+                            "  味方のバフ  : 配っているバニラの効果(既定は再生・攻撃力上昇)と「スポロフィルの胞子」",
+                            "  敵のデバフ  : 「纏わりついた胞子」(移動速度低下と攻撃力低下を含む)",
+                            "がどちらも剥がれ、範囲内にいるあいだは配り直されない(出れば再び掛かる)。",
+                            "消えるのは胞子由来のぶんだけで、鈍化のポーションなど他所から掛かった効果は残る。",
+                            "装備の胞子汚染も範囲内では進まない(既に付いている汚染は消えない)。",
+                            "強さ(中心からの距離)は見ないので、縁でも中心でも等しく消える。")
+                    .define("sporophyllPurifierClearsAura", true);
+            sporophyllPurifierCheckIntervalTicks = b
+                    .comment("スポロフィルの効果持ちが除去装置の圏内に入っていないか見直す間隔(tick)。既定 20 = 1 秒。",
+                            "見るのはスポロフィルのバフ/デバフが付いている個体だけなので、ふだんは走らない。",
+                            "傘の下に居る個体は sporophyllAuraIntervalTicks ごとに別途判定されるので、",
+                            "ここが効くのは「バフを持ったまま傘を離れて装置に入った」場合。")
+                    .defineInRange("sporophyllPurifierCheckIntervalTicks", 20, 1, 200);
+            sporophyllCorruptionRadius = b
+                    .comment("スポロフィルが常時汚染し続ける水平半径(ブロック)。0 で汚染しない。",
+                            "ほかのグループ4 はうずくまっている間だけ汚すが、この Mob は立っていても歩いていても撒き続ける。",
+                            "中心は歩いて半径の半分だけ離れるか、届く範囲を汚し尽くすと張り直される。")
+                    .defineInRange("sporophyllCorruptionRadius", 8, 0, 64);
+            sporophyllCorruptionIntervalTicks = b
+                    .comment("常時汚染で、何 tick に1マス汚すか(既定 5 = 1秒に4マス)。")
+                    .defineInRange("sporophyllCorruptionIntervalTicks", 5, 1, 200);
+            sporophyllSummonDamage = b
+                    .comment("スポロフィルがこれだけダメージを受けるごとにアルボラを呼ぶ。0 で呼ばない。",
+                            "数えるのは実際に減った体力(防具・吸収などを通したあとの値)。",
+                            "傘のバフは撒いている本人には掛からない(耐性も 2026-09-26 に配るのをやめた)。")
+                    .defineInRange("sporophyllSummonDamage", 15.0D, 0.0D, 1000.0D);
+            sporophyllSummonCount = b
+                    .comment("1回に呼ぶアルボラの数。")
+                    .defineInRange("sporophyllSummonCount", 4, 0, 32);
+            sporophyllSummonNearbyCap = b
+                    .comment("周囲16ブロックにグループ所属の Mob がこの数以上いるときは呼ばない。0 で無制限。",
+                            "長い戦いで無制限に増え続けるのを防ぐための歯止め。")
+                    .defineInRange("sporophyllSummonNearbyCap", 32, 0, 256);
+            plantArmorSporophyllGrowthMultiplier = b
+                    .comment("寄生植物装備の成長速度の倍率(「スポロフィルの胞子」バフが付いている間)。既定 1.5。")
+                    .defineInRange("plantArmorSporophyllGrowthMultiplier", 1.5, 0.0, 10.0);
+            hypergrowthPeriodicMinTicks = b.defineInRange("periodicMinTicks", 72000, 0, Integer.MAX_VALUE);
+            hypergrowthPeriodicMaxTicks = b.defineInRange("periodicMaxTicks", 120000, 0, Integer.MAX_VALUE);
+            hypergrowthRetryTicks = b.defineInRange("retryTicks", 6000, 20, Integer.MAX_VALUE);
+            hypergrowthMaxConcurrent = b.defineInRange("maxConcurrent", 1, 1, 16);
+            hypergrowthSpawnMinDistance = b.defineInRange("spawnMinDistance", 80, 16, 512);
+            hypergrowthSpawnMaxDistance = b.defineInRange("spawnMaxDistance", 128, 32, 512);
+            hypergrowthNexusHealth = b.defineInRange("nexusHealth", 400.0D, 1.0D, 100000.0D);
+            hypergrowthForceLoadRadius = b.defineInRange("forceLoadRadius", 2, 0, 24);
+            hypergrowthWaveIntervalTicks = b.defineInRange("waveIntervalTicks", 1200, 0, 72000);
+            hypergrowthWaveMinSize = b.defineInRange("waveMinSize", 10, 0, 256);
+            hypergrowthWaveMaxSize = b.defineInRange("waveMaxSize", 20, 0, 256);
+            hypergrowthWaveMaxNearby = b.defineInRange("waveMaxNearby", 100, 0, 1000);
+            hypergrowthWaveSpawnRadius = b.defineInRange("waveSpawnRadius", 24, 8, 128);
+            hypergrowthWavePlayerRadius = b.defineInRange("wavePlayerRadius", 128, 16, 512);
+
+            hypergrowthBossBarRadius = b
+                    .comment("苗床のボスバーが表示されるプレイヤーの範囲(ブロック)。既定 96。")
+                    .defineInRange("BossBarRadius", 96, 16, 512);
+
+            hypergrowthRootGrowthIntervalTicks = b
+                    .comment("根の先端を1ブロック進める間隔(tick)。既定 60(以前は150、1200、300、50と",
+                            "行き来した末に60へ再調整)。小さいほど根が速く伸びる。")
+                    .defineInRange("RootGrowthIntervalTicks", 60, 1, 4800);
+
+            hypergrowthMaxActiveCorruptionNodes = b
+                    .comment("同時に処理し続ける汚染起点の最大数。これを超えると、完了済みの古い起点から処理をやめる",
+                            "(汚染したブロックはそのまま残る)。既定 44。")
+                    .defineInRange("MaxActiveCorruptionNodes", 44, 1, 256);
+
+            hypergrowthCorruptionTickInterval = b
+                    .comment("汚染サイクルの実行間隔(tick)。小さくするほど速く広がる。既定 5。")
+                    .defineInRange("CorruptionTickInterval", 5, 1, 1200);
+
+            hypergrowthCorruptionNodesPerCycle = b
+                    .comment("1サイクルで進める汚染起点の数(残りは次サイクルへ回す)。既定 8。")
+                    .defineInRange("CorruptionNodesPerCycle", 8, 1, 64);
+
+            hypergrowthAreaCorruptionRadius = b
+                    .comment("根が hypergrowthRootMaxDistance まで伸びきったあと、レイドビーコンを中心に",
+                            "ブロックを1つ残らず塗りつぶしていく球の半径(ブロック)。既定 100。",
+                            "地表だけでなく地下も対象 — ビーコンから近い順に、同じ距離の中ではランダムに汚染していく。")
+                    .defineInRange("AreaCorruptionRadius", 100, 8, 256);
+
+            hypergrowthAreaCorruptionMaxCellsPerTick = b
+                    .comment("面汚染が 1 tick に調べてよいマス数の上限(安全弁)。既定 1500。",
+                            "半径100・20分なら必要なのは最大でも 1 tick あたり約520マスなので、既定では効かない。",
+                            "半径を広げたり sweepMinutes を短くしたりして重くなりすぎたときだけ効き、",
+                            "その場合は予定より時間が延びる(処理が止まるわけではない)。")
+                    .defineInRange("AreaCorruptionMaxCellsPerTick", 1500, 16, 20000);
+
+            hypergrowthAreaCorruptionSweepMinutes = b
+                    .comment("面汚染が、ビーコンの足元から hypergrowthAreaCorruptionRadius の外周まで塗りきるのに",
+                            "かける時間(分)。既定 20。",
+                            "汚染は「ビーコンからの距離が同じマスの層」を内側から1層ずつ処理していく方式で、",
+                            "各層に割り当てる時間は等しい(既定なら 20分 ÷ 半径100 = 1層あたり12秒)。",
+                            "層の広さは距離の2乗で増えるので、<b>ビーコンから離れるほど同時に汚染する量が自動で増える</b>",
+                            "(半径100・20分なら外周付近で毎秒1万マス前後を処理する計算)。",
+                            "短くするほど劇的に重くなる — 下げるときは hypergrowthAreaCorruptionMaxCellsPerTick も見ること。")
+                    .defineInRange("AreaCorruptionSweepMinutes", 20, 1, 600);
+
+            hypergrowthRootThicknessMax = b
+                    .comment("苗床のすぐ根本が、育ちきったときに到達する最大の太さ(半径)。既定 3(≒7x7の丸い断面)。")
+                    .defineInRange("RootThicknessMax", 3, 1, 8);
+
+            hypergrowthRootMaxTips = b
+                    .comment("同時に伸びていられる根の先端の最大数(枝分かれ込み)。既定 24(以前は12。",
+                            "枝分かれの頻度を上げたぶん、上限にすぐ達して増えなくならないよう引き上げた)。")
+                    .defineInRange("RootMaxTips", 24, 1, 128);
+
+            hypergrowthRootBranchChance = b
+                    .comment("根の先端が1歩進むごとに枝分かれする確率(前回の分岐から",
+                            "hypergrowthRootBranchCooldownSteps 歩以上空いているとき)。既定 0.15(以前は0.05、",
+                            "枝分かれの頻度を増やしてほしいという要望を受けて上げた)。")
+                    .defineInRange("RootBranchChance", 0.15D, 0.0D, 1.0D);
+
+            hypergrowthRootBranchCooldownSteps = b
+                    .comment("1本の根の先端が枝分かれしてから、また枝分かれできるようになるまでの歩数。既定 8(以前は12)。")
+                    .defineInRange("RootBranchCooldownSteps", 8, 1, 256);
+
+            hypergrowthRootNodeSpacing = b
+                    .comment("根に沿って、この間隔(ブロック)ごとに汚染の起点を1つ落とす。既定 6(短いほど根沿いが濃く汚染される)。")
+                    .defineInRange("RootNodeSpacing", 6, 1, 64);
+
+            hypergrowthRootMaxDistance = b
+                    .comment("根がレイドビーコンから伸びられる最大距離(水平、ブロック)。既定 100。",
+                            "この距離に達した先端はその場で成長を止め、全ての先端が止まると根の伸長そのものが終わる。",
+                            "根の太さはこの距離を基準に細くなっていく — ビーコンの足元がいちばん太く",
+                            "(hypergrowthRootThicknessMax まで)、ここに近づくほど hypergrowthRootThicknessMin まで細くなる。",
+                            "根が止まると、以降はビーコンを中心にした「面汚染」(hypergrowthAreaCorruption*)に切り替わる。")
+                    .defineInRange("RootMaxDistance", 100, 8, 512);
+
+            hypergrowthRootYoungLength = b
+                    .comment("根の全長がこの長さ(ブロック)以下のうちは、根本もまだ hypergrowthRootThicknessMin のまま",
+                            "(生えたばかりでまだ細い)。既定 10。")
+                    .defineInRange("RootYoungLength", 10, 1, 256);
+
+            hypergrowthRootMatureLength = b
+                    .comment("根の全長がここまで伸びると、根本が hypergrowthRootThicknessMax まで育ちきる",
+                            "(hypergrowthRootYoungLength〜ここまでの間は線形に太くなっていく)。既定 50。",
+                            "先端は伸びている間ずっと hypergrowthRootThicknessMin のまま — 根本だけが、根が伸びるにつれて",
+                            "後から太くなっていく(生えたばかりの若い根が徐々に育っていくイメージ)。")
+                    .defineInRange("RootMatureLength", 50, 1, 512);
+
+            hypergrowthRootThicknessMin = b
+                    .comment("根の太さ(半径)の下限。先端は常にこの太さ。既定 1。")
+                    .defineInRange("RootThicknessMin", 1, 1, 8);
+
+            hypergrowthRootCount = b
+                    .comment("苗床から放射状に伸ばす根の本数。既定 5。根は伸びきらず、強制ロード範囲/プレイヤーの",
+                            "居る範囲の限りずっと外へ伸び続ける(レイドの間ずっと汚染が広がる)。")
+                    .defineInRange("RootCount", 5, 1, 32);
+
+            hypergrowthCorruptionArchMultiplier = b
+                    .comment("レイドの汚染起点が生やす装飾アーチ・川の橋の生成確率にかける倍率。",
+                            "レイドは汚染起点を大量に撒くため既定で 0.3 に下げてある(アーチが並びすぎないように)。",
+                            "1.0 で blight_fern と同じ、0 でレイドの汚染からはアーチ/橋を出さない。",
+                            "アーチ/橋そのものの太さ・高さ・長さは corruptionArch* 設定を共有する。")
+                    .defineInRange("CorruptionArchMultiplier", 0.3D, 0.0D, 1.0D);
+
+            hypergrowthCorruptionRadius = b
+                    .comment("根に沿って落とした汚染起点1つあたりの汚染半径(ブロック)。既定 20。")
+                    .defineInRange("CorruptionRadius", 20, 4, 128);
+
+            hypergrowthCorruptionCoreRadius = b
+                    .comment("汚染起点1つあたり、起点周辺を(触手ではなく)まだらに塗りつぶす「コア」の半径。既定 6。",
+                            "根のすぐ脇にコアを持たせることで、根沿いが確実に汚染されてバイオーム化しやすくなる。0 でコア無し。")
+                    .defineInRange("CorruptionCoreRadius", 6, 0, 32);
+
+            hypergrowthTendrilInitialCount = b
+                    .comment("汚染起点1つあたり、コアの縁から放射状に伸ばす触手の本数。既定 6。")
+                    .defineInRange("TendrilInitialCount", 6, 1, 64);
+
+            hypergrowthTendrilMaxActive = b
+                    .comment("汚染起点1つあたり、同時に存在できる触手(根+枝)の最大本数。既定 18。")
+                    .defineInRange("TendrilMaxActive", 18, 1, 256);
+
+            hypergrowthNexusSonicChargeTicks = b
+                    .comment("衝撃波の溜め時間(tick)。既定 34(ウォーデンと同じ)。")
+                    .defineInRange("NexusSonicChargeTicks", 34, 5, 200);
+
+            hypergrowthNexusSonicCooldownTicks = b
+                    .comment("衝撃波を放ってから(のけぞりを含め)次に狙い始めるまでのクールダウン(tick)。既定 300(15秒)。")
+                    .defineInRange("NexusSonicCooldownTicks", 300, 20, 2400);
+
+            hypergrowthNexusSonicMinRange = b
+                    .comment("この距離より近いと衝撃波は狙わない(近距離戦は薙ぎ払いに任せる、ブロック)。既定 8。")
+                    .defineInRange("NexusSonicMinRange", 8, 0, 64);
+
+            hypergrowthNexusSonicRange = b
+                    .comment("この距離以内にプレイヤーが入ると、苗床がつぼみをその方へ曲げて衝撃波",
+                            "(ウォーデンの衝撃波と同じ)を狙い始める(ブロック)。既定 80(以前は32)。")
+                    .defineInRange("NexusSonicRange", 80, 4, 128);
+
+            hypergrowthNexusSonicDamage = b
+                    .comment("衝撃波1発のダメージ。既定 12(ウォーデンは 10)。")
+                    .defineInRange("NexusSonicDamage", 12.0D, 0.0D, 1000.0D);
+
+            hypergrowthNexusSporeTriggerRange = b
+                    .comment("この距離以内にプレイヤーが近づくと、苗床本体(vine)が胞子を撒き散らす(ブロック)。既定 10。")
+                    .defineInRange("NexusSporeTriggerRange", 10, 2, 64);
+
+            hypergrowthNexusSporeMobTriggerRange = b
+                    .comment("この距離以内にグループ1〜10いずれにも属さない Mob(=まだ寄生されていない野生の Mob)が",
+                            "近づいても、苗床本体(vine)が胞子を撒き散らす(ブロック)。既定 15。")
+                    .defineInRange("NexusSporeMobTriggerRange", 15, 2, 64);
+
+            hypergrowthNexusSporeBurstCooldownTicks = b
+                    .comment("胞子をばら撒いてから次に撒けるようになるまでのクールダウン(tick)。既定 100。")
+                    .defineInRange("NexusSporeBurstCooldownTicks", 100, 10, 2400);
+
+            hypergrowthNexusSporeBurstRadius = b
+                    .comment("胞子をばら撒く実際の範囲(苗床中心からの半径、ブロック)。ここに居た全員が対象。既定 14。")
+                    .defineInRange("NexusSporeBurstRadius", 14, 2, 64);
+
+            hypergrowthNexusSweepRange = b
+                    .comment("この距離以内にプレイヤーが近づくと、苗床が巨体で薙ぎ払って引き剥がす(ブロック)。",
+                            "既定 8(以前は2、その前は7)。")
+                    .defineInRange("NexusSweepRange", 8, 2, 32);
+
+            hypergrowthNexusSweepCooldownTicks = b
+                    .comment("薙ぎ払いのクールダウン(tick)。既定 120(6秒)。")
+                    .defineInRange("NexusSweepCooldownTicks", 120, 10, 1200);
+
+            hypergrowthNexusSweepHitRange = b
+                    .comment("薙ぎ払いが当たる、苗床からの水平半径(ブロック)。既定 8(以前は2、その前は11)。")
+                    .defineInRange("NexusSweepHitRange", 8, 2, 48);
+
+            hypergrowthNexusSweepDamage = b
+                    .comment("薙ぎ払い(vine2・vine3)のダメージ。既定 10。")
+                    .defineInRange("NexusSweepDamage", 10.0D, 0.0D, 1000.0D);
+
+            hypergrowthNexusSweepKnockback = b
+                    .comment("薙ぎ払いの水平ノックバックの強さ。既定 0.9(半分に調整)。")
+                    .defineInRange("NexusSweepKnockback", 0.9D, 0.0D, 20.0D);
+
+            b.pop();
+
+            b.comment("Current FrontRaids — independent of legacy Hypergrowth").push("front_raid");
+
             raidBossBarRadius = b
                     .comment("苗床のボスバーが表示されるプレイヤーの範囲(ブロック)。既定 96。")
-                    .defineInRange("raidBossBarRadius", 96, 16, 512);
+                    .defineInRange("BossBarRadius", 96, 16, 512);
 
             raidRootGrowthIntervalTicks = b
                     .comment("根の先端を1ブロック進める間隔(tick)。既定 60(以前は150、1200、300、50と",
                             "行き来した末に60へ再調整)。小さいほど根が速く伸びる。")
-                    .defineInRange("raidRootGrowthIntervalTicks", 60, 1, 4800);
+                    .defineInRange("RootGrowthIntervalTicks", 60, 1, 4800);
 
             raidMaxActiveCorruptionNodes = b
                     .comment("同時に処理し続ける汚染起点の最大数。これを超えると、完了済みの古い起点から処理をやめる",
                             "(汚染したブロックはそのまま残る)。既定 44。")
-                    .defineInRange("raidMaxActiveCorruptionNodes", 44, 1, 256);
+                    .defineInRange("MaxActiveCorruptionNodes", 44, 1, 256);
 
             raidCorruptionTickInterval = b
                     .comment("汚染サイクルの実行間隔(tick)。小さくするほど速く広がる。既定 5。")
-                    .defineInRange("raidCorruptionTickInterval", 5, 1, 1200);
+                    .defineInRange("CorruptionTickInterval", 5, 1, 1200);
 
             raidCorruptionNodesPerCycle = b
                     .comment("1サイクルで進める汚染起点の数(残りは次サイクルへ回す)。既定 8。")
-                    .defineInRange("raidCorruptionNodesPerCycle", 8, 1, 64);
+                    .defineInRange("CorruptionNodesPerCycle", 8, 1, 64);
 
             raidAreaCorruptionRadius = b
                     .comment("根が raidRootMaxDistance まで伸びきったあと、レイドビーコンを中心に",
                             "ブロックを1つ残らず塗りつぶしていく球の半径(ブロック)。既定 100。",
                             "地表だけでなく地下も対象 — ビーコンから近い順に、同じ距離の中ではランダムに汚染していく。")
-                    .defineInRange("raidAreaCorruptionRadius", 100, 8, 256);
+                    .defineInRange("AreaCorruptionRadius", 100, 8, 256);
 
             raidAreaCorruptionMaxCellsPerTick = b
                     .comment("面汚染が 1 tick に調べてよいマス数の上限(安全弁)。既定 1500。",
                             "半径100・20分なら必要なのは最大でも 1 tick あたり約520マスなので、既定では効かない。",
                             "半径を広げたり sweepMinutes を短くしたりして重くなりすぎたときだけ効き、",
                             "その場合は予定より時間が延びる(処理が止まるわけではない)。")
-                    .defineInRange("raidAreaCorruptionMaxCellsPerTick", 1500, 16, 20000);
+                    .defineInRange("AreaCorruptionMaxCellsPerTick", 1500, 16, 20000);
 
             raidAreaCorruptionSweepMinutes = b
                     .comment("面汚染が、ビーコンの足元から raidAreaCorruptionRadius の外周まで塗りきるのに",
@@ -2446,30 +2850,30 @@ public final class OvergrownVegetationConfig {
                             "層の広さは距離の2乗で増えるので、<b>ビーコンから離れるほど同時に汚染する量が自動で増える</b>",
                             "(半径100・20分なら外周付近で毎秒1万マス前後を処理する計算)。",
                             "短くするほど劇的に重くなる — 下げるときは raidAreaCorruptionMaxCellsPerTick も見ること。")
-                    .defineInRange("raidAreaCorruptionSweepMinutes", 20, 1, 600);
+                    .defineInRange("AreaCorruptionSweepMinutes", 20, 1, 600);
 
             raidRootThicknessMax = b
                     .comment("苗床のすぐ根本が、育ちきったときに到達する最大の太さ(半径)。既定 3(≒7x7の丸い断面)。")
-                    .defineInRange("raidRootThicknessMax", 3, 1, 8);
+                    .defineInRange("RootThicknessMax", 3, 1, 8);
 
             raidRootMaxTips = b
                     .comment("同時に伸びていられる根の先端の最大数(枝分かれ込み)。既定 24(以前は12。",
                             "枝分かれの頻度を上げたぶん、上限にすぐ達して増えなくならないよう引き上げた)。")
-                    .defineInRange("raidRootMaxTips", 24, 1, 128);
+                    .defineInRange("RootMaxTips", 24, 1, 128);
 
             raidRootBranchChance = b
                     .comment("根の先端が1歩進むごとに枝分かれする確率(前回の分岐から",
                             "raidRootBranchCooldownSteps 歩以上空いているとき)。既定 0.15(以前は0.05、",
                             "枝分かれの頻度を増やしてほしいという要望を受けて上げた)。")
-                    .defineInRange("raidRootBranchChance", 0.15D, 0.0D, 1.0D);
+                    .defineInRange("RootBranchChance", 0.15D, 0.0D, 1.0D);
 
             raidRootBranchCooldownSteps = b
                     .comment("1本の根の先端が枝分かれしてから、また枝分かれできるようになるまでの歩数。既定 8(以前は12)。")
-                    .defineInRange("raidRootBranchCooldownSteps", 8, 1, 256);
+                    .defineInRange("RootBranchCooldownSteps", 8, 1, 256);
 
             raidRootNodeSpacing = b
                     .comment("根に沿って、この間隔(ブロック)ごとに汚染の起点を1つ落とす。既定 6(短いほど根沿いが濃く汚染される)。")
-                    .defineInRange("raidRootNodeSpacing", 6, 1, 64);
+                    .defineInRange("RootNodeSpacing", 6, 1, 64);
 
             raidRootMaxDistance = b
                     .comment("根がレイドビーコンから伸びられる最大距離(水平、ブロック)。既定 100。",
@@ -2477,113 +2881,114 @@ public final class OvergrownVegetationConfig {
                             "根の太さはこの距離を基準に細くなっていく — ビーコンの足元がいちばん太く",
                             "(raidRootThicknessMax まで)、ここに近づくほど raidRootThicknessMin まで細くなる。",
                             "根が止まると、以降はビーコンを中心にした「面汚染」(raidAreaCorruption*)に切り替わる。")
-                    .defineInRange("raidRootMaxDistance", 100, 8, 512);
+                    .defineInRange("RootMaxDistance", 100, 8, 512);
 
             raidRootYoungLength = b
                     .comment("根の全長がこの長さ(ブロック)以下のうちは、根本もまだ raidRootThicknessMin のまま",
                             "(生えたばかりでまだ細い)。既定 10。")
-                    .defineInRange("raidRootYoungLength", 10, 1, 256);
+                    .defineInRange("RootYoungLength", 10, 1, 256);
 
             raidRootMatureLength = b
                     .comment("根の全長がここまで伸びると、根本が raidRootThicknessMax まで育ちきる",
                             "(raidRootYoungLength〜ここまでの間は線形に太くなっていく)。既定 50。",
                             "先端は伸びている間ずっと raidRootThicknessMin のまま — 根本だけが、根が伸びるにつれて",
                             "後から太くなっていく(生えたばかりの若い根が徐々に育っていくイメージ)。")
-                    .defineInRange("raidRootMatureLength", 50, 1, 512);
+                    .defineInRange("RootMatureLength", 50, 1, 512);
 
             raidRootThicknessMin = b
                     .comment("根の太さ(半径)の下限。先端は常にこの太さ。既定 1。")
-                    .defineInRange("raidRootThicknessMin", 1, 1, 8);
+                    .defineInRange("RootThicknessMin", 1, 1, 8);
 
             raidRootCount = b
                     .comment("苗床から放射状に伸ばす根の本数。既定 5。根は伸びきらず、強制ロード範囲/プレイヤーの",
                             "居る範囲の限りずっと外へ伸び続ける(レイドの間ずっと汚染が広がる)。")
-                    .defineInRange("raidRootCount", 5, 1, 32);
+                    .defineInRange("RootCount", 5, 1, 32);
 
             raidCorruptionArchMultiplier = b
                     .comment("レイドの汚染起点が生やす装飾アーチ・川の橋の生成確率にかける倍率。",
                             "レイドは汚染起点を大量に撒くため既定で 0.3 に下げてある(アーチが並びすぎないように)。",
                             "1.0 で blight_fern と同じ、0 でレイドの汚染からはアーチ/橋を出さない。",
                             "アーチ/橋そのものの太さ・高さ・長さは corruptionArch* 設定を共有する。")
-                    .defineInRange("raidCorruptionArchMultiplier", 0.3D, 0.0D, 1.0D);
+                    .defineInRange("CorruptionArchMultiplier", 0.3D, 0.0D, 1.0D);
 
             raidCorruptionRadius = b
                     .comment("根に沿って落とした汚染起点1つあたりの汚染半径(ブロック)。既定 20。")
-                    .defineInRange("raidCorruptionRadius", 20, 4, 128);
+                    .defineInRange("CorruptionRadius", 20, 4, 128);
 
             raidCorruptionCoreRadius = b
                     .comment("汚染起点1つあたり、起点周辺を(触手ではなく)まだらに塗りつぶす「コア」の半径。既定 6。",
                             "根のすぐ脇にコアを持たせることで、根沿いが確実に汚染されてバイオーム化しやすくなる。0 でコア無し。")
-                    .defineInRange("raidCorruptionCoreRadius", 6, 0, 32);
+                    .defineInRange("CorruptionCoreRadius", 6, 0, 32);
 
             raidTendrilInitialCount = b
                     .comment("汚染起点1つあたり、コアの縁から放射状に伸ばす触手の本数。既定 6。")
-                    .defineInRange("raidTendrilInitialCount", 6, 1, 64);
+                    .defineInRange("TendrilInitialCount", 6, 1, 64);
 
             raidTendrilMaxActive = b
                     .comment("汚染起点1つあたり、同時に存在できる触手(根+枝)の最大本数。既定 18。")
-                    .defineInRange("raidTendrilMaxActive", 18, 1, 256);
+                    .defineInRange("TendrilMaxActive", 18, 1, 256);
 
             raidNexusSonicChargeTicks = b
                     .comment("衝撃波の溜め時間(tick)。既定 34(ウォーデンと同じ)。")
-                    .defineInRange("raidNexusSonicChargeTicks", 34, 5, 200);
+                    .defineInRange("NexusSonicChargeTicks", 34, 5, 200);
 
             raidNexusSonicCooldownTicks = b
                     .comment("衝撃波を放ってから(のけぞりを含め)次に狙い始めるまでのクールダウン(tick)。既定 300(15秒)。")
-                    .defineInRange("raidNexusSonicCooldownTicks", 300, 20, 2400);
+                    .defineInRange("NexusSonicCooldownTicks", 300, 20, 2400);
 
             raidNexusSonicMinRange = b
                     .comment("この距離より近いと衝撃波は狙わない(近距離戦は薙ぎ払いに任せる、ブロック)。既定 8。")
-                    .defineInRange("raidNexusSonicMinRange", 8, 0, 64);
+                    .defineInRange("NexusSonicMinRange", 8, 0, 64);
 
             raidNexusSonicRange = b
                     .comment("この距離以内にプレイヤーが入ると、苗床がつぼみをその方へ曲げて衝撃波",
                             "(ウォーデンの衝撃波と同じ)を狙い始める(ブロック)。既定 80(以前は32)。")
-                    .defineInRange("raidNexusSonicRange", 80, 4, 128);
+                    .defineInRange("NexusSonicRange", 80, 4, 128);
 
             raidNexusSonicDamage = b
                     .comment("衝撃波1発のダメージ。既定 12(ウォーデンは 10)。")
-                    .defineInRange("raidNexusSonicDamage", 12.0D, 0.0D, 1000.0D);
+                    .defineInRange("NexusSonicDamage", 12.0D, 0.0D, 1000.0D);
 
             raidNexusSporeTriggerRange = b
                     .comment("この距離以内にプレイヤーが近づくと、苗床本体(vine)が胞子を撒き散らす(ブロック)。既定 10。")
-                    .defineInRange("raidNexusSporeTriggerRange", 10, 2, 64);
+                    .defineInRange("NexusSporeTriggerRange", 10, 2, 64);
 
             raidNexusSporeMobTriggerRange = b
                     .comment("この距離以内にグループ1〜10いずれにも属さない Mob(=まだ寄生されていない野生の Mob)が",
                             "近づいても、苗床本体(vine)が胞子を撒き散らす(ブロック)。既定 15。")
-                    .defineInRange("raidNexusSporeMobTriggerRange", 15, 2, 64);
+                    .defineInRange("NexusSporeMobTriggerRange", 15, 2, 64);
 
             raidNexusSporeBurstCooldownTicks = b
                     .comment("胞子をばら撒いてから次に撒けるようになるまでのクールダウン(tick)。既定 100。")
-                    .defineInRange("raidNexusSporeBurstCooldownTicks", 100, 10, 2400);
+                    .defineInRange("NexusSporeBurstCooldownTicks", 100, 10, 2400);
 
             raidNexusSporeBurstRadius = b
                     .comment("胞子をばら撒く実際の範囲(苗床中心からの半径、ブロック)。ここに居た全員が対象。既定 14。")
-                    .defineInRange("raidNexusSporeBurstRadius", 14, 2, 64);
+                    .defineInRange("NexusSporeBurstRadius", 14, 2, 64);
 
             raidNexusSweepRange = b
                     .comment("この距離以内にプレイヤーが近づくと、苗床が巨体で薙ぎ払って引き剥がす(ブロック)。",
                             "既定 8(以前は2、その前は7)。")
-                    .defineInRange("raidNexusSweepRange", 8, 2, 32);
+                    .defineInRange("NexusSweepRange", 8, 2, 32);
 
             raidNexusSweepCooldownTicks = b
                     .comment("薙ぎ払いのクールダウン(tick)。既定 120(6秒)。")
-                    .defineInRange("raidNexusSweepCooldownTicks", 120, 10, 1200);
+                    .defineInRange("NexusSweepCooldownTicks", 120, 10, 1200);
 
             raidNexusSweepHitRange = b
                     .comment("薙ぎ払いが当たる、苗床からの水平半径(ブロック)。既定 8(以前は2、その前は11)。")
-                    .defineInRange("raidNexusSweepHitRange", 8, 2, 48);
+                    .defineInRange("NexusSweepHitRange", 8, 2, 48);
 
             raidNexusSweepDamage = b
                     .comment("薙ぎ払い(vine2・vine3)のダメージ。既定 10。")
-                    .defineInRange("raidNexusSweepDamage", 10.0D, 0.0D, 1000.0D);
+                    .defineInRange("NexusSweepDamage", 10.0D, 0.0D, 1000.0D);
 
             raidNexusSweepKnockback = b
                     .comment("薙ぎ払いの水平ノックバックの強さ。既定 0.9(半分に調整)。")
-                    .defineInRange("raidNexusSweepKnockback", 0.9D, 0.0D, 20.0D);
+                    .defineInRange("NexusSweepKnockback", 0.9D, 0.0D, 20.0D);
 
             b.pop();
+
 
             b.comment("OvergrownVegetation — クライアント描画の設定(サーバーには影響しない)").push("client");
 

@@ -259,6 +259,12 @@ public class GestatrixEntity extends SmallCrawler implements GeoEntity, Parasiti
         this.baseZ = b.centerZ();
     }
 
+    /** Hypergrowth's independent remembered-base type. */
+    public void sendTo(com.yayuy.overgrownvegetation.hypergrowth.director.BaseMemory.Base b) {
+        this.baseX = b.centerX();
+        this.baseZ = b.centerZ();
+    }
+
     // ------------------------------------------------------------------ 腰を据えたら動かない
     @Override
     public void travel(Vec3 input) {

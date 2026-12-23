@@ -14,7 +14,7 @@ import java.util.List;
  *     <li>{@code waterTextures}・{@code seaTextures} … 水に接した面に貼る絵(川・池の水中の藻の覆い 3 枚・海底の藻の丘 2 枚、2026-11-01 水中の植物。海かどうかはバイオーム)</li>
  *     <li>{@code rotate} … 面ごとに 4 向きに回すか(作り直し側の値)</li>
  *     <li>{@code mipCoverage} … 遠くの段(ミップの 1〜4 段目)の不透明の割合を、近くの割合の何倍にするか。1 = 近くと同じ(作り直し側の値)</li>
- *     <li>{@code push} … 元の面が cutout・半透明の層のときだけ外へ出す距離(固い層は同じ頂点に重ねる。作り直し側の値)</li>
+ *     <li>{@code push} … 全ての層で面を外へ出す距離(固い層は半分、奥行き競合を防ぐ)</li>
  *     <li>{@code peelDamage}・{@code peelParticles}・{@code peelSpread}・{@code peelSpeed} … ハサミで剥がすときの耐久の減りと粒(作り直し側の値)</li>
  *     <li>{@code lightKeep} … 覆われた光源の明るさの倍率(2026-10-05 ユーザー指定 −60%)</li>
  *     <li>{@code stuckChance} … 覆われた扉・ボタンなどが開ける・押す向きで動かない割合(2026-10-05 の 75%)</li>

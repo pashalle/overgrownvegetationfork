@@ -36,9 +36,6 @@ import org.jetbrains.annotations.Nullable;
 public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
 
     /** 探索 1 回ぶんの体の包絡(11-05 に戻したとき、退避中の群れの航法 InvaderNavigation から写した最小限。今は誰も置かない)。 */
-    record Envelope(int blockWidth, float height, float width, double corridorOffset) {
-    }
-
     /** 経路探索の内側で回るので、毎回の {@code new BlockPos} を避ける。 */
     private final BlockPos.MutableBlockPos scratch = new BlockPos.MutableBlockPos();
 
@@ -61,7 +58,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
      * 置かずに探すので、先導役自身の体のまま(レビュー指摘: 評価器にずっと置くと全部の探索が太い体になる)。
      */
     @Nullable
-    private Envelope requestEnvelope;
+    private InvaderNavigation.Envelope requestEnvelope;
     /** 同じく探索 1 回ぶんの「水を渡る」上書き。重みそのものは Mob 側で掛け替える(群れの航法(InvaderNavigation、退避中))。 */
     private boolean requestWaterCrossing;
     /** 上書きつきの探索の最中か(包絡が無く、水だけの上書きでも true)。 */
@@ -73,7 +70,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
     private double riseCenterOffset;
 
     /** 群れの航法(InvaderNavigation、退避中) から。探索の前に置く。 */
-    void beginRequest(@Nullable Envelope envelope, boolean waterCrossing) {
+    void beginRequest(@Nullable InvaderNavigation.Envelope envelope, boolean waterCrossing) {
         this.requestEnvelope = envelope;
         this.requestWaterCrossing = waterCrossing;
         this.requestActive = true;
@@ -97,7 +94,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
 
     /** いまの探索に掛かっている体の包絡。無ければ null。 */
     @Nullable
-    Envelope requestEnvelope() {
+    InvaderNavigation.Envelope requestEnvelope() {
         return this.requestEnvelope;
     }
 
@@ -126,7 +123,7 @@ public class OvergrownNodeEvaluator extends WalkNodeEvaluator {
     @Override
     public void prepare(PathNavigationRegion level, Mob mob) {
         super.prepare(level, mob);
-        Envelope envelope = this.requestEnvelope;
+        InvaderNavigation.Envelope envelope = this.requestEnvelope;
         if (envelope != null) {
             int blocks = envelope.blockWidth();
             this.entityWidth = blocks;

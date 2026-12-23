@@ -128,6 +128,15 @@ public final class EffectTable {
         return playerInfection;
     }
 
+    /** Legacy Phyllosens mark durations retained for Hypergrowth AI. */
+    public int phyllosensWatchTicks() {
+        return 1200;
+    }
+
+    public int phyllosensGuidanceTicks() {
+        return 1200;
+    }
+
     private static PlayerInfection defaults() {
         PlayerInfection p = new PlayerInfection();
         p.stageDose = 9000.0D;                   // 1 段に暴露量 9000 %秒(11-15 仮決め。濃度 30% の所で約 5 分)
@@ -164,4 +173,53 @@ public final class EffectTable {
     private static <T> T orElse(T v, T d) {
         return v != null ? v : d;
     }
+
+    /** Legacy Sporophyll and gear-contamination values retained for the restored raid entities. */
+    public record StepSpec(double atLeastPercent, double performanceReduction) { }
+
+    public record GearContaminationSpec(boolean enabled, double minConcentrationPercent, int ticksToFullAtMin,
+                                        int ticksToFullAtMax, int checkIntervalTicks, boolean wholeInventory,
+                                        java.util.List<StepSpec> steps, int decontaminationTicksPerPercent,
+                                        double sapCrystalRateFactor,
+                                        double weaponAttackDamageMax, double weaponAttackSpeedMax,
+                                        double weaponDurabilityMultiplierMax, double toolMiningSpeedMax,
+                                        double toolDurabilityMultiplierMax, double shieldDurabilityMultiplierMax,
+                                        double bowRangeMax, double bowDamageMax) {
+        public double gainPerTick(double concentration) {
+            if (!enabled || concentration < minConcentrationPercent) return 0.0D;
+            double span = 100.0D - minConcentrationPercent;
+            double t = span <= 0.0D ? 1.0D : Math.max(0.0D, Math.min(1.0D, (concentration - minConcentrationPercent) / span));
+            double ticks = ticksToFullAtMin + (ticksToFullAtMax - ticksToFullAtMin) * t;
+            return ticks <= 0.0D ? 100.0D : 100.0D / ticks;
+        }
+        public double reductionAt(double percent) {
+            double best = 0.0D;
+            for (StepSpec step : steps) if (percent >= step.atLeastPercent()) best = Math.max(best, step.performanceReduction());
+            return Math.max(0.0D, Math.min(1.0D, best));
+        }
+        public double severityAt(double percent) {
+            double max = 0.0D;
+            for (StepSpec step : steps) max = Math.max(max, step.performanceReduction());
+            return max <= 0.0D ? 0.0D : Math.min(1.0D, reductionAt(percent) / max);
+        }
+    }
+
+    private static final GearContaminationSpec LEGACY_GEAR_CONTAMINATION = new GearContaminationSpec(
+            true, 15.0D, 72000, 12000, 100, true,
+            java.util.List.of(new StepSpec(25.0D, 0.05D), new StepSpec(50.0D, 0.25D),
+                    new StepSpec(75.0D, 0.45D), new StepSpec(100.0D, 0.65D)),
+            40, 1.0D, 0.35D, 0.20D, 3.0D, 0.35D, 3.0D, 2.0D, 0.70D, 0.35D);
+
+    public GearContaminationSpec gearContamination() { return LEGACY_GEAR_CONTAMINATION; }
+    public int sporophyllBuffTicks() { return 1200; }
+    public int sporophyllRegenerationAmplifier() { return 0; }
+    public int sporophyllStrengthAmplifier() { return 1; }
+    public int sporophyllResistanceAmplifier() { return -1; }
+    public double sporophyllArmorPiercing() { return 0.2D; }
+    public double sporophyllArmorDurabilityFactor() { return 1.0D; }
+    public int clingingDebuffTicks() { return 600; }
+    public int clingingDebuffAmplifier() { return 0; }
+    public double clingingDetectionBonus() { return 24.0D; }
+    public boolean clingingEscalatesInfection() { return true; }
+
 }

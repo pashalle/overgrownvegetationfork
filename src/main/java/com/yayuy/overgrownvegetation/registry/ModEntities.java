@@ -5,7 +5,12 @@ import com.yayuy.overgrownvegetation.data.MobStats;
 import com.yayuy.overgrownvegetation.entity.BlightFernEntity;
 import com.yayuy.overgrownvegetation.entity.FalcimnesEntity;
 import com.yayuy.overgrownvegetation.entity.HiveNodeEntity;
+import com.yayuy.overgrownvegetation.entity.PhyllosensEntity;
+import com.yayuy.overgrownvegetation.entity.VelophyllEntity;
 import com.yayuy.overgrownvegetation.entity.OvergrownNexusEntity;
+import com.yayuy.overgrownvegetation.entity.HypergrowthNexusEntity;
+import com.yayuy.overgrownvegetation.entity.OvergrownShielderEntity;
+import com.yayuy.overgrownvegetation.entity.SporophyllEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -108,16 +113,71 @@ public final class ModEntities {
                     .fireImmune()
                     .build("falcimnes_rift"));
 
-    /** Restored raid objective; spawned by FrontRaids rather than natural mob spawning. */
-    public static final DeferredHolder<EntityType<?>, EntityType<OvergrownNexusEntity>> OVERGROWN_NEXUS =
+    /** Legacy Phyllosens sentinel tower; preserved under its historic ID. */
+    public static final DeferredHolder<EntityType<?>, EntityType<PhyllosensEntity>> PHYLLOSENS =
+            ENTITY_TYPES.register("phyllosens", () -> EntityType.Builder
+                    .of(PhyllosensEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("phyllosens", 2.6F), MobStats.height("phyllosens", 13.0F))
+                    .spawnDimensionsScale(MobStats.spawnScale("phyllosens"))
+                    .clientTrackingRange(12)
+                    .updateInterval(3)
+                    .fireImmune()
+                    .build("phyllosens"));
+
+    /** Legacy Velophyll flock member; the current flyer implementation is reused. */
+    public static final DeferredHolder<EntityType<?>, EntityType<VelophyllEntity>> VELOPHYLL =
+            ENTITY_TYPES.register("velophyll", () -> EntityType.Builder
+                    .of(VelophyllEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("velophyll", 5.75F), MobStats.height("velophyll", 0.9F))
+                    .spawnDimensionsScale(MobStats.spawnScale("velophyll"))
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("velophyll"));
+
+    /**
+     * Legacy Hypergrowth nexus. Keep the historical registry ID so existing world entities deserialize
+     * as the original raid objective rather than being silently converted to the newer front beacon.
+     */
+    /** Legacy raid frontliner restored from the pre-removal source snapshot. */
+    public static final DeferredHolder<EntityType<?>, EntityType<OvergrownShielderEntity>> OVERGROWN_SHIELDER =
+            ENTITY_TYPES.register("overgrown_shielder", () -> EntityType.Builder
+                    .of(OvergrownShielderEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("overgrown_shielder", 2.5F), MobStats.height("overgrown_shielder", 2.0F))
+                    .spawnDimensionsScale(MobStats.spawnScale("overgrown_shielder"))
+                    .clientTrackingRange(12)
+                    .updateInterval(3)
+                    .build("overgrown_shielder"));
+
+    /** Legacy support unit restored from the pre-removal source snapshot. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SporophyllEntity>> SPOROPHYLL =
+            ENTITY_TYPES.register("sporophyll", () -> EntityType.Builder
+                    .of(SporophyllEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("sporophyll", 2.0F), MobStats.height("sporophyll", 3.6F))
+                    .spawnDimensionsScale(MobStats.spawnScale("sporophyll"))
+                    .clientTrackingRange(16)
+                    .build("sporophyll"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<HypergrowthNexusEntity>> HYPERGROWTH_NEXUS =
             ENTITY_TYPES.register("overgrown_nexus", () -> EntityType.Builder
-                    .of(OvergrownNexusEntity::new, MobCategory.MONSTER)
+                    .of(HypergrowthNexusEntity::new, MobCategory.MONSTER)
                     .sized(MobStats.width("overgrown_nexus", 3.0F), MobStats.height("overgrown_nexus", 6.5F))
                     .spawnDimensionsScale(MobStats.spawnScale("overgrown_nexus"))
                     .clientTrackingRange(16)
                     .updateInterval(3)
                     .fireImmune()
                     .build("overgrown_nexus"));
+
+    /** Current front-raid beacon; deliberately has a new ID and independent runtime state. */
+    public static final DeferredHolder<EntityType<?>, EntityType<OvergrownNexusEntity>> FRONT_RAID_BEACON =
+            ENTITY_TYPES.register("front_raid_beacon", () -> EntityType.Builder
+                    .of(OvergrownNexusEntity::new, MobCategory.MONSTER)
+                    .sized(MobStats.width("front_raid_beacon", 3.0F), MobStats.height("front_raid_beacon", 6.5F))
+                    .spawnDimensionsScale(MobStats.spawnScale("front_raid_beacon"))
+                    .clientTrackingRange(16)
+                    .updateInterval(3)
+                    .fireImmune()
+                    .build("front_raid_beacon"));
 
     public static void register(IEventBus modBus) {
         ENTITY_TYPES.register(modBus);

@@ -1,5 +1,8 @@
 package com.yayuy.overgrownvegetation.registry;
 
+import com.yayuy.overgrownvegetation.effect.SporophyllSporesEffect;
+import com.yayuy.overgrownvegetation.effect.ClingingSporesEffect;
+
 import com.yayuy.overgrownvegetation.OvergrownVegetation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
@@ -34,10 +37,25 @@ public final class ModMobEffects {
                             OvergrownVegetation.id("effect.acumnes_pinned.jump"), -1.0D,
                             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    public static final DeferredHolder<MobEffect, com.yayuy.overgrownvegetation.effect.PhyllosensWatchEffect> PHYLLOSENS_WATCH =
+            MOB_EFFECTS.register("phyllosens_watch",
+                    () -> new com.yayuy.overgrownvegetation.effect.PhyllosensWatchEffect(MobEffectCategory.HARMFUL, 0x8FD36A));
+
+    public static final DeferredHolder<MobEffect, MobEffect> PHYLLOSENS_GUIDANCE =
+            MOB_EFFECTS.register("phyllosens_guidance",
+                    () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xC7E36B) { });
+
     public static void register(IEventBus modBus) {
         MOB_EFFECTS.register(modBus);
     }
 
     private ModMobEffects() {
     }
+    public static final DeferredHolder<MobEffect, SporophyllSporesEffect> SPOROPHYLL_SPORES =
+            MOB_EFFECTS.register("sporophyll_spores",
+                    () -> new SporophyllSporesEffect(MobEffectCategory.BENEFICIAL, 0xD8C24A));
+
+    public static final DeferredHolder<MobEffect, ClingingSporesEffect> CLINGING_SPORES =
+            MOB_EFFECTS.register("clinging_spores",
+                    () -> new ClingingSporesEffect(MobEffectCategory.HARMFUL, 0x8A7A3C));
 }

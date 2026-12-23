@@ -21,7 +21,10 @@ public final class ModParticles {
      * 「噴き出す胞子」— 萌芽体の胞子嚢がしぼむ瞬間に先端の 1 点から上へ勢いよく噴く小さな粒(2026-10-23。
      * {@link com.yayuy.overgrownvegetation.client.SporeJetParticle}・出す側は {@link com.yayuy.overgrownvegetation.client.SporeJets})。
      */
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPORE_JET =
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FINE_SPORE =
+            PARTICLE_TYPES.register("fine_spore", () -> new SimpleParticleType(false));
+
+public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SPORE_JET =
             PARTICLE_TYPES.register("spore_jet", () -> new SimpleParticleType(false));
 
     /**

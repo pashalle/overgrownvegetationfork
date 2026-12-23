@@ -2,7 +2,7 @@ name: Gradle build
 
 on:
   push:
-    branches: [main]
+    branches: [main, restore-hypergrowth-separate]
   pull_request:
     branches: [main]
   workflow_dispatch:

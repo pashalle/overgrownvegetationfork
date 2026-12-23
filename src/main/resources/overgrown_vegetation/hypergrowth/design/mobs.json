@@ -1,0 +1,616 @@
+{
+  "_comment": "追加 Mob のステータス。編集後、属性・ヒットボックスの反映には再起動が必要。",
+  "blight_fern": {
+    "movementSpeed": 0.18,
+    "knockbackResistance": 1,
+    "armor": 4,
+    "followRange": 16,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 5.12,
+    "maxHealth": 15
+  },
+  "hive_node": {
+    "maxHealth": 1000.0,
+    "armor": 20.0,
+    "eggFit": 6.8
+  },
+  "parasitized_zombie": {
+    "movementSpeed": 0.28,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.25
+  },
+  "parasitized_baby_zombie": {
+    "movementSpeed": 0.345,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 2.2
+  },
+  "parasitized_villager": {
+    "movementSpeed": 0.28,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.5
+  },
+  "parasitized_pig": {
+    "movementSpeed": 0.30,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.7
+  },
+  "parasitized_sheep": {
+    "movementSpeed": 0.28,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 2.6
+  },
+  "parasitized_chicken": {
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 1.4
+  },
+  "parasitized_creeper": {
+    "movementSpeed": 0.30,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.3
+  },
+  "parasitized_skeleton": {
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 2.25
+  },
+  "parasitized_spider": {
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 2.95
+  },
+  "parasitized_enderman": {
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.6
+  },
+  "parasitized_cow": {
+    "movementSpeed": 0.25,
+    "attackDamage": 3,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.6
+  },
+  "parasitized_iron_golem": {
+    "movementSpeed": 0.25,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 3.4
+  },
+  "parasitized_warden": {
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "eggFit": 4.25
+  },
+  "developed_parasitized_zombie": {
+    "eggFit": 3.15,
+    "movementSpeed": 0.25,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_baby_zombie": {
+    "eggFit": 2.05,
+    "movementSpeed": 0.36,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_villager": {
+    "eggFit": 3.6,
+    "movementSpeed": 0.28,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_cow": {
+    "eggFit": 4.0,
+    "movementSpeed": 0.25,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_pig": {
+    "eggFit": 2.75,
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_sheep": {
+    "eggFit": 2.85,
+    "movementSpeed": 0.28,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_chicken": {
+    "eggFit": 1.8,
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_creeper": {
+    "eggFit": 3.05,
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_skeleton": {
+    "eggFit": 3.0,
+    "movementSpeed": 0.28,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_spider": {
+    "eggFit": 3.5,
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "developed_parasitized_enderman": {
+    "eggFit": 3.45,
+    "movementSpeed": 0.3,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_zombie": {
+    "eggFit": 5.55,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_baby_zombie": {
+    "eggFit": 3.2,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_villager": {
+    "eggFit": 5.6,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_enderman": {
+    "eggFit": 5.55,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_skeleton": {
+    "eggFit": 5.6,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "root_guardian": {
+    "eggFit": 2.95,
+    "movementSpeed": 0.25,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_cow": {
+    "eggFit": 4.95,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_pig": {
+    "eggFit": 3.05,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_sheep": {
+    "eggFit": 5.15,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_chicken": {
+    "eggFit": 2.25,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_spider": {
+    "eggFit": 5.25,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "rooted_parasitized_creeper": {
+    "eggFit": 3.2,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_zombie": {
+    "eggFit": 3.8,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_baby_zombie": {
+    "eggFit": 2.65,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_villager": {
+    "eggFit": 3.9,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_skeleton": {
+    "eggFit": 3.8,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_enderman": {
+    "eggFit": 4.7,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_cow": {
+    "eggFit": 4.1,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_pig": {
+    "eggFit": 3.25,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_sheep": {
+    "eggFit": 3.9,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_chicken": {
+    "eggFit": 2.45,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_spider": {
+    "eggFit": 3.85,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "nursery_parasitized_creeper": {
+    "eggFit": 4.05,
+    "movementSpeed": 0.0,
+    "scaleMin": 1,
+    "scaleMax": 1
+  },
+  "falcimnes": {
+    "maxHealth": 50,
+    "attackDamage": 25,
+    "armor": 14,
+    "movementSpeed": 0.27,
+    "knockbackResistance": 0.8,
+    "attackKnockback": 0.6,
+    "followRange": 32,
+    "stepHeight": 1.5,
+    "scale": 1,
+    "xpReward": 40,
+    "eggFit": 6.45
+  },
+  "phyllosens": {
+    "maxHealth": 40,
+    "armor": 4,
+    "movementSpeed": 0,
+    "knockbackResistance": 1,
+    "followRange": 32,
+    "stepHeight": 0,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 12,
+    "eggFit": 14
+  },
+  "vesicaria": {
+    "maxHealth": 8,
+    "attackDamage": 2,
+    "armor": 0,
+    "movementSpeed": 0.186,
+    "knockbackResistance": 0,
+    "followRange": 32,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 2,
+    "eggFit": 2.65
+  },
+  "gregaria": {
+    "maxHealth": 4,
+    "attackDamage": 2,
+    "armor": 0,
+    "movementSpeed": 0.33,
+    "knockbackResistance": 0,
+    "followRange": 24,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 1,
+    "eggFit": 2.0
+  },
+  "gestatrix": {
+    "maxHealth": 38,
+    "attackDamage": 0,
+    "armor": 8,
+    "movementSpeed": 0.2,
+    "knockbackResistance": 0.6,
+    "followRange": 32,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 10,
+    "eggFit": 1.2
+  },
+  "strobila": {
+    "maxHealth": 20,
+    "attackDamage": 2,
+    "armor": 4,
+    "movementSpeed": 0.36,
+    "knockbackResistance": 0.2,
+    "followRange": 56,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 3,
+    "eggFit": 5.4
+  },
+  "venamnes": {
+    "maxHealth": 45,
+    "attackDamage": 20,
+    "armor": 6,
+    "movementSpeed": 0.34,
+    "knockbackResistance": 0.4,
+    "followRange": 48,
+    "stepHeight": 1.5,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 30,
+    "eggFit": 5.61
+  },
+  "clipeimnes": {
+    "maxHealth": 80,
+    "attackDamage": 14,
+    "armor": 20,
+    "armorToughness": 8,
+    "movementSpeed": 0.24,
+    "knockbackResistance": 0.8,
+    "attackKnockback": 1,
+    "followRange": 32,
+    "stepHeight": 1.5,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 35,
+    "eggFit": 5.61
+  },
+  "saltimnes": {
+    "maxHealth": 60,
+    "attackDamage": 12,
+    "armor": 6,
+    "movementSpeed": 0.2,
+    "knockbackResistance": 0.6,
+    "followRange": 32,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 30,
+    "eggFit": 5.75
+  },
+  "velophyll": {
+    "maxHealth": 14,
+    "attackDamage": 10,
+    "armor": 0,
+    "movementSpeed": 0.12,
+    "flyingSpeed": 0.7,
+    "knockbackResistance": 0,
+    "followRange": 48,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 10,
+    "eggFit": 6.3
+  },
+  "seminaria": {
+    "maxHealth": 10,
+    "attackDamage": 0,
+    "armor": 0,
+    "movementSpeed": 0.1,
+    "flyingSpeed": 0.3,
+    "knockbackResistance": 0,
+    "followRange": 32,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 5,
+    "eggFit": 4.95
+  },
+  "stenodictya_lobata": {
+    "maxHealth": 4,
+    "attackDamage": 0,
+    "armor": 0,
+    "movementSpeed": 0.28,
+    "flyingSpeed": 0.35,
+    "knockbackResistance": 0,
+    "followRange": 16,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 3,
+    "eggFit": 1.28
+  },
+  "stenodictya_nymph": {
+    "maxHealth": 6,
+    "attackDamage": 0,
+    "armor": 0,
+    "movementSpeed": 0.22,
+    "knockbackResistance": 0,
+    "followRange": 10,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 1,
+    "eggFit": 0.72
+  },
+  "acumnes": {
+    "maxHealth": 40,
+    "attackDamage": 12,
+    "armor": 8,
+    "movementSpeed": 0.3,
+    "flyingSpeed": 1.0,
+    "knockbackResistance": 0.5,
+    "followRange": 64,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 40,
+    "eggFit": 7.2
+  },
+  "pilimnes": {
+    "maxHealth": 30,
+    "attackDamage": 16,
+    "armor": 4,
+    "movementSpeed": 0.3,
+    "knockbackResistance": 0.5,
+    "followRange": 48,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 30,
+    "eggFit": 5.17
+  },
+  "petrolacosaurus": {
+    "maxHealth": 10,
+    "attackDamage": 4,
+    "armor": 1,
+    "movementSpeed": 0.34,
+    "knockbackResistance": 0,
+    "followRange": 18,
+    "stepHeight": 1,
+    "scale": 2,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 3,
+    "eggFit": 3.32
+  },
+  "ianthasaurus": {
+    "maxHealth": 18,
+    "attackDamage": 5,
+    "armor": 3,
+    "movementSpeed": 0.24,
+    "knockbackResistance": 0.2,
+    "followRange": 18,
+    "stepHeight": 1,
+    "scale": 2,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 4,
+    "eggFit": 2.92
+  },
+  "meganeura": {
+    "maxHealth": 10,
+    "attackDamage": 9,
+    "armor": 0,
+    "movementSpeed": 0.32,
+    "flyingSpeed": 0.5,
+    "knockbackResistance": 0,
+    "followRange": 32,
+    "stepHeight": 1,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 8,
+    "eggFit": 2.35
+  },
+  "hylonomus": {
+    "maxHealth": 6,
+    "attackDamage": 3,
+    "armor": 0,
+    "movementSpeed": 0.3,
+    "knockbackResistance": 0,
+    "followRange": 14,
+    "stepHeight": 1,
+    "scale": 2,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 2,
+    "eggFit": 1.42
+  },
+  "coelurosauravus": {
+    "maxHealth": 14,
+    "attackDamage": 7,
+    "movementSpeed": 0.24,
+    "knockbackResistance": 0.1,
+    "followRange": 20,
+    "stepHeight": 1,
+    "scale": 2.2,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 8,
+    "eggFit": 2.6
+  },
+  "pedicula": {
+    "maxHealth": 0.1,
+    "armor": 0,
+    "movementSpeed": 0,
+    "knockbackResistance": 0,
+    "scale": 1,
+    "scaleMin": 1,
+    "scaleMax": 1,
+    "xpReward": 5,
+    "eggFit": 6.85
+  },
+  "drift_mimic": {
+    "maxHealth": 200,
+    "armor": 0,
+    "movementSpeed": 0,
+    "knockbackResistance": 0.5,
+    "xpReward": 3,
+    "eggFit": 5.0
+  },
+  "arbora": {
+    "maxHealth": 8,
+    "attackDamage": 8,
+    "armor": 4,
+    "movementSpeed": 0.36,
+    "knockbackResistance": 0,
+    "followRange": 32,
+    "stepHeight": 1,
+    "xpReward": 10,
+    "eggFit": 2.47
+  }
+}

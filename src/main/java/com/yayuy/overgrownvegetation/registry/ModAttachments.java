@@ -267,6 +267,15 @@ public final class ModAttachments {
             ATTACHMENT_TYPES.register("pack_id",
                     () -> AttachmentType.builder(() -> 0).serialize(Codec.INT, v -> false).build());
 
+    /** Persistent swarm membership for the isolated legacy Hypergrowth system. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership>> HYPERGROWTH_SWARM =
+            ATTACHMENT_TYPES.register("swarm",
+                    () -> AttachmentType.builder(
+                                    () -> com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.NONE)
+                            .serialize(com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMembership.CODEC,
+                                    membership -> !membership.isNone())
+                            .build());
+
     /**
      * プレイヤーの<b>浸食度</b>(0〜100 %、2026-09-22)。増やす仕組み(極相のバイオームに居ると増える {@code spore/Erosion})は
      * 2026-10-14 に止め、極相は 2026-10-30 に消した。今は値を足す所も読む所も無い。セーブに残った値を読み捨てないよう

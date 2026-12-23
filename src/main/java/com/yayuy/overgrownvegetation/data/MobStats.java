@@ -5,6 +5,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -115,7 +116,45 @@ public final class MobStats {
         return DesignData.mobs().forId(path).xpReward(fallback);
     }
 
+    /** Legacy design-data prey relation, retained for Hypergrowth predators. */
+    public static boolean preysOn(net.minecraft.world.entity.EntityType<?> predator,
+                                  net.minecraft.world.entity.EntityType<?> prey) {
+        var predatorKey = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(predator);
+        var preyKey = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(prey);
+        if (!com.yayuy.overgrownvegetation.OvergrownVegetation.MODID.equals(predatorKey.getNamespace())) {
+            return false;
+        }
+        List<String> preyIds = DesignData.mobs().forId(predatorKey.getPath()).preys();
+        return preyIds.contains(preyKey.toString())
+                || preyIds.contains(preyKey.getPath())
+                || preyIds.contains(preyKey.getNamespace() + ":" + preyKey.getPath());
+    }
+
+    /** Legacy Phyllosens beam configuration stored in the current mobs.json DTO. */
+    public static MobStat.Beam beam(String path) {
+        return DesignData.mobs().forId(path).beam();
+    }
+
+    /** Whether a species may be selected by automatic spawns and Hypergrowth waves. */
+    public static boolean naturalSpawn(String path) {
+        return DesignData.mobs().forId(path).naturalSpawn();
+    }
+
+    /** Vanilla and other-mod entities remain eligible unless a mod-specific rule says otherwise. */
+    public static boolean naturalSpawn(net.minecraft.world.entity.EntityType<?> type) {
+        net.minecraft.resources.ResourceLocation key =
+                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        if (!com.yayuy.overgrownvegetation.OvergrownVegetation.MODID.equals(key.getNamespace())) {
+            return true;
+        }
+        return naturalSpawn(key.getPath());
+    }
+
     // --- 既定値表 ---
+
+    private static void preys(Map<String, MobStat> stats, String predator, String... preyIds) {
+        stats.computeIfAbsent(predator, ignored -> new MobStat()).preys = List.of(preyIds);
+    }
 
     private static MobStat stat(java.util.function.Consumer<MobStat> init) {
         MobStat s = new MobStat();
@@ -601,6 +640,14 @@ public final class MobStats {
             s.eggFit = 29.18;
         }));
 
+        // FrontRaids moved to a distinct entity ID; retain its former attributes under the new key.
+        m.put("front_raid_beacon", stat(s -> {
+            s.maxHealth = 400.0; s.movementSpeed = 0.0; s.knockbackResistance = 1.0; s.armor = 10.0;
+            s.attackDamage = 8.0; s.attackKnockback = 1.0; s.followRange = 40.0; s.scale = 3.0;
+            s.width = 3.0; s.height = 6.5; s.xpReward = 0;
+            s.eggFit = 29.18;
+        }));
+
         // 「過繁茂した(MOB名)」— バニラ属性への上書き分のみ(牛/羊/豚は ATTACK_DAMAGE を明示追加)。
         // 2026-11-08 G1 段階 0: チビゾンビ 0.345・クモ 0.3 はバニラと同じ速さ(11-05 ユーザー)。ほかは旧のまま(元 +0.03〜0.05)。
         // グループ1(媒介種)は<b>もとの Mob より足が速い</b>(ユーザー指定 2026-09-21)。
@@ -682,6 +729,17 @@ public final class MobStats {
         m.put("walking_sporangium", stat(s -> { s.maxHealth = 40.0; s.attackDamage = 6.0; s.movementSpeed = 0.23; s.scale = 1.2; s.width = 1.3; s.height = 1.85; s.eggFit = 3.6; }));   // 10-23 仕上げ: 一回り大きく 1.2 倍(ユーザー了承)
         m.put("burst_pod", stat(s -> { s.maxHealth = 24.0; s.attackDamage = 3.0; s.movementSpeed = 0.27; s.width = 0.8; s.height = 1.6; s.eggFit = 2.4; }));
 
+        // Predator/prey defaults preserved from the legacy data table.
+        preys(m, "phalangiotarbus", "protophasma", "arthropleura", "stenodictya_lobata");
+        preys(m, "meganeura", "stenodictya_lobata", "protophasma");
+        preys(m, "petrolacosaurus", "protophasma", "stenodictya_lobata");
+        preys(m, "ianthasaurus", "arthropleura", "protophasma");
+        preys(m, "hylonomus", "protophasma", "stenodictya_lobata");
+        preys(m, "orthacanthus", "megarachne", "rhizodus", "xenacanthus");
+        preys(m, "megarachne", "rhizodus", "xenacanthus");
+        preys(m, "eryops", "lungfish", "diplocaulus", "giant_snail", "protophasma");
+        preys(m, "pulmonoscorpius", "protophasma", "stenodictya_nymph", "giant_snail");
+        preys(m, "crassigyrinus", "diplocaulus", "lungfish", "xenacanthus");
         return new HashMap<>(m);
     }
 }

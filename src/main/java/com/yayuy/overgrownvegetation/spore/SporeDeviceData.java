@@ -32,6 +32,14 @@ public final class SporeDeviceData {
         return 0.0D;
     }
 
+    public static boolean insidePurifier(ServerLevel level, BlockPos pos) {
+        return protectsFromCorruption(level, pos);
+    }
+
+    public static boolean purifierMayReach(ServerLevel level, int sourceChunkX, int sourceChunkZ, int targetChunkX, int targetChunkZ) {
+        return mayInhibitBlocksIn(level, new ChunkPos(targetChunkX, targetChunkZ), Inhibit.CORRUPTION);
+    }
+
     public static boolean protectsFromCorruption(ServerLevel level, BlockPos pos) {
         return com.yayuy.overgrownvegetation.corruption.pushback.RingWards.inStakeField(level, pos);
     }

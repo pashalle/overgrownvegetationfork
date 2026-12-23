@@ -56,6 +56,20 @@ public final class SiegeBeamRenderer {
     /** 着弾の閃光。 */
     private static final float[] FLASH = {0.40F, 0.90F, 0.35F, 0.55F};
 
+    /**
+     * Siege beam rendering uses its own immediate buffer so Iris cannot defer these camera-relative vertices
+     * into the later world batch. The buffer is flushed for the beam RenderType at the end of onRenderLevel.
+     */
+    private static MultiBufferSource.BufferSource immediateBufferSource;
+
+    private static MultiBufferSource.BufferSource immediateBuffers() {
+        if (immediateBufferSource == null) {
+            immediateBufferSource = MultiBufferSource.immediate(
+                    new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+        }
+        return immediateBufferSource;
+    }
+
     @SubscribeEvent
     public static void onRenderLevel(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
@@ -91,7 +105,7 @@ public final class SiegeBeamRenderer {
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
         Matrix4f matrix = poseStack.last().pose();
-        MultiBufferSource.BufferSource bufferSource = CanopyLight.immediateBuffers();  // Iris のまとめ描きを避ける(CanopyLight#immediateBuffers、2026-10-22)
+        MultiBufferSource.BufferSource bufferSource = immediateBuffers();
         RenderType renderType = RenderType.entityTranslucent(BeamGeometry.TEXTURE);
         VertexConsumer buffer = bufferSource.getBuffer(renderType);
 

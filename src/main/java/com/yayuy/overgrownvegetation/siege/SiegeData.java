@@ -1341,11 +1341,7 @@ public final class SiegeData extends SavedData {
             if (player.isSpectator() || !player.isAlive()) {
                 continue;
             }
-            // 寄生植物装備のプレイヤーは過繁茂側(グループ 6)なので狙わない(2026-10-03)。
-            // ダメージは MobGroupFriendlyFire がすでに落としていたので、直したのは「狙いが向く」ところ。
-            if (com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player)) {
-                continue;
-            }
+            // PlantArmor は現在このブランチでは退避中。生存・非観戦プレイヤーを標的候補とする。
             if (player.position().distanceTo(position) >= minRange) {
                 candidates.add(player);
             }

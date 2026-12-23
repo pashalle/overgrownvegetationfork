@@ -2,6 +2,7 @@ package com.yayuy.overgrownvegetation.entity;
 
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
 import com.yayuy.overgrownvegetation.registry.ModDamageTypes;
+import com.yayuy.overgrownvegetation.siege.SiegeSurfaceCorruption;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -128,16 +129,13 @@ public class SiegeBombEntity extends Entity {
             carveMinimalCrater(level, BlockPos.containing(at), craterRadius,
                     cfg.siegeBombCraterMaxResistance.get().floatValue());
         }
-        // 着弾点の地表を円形に汚染する(過繫茂したクリーパーの爆発と同じ変換)。輪郭は少し波打たせる。
+        // 着弾点の地表を円形に汚染する。輪郭は少し波打たせ、既存の汚染変換規則を使う。
         double corruptionRadius = cfg.siegeBombCorruptionRadius.get();
         if (corruptionRadius > 0.0D) {
-            com.yayuy.overgrownvegetation.effect.ParasitizedCreeperDetonation.corruptSurfaceDisc(
+            SiegeSurfaceCorruption.corruptSurfaceDisc(
                     level, at, corruptionRadius, cfg.siegeBombCorruptionNoise.get());
-            // 同じ円盤に入った胞子除去装置は「胞子」で詰まって止まる(ユーザー要望 2026-09-17)。
-            // 汚染を巻き戻せる唯一の設備なので、爆撃の下では黙らせる —— 壊しはしない。
-            com.yayuy.overgrownvegetation.block.SporeDeviceBlockEntity.jamPurifiersInDisc(
-                    level, at, corruptionRadius);
         }
+        // このブランチでは胞子除去装置が退避中のため、旧 purifier jam 効果は適用できない。
     }
 
     /**

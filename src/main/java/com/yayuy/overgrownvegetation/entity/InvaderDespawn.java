@@ -1,7 +1,7 @@
 package com.yayuy.overgrownvegetation.entity;
 
 import com.yayuy.overgrownvegetation.config.OvergrownVegetationConfig;
-import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthHypergrowthSwarmMember;
+import com.yayuy.overgrownvegetation.hypergrowth.swarm.HypergrowthSwarmMember;
 import net.minecraft.world.entity.Mob;
 
 /**

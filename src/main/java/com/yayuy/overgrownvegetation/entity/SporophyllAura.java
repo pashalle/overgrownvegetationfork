@@ -318,7 +318,7 @@ public final class SporophyllAura {
     private static boolean isVictim(LivingEntity entity, boolean ally) {
         if (entity instanceof Player player) {
             return !player.isCreative() && !player.isSpectator()
-                    && !com.yayuy.overgrownvegetation.item.PlantArmor.isHost(player);
+;
         }
         return !ally;
     }

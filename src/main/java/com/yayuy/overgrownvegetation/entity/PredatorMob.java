@@ -60,7 +60,7 @@ public interface PredatorMob {
         }
         instance.removeModifier(PREY_KILL_MODIFIER_ID);
         if (kills > 0) {
-            double bonusPerKill = com.yayuy.overgrownvegetation.data.DesignData.predation().preyKillBonusPerKill();
+            double bonusPerKill = 0.05D;
             instance.addTransientModifier(new AttributeModifier(
                     PREY_KILL_MODIFIER_ID,
                     bonusPerKill * kills,

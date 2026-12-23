@@ -287,9 +287,9 @@ public abstract class AbstractParasitizedMonster extends Monster implements Para
     }
 
     /** 前兆の種類({@code G1Fate.OMEN_*}。0 = 無し)。前兆の間は立ち止まる。 */
+    /** Front-raids omen only; Hypergrowth uses its independent hypergrowthOmen channel. */
     public int omen() {
-        int current = this.entityData.get(OMEN);
-        return current != 0 ? current : this.entityData.get(HYPERGROWTH_OMEN);
+        return this.entityData.get(OMEN);
     }
 
     public void setOmen(int omen) {
